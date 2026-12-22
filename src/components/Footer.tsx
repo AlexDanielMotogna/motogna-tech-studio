@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useLocale } from '@/lib/locale-context';
+import { useCurrentMonth } from '@/lib/today';
 import Container from './ui/Container';
 import Logo from './ui/Logo';
 
 export default function Footer() {
   const { t, ui } = useLocale();
-  const currentYear = new Date().getFullYear();
+  const currentYear = useCurrentMonth().slice(0, 4);
 
   return (
     <footer className="bg-night text-white py-16">
@@ -21,7 +22,7 @@ export default function Footer() {
               {t.footer.tagline}
             </p>
             <p className="text-[#b4bcdf] text-sm">
-              {t.footer.copyright.replace('{year}', String(currentYear))}
+              {t.footer.copyright.replace('{year}', currentYear)}
             </p>
           </div>
 

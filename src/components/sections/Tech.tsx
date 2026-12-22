@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useLocale } from '@/lib/locale-context';
+import { careerStart, useYearsSince } from '@/lib/experience';
 import Container from '../ui/Container';
 import InView from '../ui/InView';
 import { AlertScene, CodeScene, GrowthScene, PrivacyScene, SpeedScene, TestScene } from '../ui/PracticeScenes';
@@ -9,6 +10,7 @@ import CountUp from '../ui/CountUp';
 
 export default function Tech() {
   const { t, ui } = useLocale();
+  const teamYears = useYearsSince(careerStart.paul);
   const marqueeRef = useRef<HTMLDivElement>(null);
 
   // Scrolling pushes the logos along; they ease back to their normal pace
@@ -102,7 +104,7 @@ export default function Tech() {
   ];
 
   const metrics = [
-    { value: '8', label: t.tech.metrics.yearsExperience },
+    { value: `${teamYears}+`, label: t.tech.metrics.yearsExperience },
     { value: '25+', label: t.tech.metrics.projects },
     { value: '30+', label: t.tech.metrics.technologies },
   ];
@@ -138,7 +140,7 @@ export default function Tech() {
           {metrics.map((metric) => (
             <div key={metric.label} className="flex flex-col-reverse">
               <dt className="mt-2 text-lg text-[#a1a1aa]">{metric.label}</dt>
-              <dd className="text-7xl font-semibold leading-none tracking-[-0.05em] lg:text-8xl"><CountUp value={metric.value} /></dd>
+              <dd className="text-7xl font-semibold leading-none tracking-[-0.05em] lg:text-8xl"><CountUp key={metric.value} value={metric.value} /></dd>
             </div>
           ))}
         </dl>

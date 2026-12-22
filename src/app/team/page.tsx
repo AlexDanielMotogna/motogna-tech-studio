@@ -6,6 +6,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Container from '@/components/ui/Container';
 import { tones } from '@/lib/tones';
+import { careerStart, useYearsSince } from '@/lib/experience';
+
+function Bio({ text, start }: { text: string; start: string }) {
+  return text.replace('{years}', String(useYearsSince(start)));
+}
 
 function TeamContent() {
   const { t } = useLocale();
@@ -13,21 +18,25 @@ function TeamContent() {
   const members = [
     {
       ...t.team.members.alex,
+      start: careerStart.alex,
       initials: 'AM',
       photo: '/images/Alex.png',
     },
     {
       ...t.team.members.paul,
+      start: careerStart.paul,
       initials: 'PC',
       photo: null,
     },
     {
       ...t.team.members.madalina,
+      start: careerStart.madalina,
       initials: 'MM',
       photo: null,
     },
     {
       ...t.team.members.denis,
+      start: careerStart.denis,
       initials: 'DK',
       photo: null,
     },
@@ -75,7 +84,7 @@ function TeamContent() {
                       {member.role}
                     </p>
                     <p className="text-neutral-600 text-sm leading-relaxed mb-4">
-                      {member.bio}
+                      <Bio text={member.bio} start={member.start} />
                     </p>
 
                     {/* Skills */}

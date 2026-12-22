@@ -6,17 +6,17 @@ import LogoIcon from './LogoIcon';
 // They play once, when the surrounding InView is reached (see globals.css).
 const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
-/** A real client site, coming into focus the way a photo loads. */
+/** Coming into focus the way a photo loads. Lighten drops the black background into the tile. */
 export function SpeedScene() {
   return (
-    <div aria-hidden="true" className="relative ml-8 mt-10 h-64 overflow-hidden rounded-tl-xl sm:h-80 lg:ml-10 lg:h-[23rem]">
+    <div aria-hidden="true" className="relative h-64 mix-blend-lighten sm:h-80 lg:h-[25rem]">
       <Image
-        src="/images/Edel-Restaurant/01.png"
+        src="/images/laptop-opening.jpg"
         alt=""
         fill
         quality={90}
         sizes="(max-width: 1024px) 100vw, 820px"
-        className="scene-focus object-cover object-[50%_0]"
+        className="scene-focus object-cover"
       />
     </div>
   );
@@ -60,10 +60,10 @@ export function CodeScene() {
   return (
     <pre aria-hidden="true" className="flex flex-1 flex-col justify-end overflow-hidden pb-10 pl-8 pt-12 font-mono text-[13px] leading-7 text-white sm:text-[15px] sm:leading-8 lg:pl-10">
       <code className="block whitespace-pre">
-        <span className="text-[#8f949e]">{'// Projects without screenshots go last\n'}</span>
+        <span className="text-[#8f949e]">{'// Every row fills six columns\n'}</span>
         <span className={word}>const</span> <span className={name}>visible</span>{' = projectsMeta\n  .'}
-        <span className={call}>filter</span>{'((p) => activeFilter === '}<span className="text-[#ff8170]">{"'all'"}</span>{' || p.category === activeFilter)\n  .'}
-        <span className={call}>sort</span>{'((a, b) => '}<span className={call}>Number</span>{'(!a.gallery) - '}<span className={call}>Number</span>{'(!b.gallery));'}
+        <span className={call}>filter</span>{'((p) => activeFilter === '}<span className="text-[#ff8170]">{"'all'"}</span>{' || p.category === activeFilter);\n'}
+        <span className={word}>const</span> <span className={name}>spans</span>{' = layouts[visible.length] ?? visible.'}<span className={call}>map</span>{'(() => HALF);'}
       </code>
     </pre>
   );

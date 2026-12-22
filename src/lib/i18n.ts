@@ -39,7 +39,10 @@ export const translations = {
     },
     services: {
       title: 'What we build',
-      subtitle: 'End-to-end digital solutions tailored to your business needs.',
+      headline: 'One studio for your',
+      headlineAccent: 'website, software and app.',
+      subtitle: 'You talk directly to the people who design and build it, from the first sketch to launch.',
+      cta: 'See software projects',
       software: {
         title: 'Configurable Business Software',
         description: 'Admin panels, roles, workflows, integrations',
@@ -99,7 +102,9 @@ export const translations = {
     },
     work: {
       title: 'Selected Work',
-      subtitle: 'Selected projects and case studies. NDA-friendly details available on request.',
+      headline: 'Projects we’re',
+      headlineAccent: 'proud of.',
+      subtitle: 'Open a project to see its screenshots, features and technologies.',
       filters: {
         all: 'All',
         platforms: 'Web Platforms',
@@ -130,22 +135,6 @@ export const translations = {
             'Push notifications',
           ],
           outcome: 'Used by entire team for daily training management',
-        },
-        ecohousing: {
-          title: 'Eco-Housing Uruguay',
-          client: 'Eco-Housing',
-          industry: 'Real Estate / Blockchain / FinTech',
-          description: 'Sustainable real estate investment platform built on blockchain. Users invest in eco-friendly housing through investment pools, receive UECC tokens, and track their investments. Houses are built with 80%+ recycled materials, reducing carbon footprint.',
-          features: [
-            'Blockchain wallet integration',
-            'Investment pools with UECC tokens',
-            'Real-time investment monitoring dashboard',
-            'Consortium system for group investments',
-            'Recycler rewards program',
-            '0% interest financing model',
-            'Multi-language support (ES/EN)',
-          ],
-          outcome: 'Platform live with multiple housing options ($60k-$100k)',
         },
         tradefighters: {
           title: 'TradeFighters',
@@ -320,14 +309,10 @@ export const translations = {
       cta: 'Get a quote',
       startingFrom: 'from',
       popular: 'Most popular',
-      monthlyPer: '/ month',
-      monthlyRequired: 'Maintenance — required',
-      monthlyNote: 'The monthly fee covers hosting, SSL, security updates, backups and ongoing support — required to keep your site online and healthy.',
       packages: {
         basic: {
           title: 'Basic',
           price: '€700',
-          monthlyPrice: '€50',
           duration: '1–2 weeks',
           description: 'Professional landing page for small businesses.',
           features: [
@@ -342,7 +327,6 @@ export const translations = {
         standard: {
           title: 'Standard',
           price: '€1,200',
-          monthlyPrice: '€99',
           duration: '2–4 weeks',
           description: 'Multi-page corporate site with CMS.',
           features: [
@@ -358,7 +342,6 @@ export const translations = {
         premium: {
           title: 'Premium',
           price: '€3,900',
-          monthlyPrice: '€249',
           duration: '4–8 weeks',
           description: 'E-commerce and advanced custom sites.',
           features: [
@@ -377,8 +360,15 @@ export const translations = {
     },
     contact: {
       title: 'Get in touch',
-      subtitle: 'Tell us about your project and we will get back to you within 24 hours.',
+      headline: 'Let’s talk about your',
+      headlineAccent: 'next project.',
+      subtitle: 'Tell us what you need. We’ll reply with a clear next step.',
       form: {
+        title: 'Send us a message',
+        hint: 'A rough idea is enough. The budget is optional.',
+        namePlaceholder: 'Your name',
+        emailPlaceholder: 'you@example.com',
+        messagePlaceholder: 'What do you need, and by when?',
         name: 'Name',
         email: 'Email',
         projectType: 'Project type',
@@ -561,26 +551,26 @@ export const translations = {
       members: {
         alex: {
           name: 'Alex Daniel Motogna',
-          role: 'Web Developer & Founder',
-          bio: '5+ years in web development, 3+ years in blockchain. Full-stack developer building scalable applications with modern technologies and clean architecture.',
-          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
+          role: 'Founder & Full-Stack Developer',
+          bio: '{years}+ years in web development and blockchain. Former CTO of Solcial and Vrality, both on Solana. Builds web and mobile applications from architecture to deployment.',
+          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solana', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
         },
         paul: {
           name: 'Paul Coman',
           role: 'Senior Android Engineer & Automotive Tech Lead',
-          bio: '8+ years in Android and Android Automotive development. Tech Lead on large-scale AAOS platforms, building electric vehicle systems, driving assistance features, and HMI solutions for international brands.',
+          bio: '{years}+ years in Android and Android Automotive development. Tech Lead on large-scale AAOS platforms, building electric vehicle systems, driving assistance features, and HMI solutions for international brands.',
           skills: ['Kotlin', 'Java', 'Android Automotive (AAOS)', 'MVVM', 'Clean Architecture', 'Coroutines', 'RxJava', 'Dagger/Koin', 'CI/CD'],
         },
         madalina: {
           name: 'Madalina Motogna',
           role: 'Graphic Designer',
-          bio: '8+ years crafting visual experiences. Creative vision transforming ideas into compelling brand identities, interfaces, and marketing materials.',
+          bio: '{years}+ years crafting visual experiences. Creative vision transforming ideas into compelling brand identities, interfaces, and marketing materials.',
           skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'After Effects', 'Brand Design', 'UI Design', 'Motion Graphics'],
         },
         denis: {
           name: 'Denis Kovaci',
           role: 'Sales Manager',
-          bio: '3+ years in sales, building strong client relationships and driving business growth. Focused on understanding client needs and delivering tailored solutions.',
+          bio: '{years}+ years in sales, building strong client relationships and driving business growth. Focused on understanding client needs and delivering tailored solutions.',
           skills: ['Client Relations', 'Business Development', 'Negotiation', 'Account Management', 'Lead Generation', 'CRM'],
         },
       },
@@ -618,7 +608,10 @@ export const translations = {
     },
     services: {
       title: 'Was wir bauen',
-      subtitle: 'End-to-End digitale Lösungen, zugeschnitten auf Ihre Geschäftsanforderungen.',
+      headline: 'Ein Studio für Ihre',
+      headlineAccent: 'Website, Software und App.',
+      subtitle: 'Sie sprechen direkt mit den Menschen, die alles entwerfen und bauen, von der ersten Skizze bis zum Start.',
+      cta: 'Software-Projekte ansehen',
       software: {
         title: 'Konfigurierbare Business-Software',
         description: 'Admin-Panels, Rollen, Workflows, Integrationen',
@@ -678,7 +671,9 @@ export const translations = {
     },
     work: {
       title: 'Ausgewählte Projekte',
-      subtitle: 'Ausgewählte Projekte und Case Studies. NDA-konforme Details auf Anfrage.',
+      headline: 'Projekte, auf die wir',
+      headlineAccent: 'stolz sind.',
+      subtitle: 'Öffnen Sie ein Projekt und sehen Sie Screenshots, Funktionen und Technologien.',
       filters: {
         all: 'Alle',
         platforms: 'Web-Plattformen',
@@ -710,22 +705,6 @@ export const translations = {
           ],
           outcome: 'Vom gesamten Team für tägliches Trainingsmanagement genutzt',
         },
-        ecohousing: {
-          title: 'Eco-Housing Uruguay',
-          client: 'Eco-Housing',
-          industry: 'Immobilien / Blockchain / FinTech',
-          description: 'Nachhaltige Immobilien-Investitionsplattform auf Blockchain-Basis. Nutzer investieren in umweltfreundliche Häuser über Investment-Pools, erhalten UECC-Tokens und verfolgen ihre Investitionen. Häuser werden mit 80%+ recycelten Materialien gebaut.',
-          features: [
-            'Blockchain-Wallet-Integration',
-            'Investment-Pools mit UECC-Tokens',
-            'Echtzeit-Investment-Monitoring-Dashboard',
-            'Konsortium-System für Gruppeninvestitionen',
-            'Recycler-Belohnungsprogramm',
-            '0% Zins-Finanzierungsmodell',
-            'Mehrsprachige Unterstützung (ES/EN)',
-          ],
-          outcome: 'Plattform live mit mehreren Wohnoptionen ($60k-$100k)',
-        },
         tradefighters: {
           title: 'TradeFighters',
           client: 'TradeFighters',
@@ -743,7 +722,7 @@ export const translations = {
           outcome: 'Kompetitive Trading-Plattform verwandelt Solo-Trading in PvP-Erlebnis',
         },
         filipbonat: {
-          title: 'Filip Bonat - Versicherungsberatung',
+          title: 'Filip Bonat - Versicherungs\xadberatung',
           client: 'Filip Bonat',
           industry: 'Finanzen / Versicherung',
           description: 'Professionelle Versicherungsberatungs-Website für personalisierte Finanzberatung. Mit Serviceübersicht für Privat- und Geschäftskunden, digitalem Vertragsmanagement, Kundenreferenzen und Kontaktsystem mit integrierter Terminplanung.',
@@ -899,14 +878,10 @@ export const translations = {
       cta: 'Angebot anfordern',
       startingFrom: 'ab',
       popular: 'Am beliebtesten',
-      monthlyPer: '/ Monat',
-      monthlyRequired: 'Wartung — erforderlich',
-      monthlyNote: 'Die monatliche Gebühr umfasst Hosting, SSL, Sicherheitsupdates, Backups und laufenden Support — erforderlich, um Ihre Website online und funktionsfähig zu halten.',
       packages: {
         basic: {
           title: 'Basic',
           price: '€1.200',
-          monthlyPrice: '€50',
           duration: '1–2 Wochen',
           description: 'Professionelle Landing Page für kleine Unternehmen.',
           features: [
@@ -921,7 +896,6 @@ export const translations = {
         standard: {
           title: 'Standard',
           price: '€2.900',
-          monthlyPrice: '€99',
           duration: '2–4 Wochen',
           description: 'Mehrseitige Firmenwebsite mit CMS.',
           features: [
@@ -937,7 +911,6 @@ export const translations = {
         premium: {
           title: 'Premium',
           price: '€5.900',
-          monthlyPrice: '€249',
           duration: '4–8 Wochen',
           description: 'E-Commerce und anspruchsvolle Custom-Websites.',
           features: [
@@ -956,8 +929,15 @@ export const translations = {
     },
     contact: {
       title: 'Kontakt aufnehmen',
-      subtitle: 'Erzählen Sie uns von Ihrem Projekt und wir melden uns innerhalb von 24 Stunden.',
+      headline: 'Sprechen wir über Ihr',
+      headlineAccent: 'nächstes Projekt.',
+      subtitle: 'Sagen Sie uns, was Sie brauchen. Wir antworten mit einem klaren nächsten Schritt.',
       form: {
+        title: 'Schreiben Sie uns',
+        hint: 'Eine grobe Idee genügt. Das Budget ist optional.',
+        namePlaceholder: 'Ihr Name',
+        emailPlaceholder: 'sie@beispiel.at',
+        messagePlaceholder: 'Was brauchen Sie, und bis wann?',
         name: 'Name',
         email: 'E-Mail',
         projectType: 'Projektart',
@@ -1140,26 +1120,26 @@ export const translations = {
       members: {
         alex: {
           name: 'Alex Daniel Motogna',
-          role: 'Web-Entwickler & Gründer',
-          bio: '5+ Jahre in Webentwicklung, 3+ Jahre in Blockchain. Full-Stack-Entwickler, der skalierbare Anwendungen mit modernen Technologien und sauberer Architektur entwickelt.',
-          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
+          role: 'Gründer & Full-Stack-Entwickler',
+          bio: '{years}+ Jahre in Webentwicklung und Blockchain. Ehemaliger CTO von Solcial und Vrality, beide auf Solana. Entwickelt Web- und Mobile-Anwendungen von der Architektur bis zum Deployment.',
+          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solana', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
         },
         paul: {
           name: 'Paul Coman',
           role: 'Senior Android Engineer & Automotive Tech Lead',
-          bio: '8+ Jahre in Android und Android Automotive Entwicklung. Tech Lead für große AAOS-Plattformen, entwickelt Elektrofahrzeugsysteme, Fahrassistenzfunktionen und HMI-Lösungen für internationale Marken.',
+          bio: '{years}+ Jahre in Android und Android Automotive Entwicklung. Tech Lead für große AAOS-Plattformen, entwickelt Elektrofahrzeugsysteme, Fahrassistenzfunktionen und HMI-Lösungen für internationale Marken.',
           skills: ['Kotlin', 'Java', 'Android Automotive (AAOS)', 'MVVM', 'Clean Architecture', 'Coroutines', 'RxJava', 'Dagger/Koin', 'CI/CD'],
         },
         madalina: {
           name: 'Madalina Motogna',
           role: 'Grafikdesignerin',
-          bio: '8+ Jahre visuelle Erlebnisse gestalten. Kreative Vision, die Ideen in überzeugende Markenidentitäten, Interfaces und Marketingmaterialien verwandelt.',
+          bio: '{years}+ Jahre visuelle Erlebnisse gestalten. Kreative Vision, die Ideen in überzeugende Markenidentitäten, Interfaces und Marketingmaterialien verwandelt.',
           skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'After Effects', 'Markendesign', 'UI-Design', 'Motion Graphics'],
         },
         denis: {
           name: 'Denis Kovaci',
           role: 'Sales Manager',
-          bio: '3+ Jahre Erfahrung im Vertrieb, mit Fokus auf nachhaltige Kundenbeziehungen und Geschäftswachstum. Versteht Kundenbedürfnisse und liefert maßgeschneiderte Lösungen.',
+          bio: '{years}+ Jahre Erfahrung im Vertrieb, mit Fokus auf nachhaltige Kundenbeziehungen und Geschäftswachstum. Versteht Kundenbedürfnisse und liefert maßgeschneiderte Lösungen.',
           skills: ['Kundenbeziehungen', 'Business Development', 'Verhandlung', 'Account Management', 'Lead-Generierung', 'CRM'],
         },
       },
@@ -1197,7 +1177,10 @@ export const translations = {
     },
     services: {
       title: 'Lo que construimos',
-      subtitle: 'Soluciones digitales end-to-end adaptadas a las necesidades de tu negocio.',
+      headline: 'Un solo estudio para',
+      headlineAccent: 'tu web, tu software y tu app.',
+      subtitle: 'Hablas directamente con quien lo diseña y lo programa, desde el primer boceto hasta el lanzamiento.',
+      cta: 'Ver proyectos de software',
       software: {
         title: 'Software empresarial configurable',
         description: 'Paneles de admin, roles, workflows, integraciones',
@@ -1257,7 +1240,9 @@ export const translations = {
     },
     work: {
       title: 'Proyectos seleccionados',
-      subtitle: 'Proyectos seleccionados y casos de estudio. Detalles bajo NDA disponibles a pedido.',
+      headline: 'Proyectos de los que',
+      headlineAccent: 'estamos orgullosos.',
+      subtitle: 'Abre un proyecto para ver sus capturas, funciones y tecnologías.',
       filters: {
         all: 'Todos',
         platforms: 'Plataformas web',
@@ -1288,22 +1273,6 @@ export const translations = {
             'Notificaciones push',
           ],
           outcome: 'Usado por todo el equipo para la gestión diaria del entrenamiento',
-        },
-        ecohousing: {
-          title: 'Eco-Housing Uruguay',
-          client: 'Eco-Housing',
-          industry: 'Inmobiliaria / Blockchain / FinTech',
-          description: 'Plataforma de inversión inmobiliaria sostenible construida en blockchain. Los usuarios invierten en viviendas ecológicas a través de pools de inversión, reciben tokens UECC y siguen sus inversiones. Las casas se construyen con 80%+ de materiales reciclados.',
-          features: [
-            'Integración de wallet blockchain',
-            'Pools de inversión con tokens UECC',
-            'Dashboard de monitoreo de inversiones en tiempo real',
-            'Sistema de consorcio para inversiones grupales',
-            'Programa de recompensas para recicladores',
-            'Modelo de financiación al 0% de interés',
-            'Soporte multilingüe (ES/EN)',
-          ],
-          outcome: 'Plataforma activa con múltiples opciones de vivienda ($60k-$100k)',
         },
         tradefighters: {
           title: 'TradeFighters',
@@ -1478,14 +1447,10 @@ export const translations = {
       cta: 'Solicitar cotización',
       startingFrom: 'desde',
       popular: 'Más popular',
-      monthlyPer: '/ mes',
-      monthlyRequired: 'Mantenimiento — obligatorio',
-      monthlyNote: 'La cuota mensual incluye hosting, SSL, actualizaciones de seguridad, copias de seguridad y soporte continuo — obligatoria para mantener tu sitio en línea y en buen estado.',
       packages: {
         basic: {
           title: 'Basic',
           price: '€1.200',
-          monthlyPrice: '€50',
           duration: '1–2 semanas',
           description: 'Landing page profesional para pequeñas empresas.',
           features: [
@@ -1500,7 +1465,6 @@ export const translations = {
         standard: {
           title: 'Standard',
           price: '€2.900',
-          monthlyPrice: '€99',
           duration: '2–4 semanas',
           description: 'Sitio corporativo multi-página con CMS.',
           features: [
@@ -1516,7 +1480,6 @@ export const translations = {
         premium: {
           title: 'Premium',
           price: '€5.900',
-          monthlyPrice: '€249',
           duration: '4–8 semanas',
           description: 'E-commerce y sitios avanzados a medida.',
           features: [
@@ -1535,8 +1498,15 @@ export const translations = {
     },
     contact: {
       title: 'Contacto',
-      subtitle: 'Cuéntanos sobre tu proyecto y te responderemos en 24 horas.',
+      headline: 'Hablemos de tu',
+      headlineAccent: 'próximo proyecto.',
+      subtitle: 'Cuéntanos qué necesitas. Te respondemos con un siguiente paso claro.',
       form: {
+        title: 'Envíanos un mensaje',
+        hint: 'Basta con una idea general. El presupuesto es opcional.',
+        namePlaceholder: 'Tu nombre',
+        emailPlaceholder: 'tu@ejemplo.com',
+        messagePlaceholder: '¿Qué necesitas y para cuándo?',
         name: 'Nombre',
         email: 'Email',
         projectType: 'Tipo de proyecto',
@@ -1719,26 +1689,26 @@ export const translations = {
       members: {
         alex: {
           name: 'Alex Daniel Motogna',
-          role: 'Desarrollador Web & Fundador',
-          bio: '5+ años en desarrollo web, 3+ años en blockchain. Desarrollador full-stack construyendo aplicaciones escalables con tecnologías modernas y arquitectura limpia.',
-          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
+          role: 'Fundador & Desarrollador Full-Stack',
+          bio: '{years}+ años en desarrollo web y blockchain. Ex CTO de Solcial y Vrality, ambas en Solana. Desarrolla aplicaciones web y móviles, desde la arquitectura hasta el despliegue.',
+          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solana', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
         },
         paul: {
           name: 'Paul Coman',
           role: 'Senior Android Engineer & Automotive Tech Lead',
-          bio: '8+ años en desarrollo Android y Android Automotive. Tech Lead en plataformas AAOS a gran escala, construyendo sistemas para vehículos eléctricos, funciones de asistencia a la conducción y soluciones HMI para marcas internacionales.',
+          bio: '{years}+ años en desarrollo Android y Android Automotive. Tech Lead en plataformas AAOS a gran escala, construyendo sistemas para vehículos eléctricos, funciones de asistencia a la conducción y soluciones HMI para marcas internacionales.',
           skills: ['Kotlin', 'Java', 'Android Automotive (AAOS)', 'MVVM', 'Clean Architecture', 'Coroutines', 'RxJava', 'Dagger/Koin', 'CI/CD'],
         },
         madalina: {
           name: 'Madalina Motogna',
           role: 'Diseñadora Gráfica',
-          bio: '8+ años creando experiencias visuales. Visión creativa que transforma ideas en identidades de marca, interfaces y materiales de marketing impactantes.',
+          bio: '{years}+ años creando experiencias visuales. Visión creativa que transforma ideas en identidades de marca, interfaces y materiales de marketing impactantes.',
           skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'After Effects', 'Diseño de Marca', 'Diseño UI', 'Motion Graphics'],
         },
         denis: {
           name: 'Denis Kovaci',
           role: 'Sales Manager',
-          bio: '3+ años en ventas, construyendo relaciones sólidas con clientes e impulsando el crecimiento del negocio. Enfocado en entender las necesidades del cliente y entregar soluciones a medida.',
+          bio: '{years}+ años en ventas, construyendo relaciones sólidas con clientes e impulsando el crecimiento del negocio. Enfocado en entender las necesidades del cliente y entregar soluciones a medida.',
           skills: ['Relaciones con Clientes', 'Desarrollo de Negocio', 'Negociación', 'Gestión de Cuentas', 'Generación de Leads', 'CRM'],
         },
       },
@@ -1776,7 +1746,10 @@ export const translations = {
     },
     services: {
       title: 'Cosa costruiamo',
-      subtitle: 'Soluzioni digitali end-to-end su misura per le tue esigenze aziendali.',
+      headline: 'Un solo studio per',
+      headlineAccent: 'sito, software e app.',
+      subtitle: 'Parli direttamente con chi progetta e sviluppa, dal primo schizzo al lancio.',
+      cta: 'Vedi i progetti software',
       software: {
         title: 'Software business configurabile',
         description: 'Pannelli admin, ruoli, workflow, integrazioni',
@@ -1836,7 +1809,9 @@ export const translations = {
     },
     work: {
       title: 'Progetti selezionati',
-      subtitle: 'Progetti selezionati e case study. Dettagli disponibili su richiesta (NDA).',
+      headline: 'Progetti di cui',
+      headlineAccent: 'andiamo fieri.',
+      subtitle: 'Apri un progetto per vedere schermate, funzioni e tecnologie.',
       filters: {
         all: 'Tutti',
         platforms: 'Piattaforme web',
@@ -1867,22 +1842,6 @@ export const translations = {
             'Notifiche push',
           ],
           outcome: 'Utilizzato da tutto il team per la gestione quotidiana degli allenamenti',
-        },
-        ecohousing: {
-          title: 'Eco-Housing Uruguay',
-          client: 'Eco-Housing',
-          industry: 'Immobiliare / Blockchain / FinTech',
-          description: 'Piattaforma di investimento immobiliare sostenibile costruita su blockchain. Gli utenti investono in abitazioni ecologiche tramite pool di investimento, ricevono token UECC e monitorano i loro investimenti. Le case sono costruite con 80%+ di materiali riciclati.',
-          features: [
-            'Integrazione wallet blockchain',
-            'Pool di investimento con token UECC',
-            'Dashboard monitoraggio investimenti in tempo reale',
-            'Sistema consorzio per investimenti di gruppo',
-            'Programma ricompense riciclatori',
-            'Modello finanziamento 0% interessi',
-            'Supporto multilingua (ES/EN)',
-          ],
-          outcome: 'Piattaforma attiva con multiple opzioni abitative ($60k-$100k)',
         },
         tradefighters: {
           title: 'TradeFighters',
@@ -2057,14 +2016,10 @@ export const translations = {
       cta: 'Richiedi preventivo',
       startingFrom: 'da',
       popular: 'Più popolare',
-      monthlyPer: '/ mese',
-      monthlyRequired: 'Manutenzione — obbligatoria',
-      monthlyNote: 'Il canone mensile copre hosting, SSL, aggiornamenti di sicurezza, backup e supporto continuo — obbligatorio per mantenere il tuo sito online e funzionante.',
       packages: {
         basic: {
           title: 'Basic',
           price: '€1.200',
-          monthlyPrice: '€50',
           duration: '1–2 settimane',
           description: 'Landing page professionale per piccole imprese.',
           features: [
@@ -2079,7 +2034,6 @@ export const translations = {
         standard: {
           title: 'Standard',
           price: '€2.900',
-          monthlyPrice: '€99',
           duration: '2–4 settimane',
           description: 'Sito aziendale multi-pagina con CMS.',
           features: [
@@ -2095,7 +2049,6 @@ export const translations = {
         premium: {
           title: 'Premium',
           price: '€5.900',
-          monthlyPrice: '€249',
           duration: '4–8 settimane',
           description: 'E-commerce e siti avanzati su misura.',
           features: [
@@ -2114,8 +2067,15 @@ export const translations = {
     },
     contact: {
       title: 'Contattaci',
-      subtitle: 'Raccontaci del tuo progetto e ti risponderemo entro 24 ore.',
+      headline: 'Parliamo del tuo',
+      headlineAccent: 'prossimo progetto.',
+      subtitle: 'Raccontaci cosa ti serve. Ti rispondiamo con un prossimo passo chiaro.',
       form: {
+        title: 'Inviaci un messaggio',
+        hint: 'Basta un’idea generale. Il budget è facoltativo.',
+        namePlaceholder: 'Il tuo nome',
+        emailPlaceholder: 'tu@esempio.it',
+        messagePlaceholder: 'Cosa ti serve, e per quando?',
         name: 'Nome',
         email: 'Email',
         projectType: 'Tipo di progetto',
@@ -2298,26 +2258,26 @@ export const translations = {
       members: {
         alex: {
           name: 'Alex Daniel Motogna',
-          role: 'Web Developer & Fondatore',
-          bio: '5+ anni nello sviluppo web, 3+ anni nella blockchain. Sviluppatore full-stack che costruisce applicazioni scalabili con tecnologie moderne e architettura pulita.',
-          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
+          role: 'Fondatore & Full-Stack Developer',
+          bio: '{years}+ anni nello sviluppo web e nella blockchain. Ex CTO di Solcial e Vrality, entrambe su Solana. Sviluppa applicazioni web e mobile, dall’architettura al rilascio.',
+          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solana', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
         },
         paul: {
           name: 'Paul Coman',
           role: 'Senior Android Engineer & Automotive Tech Lead',
-          bio: '8+ anni nello sviluppo Android e Android Automotive. Tech Lead su piattaforme AAOS su larga scala, sviluppando sistemi per veicoli elettrici, funzioni di assistenza alla guida e soluzioni HMI per marchi internazionali.',
+          bio: '{years}+ anni nello sviluppo Android e Android Automotive. Tech Lead su piattaforme AAOS su larga scala, sviluppando sistemi per veicoli elettrici, funzioni di assistenza alla guida e soluzioni HMI per marchi internazionali.',
           skills: ['Kotlin', 'Java', 'Android Automotive (AAOS)', 'MVVM', 'Clean Architecture', 'Coroutines', 'RxJava', 'Dagger/Koin', 'CI/CD'],
         },
         madalina: {
           name: 'Madalina Motogna',
           role: 'Graphic Designer',
-          bio: '8+ anni creando esperienze visive. Visione creativa che trasforma idee in identità di marca, interfacce e materiali di marketing coinvolgenti.',
+          bio: '{years}+ anni creando esperienze visive. Visione creativa che trasforma idee in identità di marca, interfacce e materiali di marketing coinvolgenti.',
           skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'After Effects', 'Brand Design', 'UI Design', 'Motion Graphics'],
         },
         denis: {
           name: 'Denis Kovaci',
           role: 'Sales Manager',
-          bio: '3+ anni nelle vendite, costruendo solide relazioni con i clienti e favorendo la crescita del business. Focalizzato sulla comprensione delle esigenze del cliente e sulla fornitura di soluzioni su misura.',
+          bio: '{years}+ anni nelle vendite, costruendo solide relazioni con i clienti e favorendo la crescita del business. Focalizzato sulla comprensione delle esigenze del cliente e sulla fornitura di soluzioni su misura.',
           skills: ['Relazioni con i Clienti', 'Sviluppo Business', 'Negoziazione', 'Gestione Account', 'Lead Generation', 'CRM'],
         },
       },
@@ -2355,7 +2315,10 @@ export const translations = {
     },
     services: {
       title: 'Ce construim',
-      subtitle: 'Soluții digitale end-to-end adaptate nevoilor afacerii tale.',
+      headline: 'Un singur studio pentru',
+      headlineAccent: 'site, software și aplicație.',
+      subtitle: 'Vorbești direct cu oamenii care proiectează și construiesc, de la prima schiță până la lansare.',
+      cta: 'Vezi proiectele software',
       software: {
         title: 'Software business configurabil',
         description: 'Panouri admin, roluri, workflow-uri, integrări',
@@ -2415,7 +2378,9 @@ export const translations = {
     },
     work: {
       title: 'Proiecte selectate',
-      subtitle: 'Proiecte selectate și studii de caz. Detalii disponibile la cerere (NDA).',
+      headline: 'Proiecte cu care',
+      headlineAccent: 'ne mândrim.',
+      subtitle: 'Deschide un proiect ca să vezi capturile, funcțiile și tehnologiile.',
       filters: {
         all: 'Toate',
         platforms: 'Platforme web',
@@ -2446,22 +2411,6 @@ export const translations = {
             'Notificări push',
           ],
           outcome: 'Folosit de întreaga echipă pentru managementul zilnic al antrenamentelor',
-        },
-        ecohousing: {
-          title: 'Eco-Housing Uruguay',
-          client: 'Eco-Housing',
-          industry: 'Imobiliare / Blockchain / FinTech',
-          description: 'Platformă de investiții imobiliare sustenabile construită pe blockchain. Utilizatorii investesc în locuințe eco-friendly prin pool-uri de investiții, primesc token-uri UECC și își urmăresc investițiile. Casele sunt construite cu 80%+ materiale reciclate.',
-          features: [
-            'Integrare wallet blockchain',
-            'Pool-uri de investiții cu token-uri UECC',
-            'Dashboard monitorizare investiții în timp real',
-            'Sistem consorțiu pentru investiții de grup',
-            'Program recompense reciclatori',
-            'Model finanțare 0% dobândă',
-            'Suport multilingv (ES/EN)',
-          ],
-          outcome: 'Platformă activă cu multiple opțiuni de locuințe ($60k-$100k)',
         },
         tradefighters: {
           title: 'TradeFighters',
@@ -2636,14 +2585,10 @@ export const translations = {
       cta: 'Solicită ofertă',
       startingFrom: 'de la',
       popular: 'Cel mai popular',
-      monthlyPer: '/ lună',
-      monthlyRequired: 'Mentenanță — obligatorie',
-      monthlyNote: 'Tariful lunar acoperă hosting, SSL, actualizări de securitate, backup-uri și suport continuu — obligatoriu pentru a menține site-ul online și funcțional.',
       packages: {
         basic: {
           title: 'Basic',
           price: '€1.200',
-          monthlyPrice: '€50',
           duration: '1–2 săptămâni',
           description: 'Landing page profesional pentru afaceri mici.',
           features: [
@@ -2658,7 +2603,6 @@ export const translations = {
         standard: {
           title: 'Standard',
           price: '€2.900',
-          monthlyPrice: '€99',
           duration: '2–4 săptămâni',
           description: 'Site corporate multi-pagină cu CMS.',
           features: [
@@ -2674,7 +2618,6 @@ export const translations = {
         premium: {
           title: 'Premium',
           price: '€5.900',
-          monthlyPrice: '€249',
           duration: '4–8 săptămâni',
           description: 'E-commerce și site-uri avansate la comandă.',
           features: [
@@ -2693,8 +2636,15 @@ export const translations = {
     },
     contact: {
       title: 'Contactează-ne',
-      subtitle: 'Spune-ne despre proiectul tău și îți răspundem în 24 de ore.',
+      headline: 'Hai să vorbim despre',
+      headlineAccent: 'următorul tău proiect.',
+      subtitle: 'Spune-ne de ce ai nevoie. Îți răspundem cu un pas următor clar.',
       form: {
+        title: 'Trimite-ne un mesaj',
+        hint: 'E suficientă o idee generală. Bugetul este opțional.',
+        namePlaceholder: 'Numele tău',
+        emailPlaceholder: 'tu@exemplu.ro',
+        messagePlaceholder: 'De ce ai nevoie și până când?',
         name: 'Nume',
         email: 'Email',
         projectType: 'Tip proiect',
@@ -2877,26 +2827,26 @@ export const translations = {
       members: {
         alex: {
           name: 'Alex Daniel Motogna',
-          role: 'Web Developer & Fondator',
-          bio: '5+ ani în dezvoltare web, 3+ ani în blockchain. Dezvoltator full-stack construind aplicații scalabile cu tehnologii moderne și arhitectură curată.',
-          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
+          role: 'Fondator & Full-Stack Developer',
+          bio: '{years}+ ani în dezvoltare web și blockchain. Fost CTO la Solcial și Vrality, ambele pe Solana. Dezvoltă aplicații web și mobile, de la arhitectură până la lansare.',
+          skills: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Solana', 'Solidity', 'Web3.js', 'MongoDB', 'GraphQL', 'AWS'],
         },
         paul: {
           name: 'Paul Coman',
           role: 'Senior Android Engineer & Automotive Tech Lead',
-          bio: '8+ ani în dezvoltare Android și Android Automotive. Tech Lead pe platforme AAOS la scară largă, construind sisteme pentru vehicule electrice, funcții de asistență la conducere și soluții HMI pentru branduri internaționale.',
+          bio: '{years}+ ani în dezvoltare Android și Android Automotive. Tech Lead pe platforme AAOS la scară largă, construind sisteme pentru vehicule electrice, funcții de asistență la conducere și soluții HMI pentru branduri internaționale.',
           skills: ['Kotlin', 'Java', 'Android Automotive (AAOS)', 'MVVM', 'Clean Architecture', 'Coroutines', 'RxJava', 'Dagger/Koin', 'CI/CD'],
         },
         madalina: {
           name: 'Madalina Motogna',
           role: 'Graphic Designer',
-          bio: '8+ ani creând experiențe vizuale. Viziune creativă care transformă idei în identități de brand, interfețe și materiale de marketing captivante.',
+          bio: '{years}+ ani creând experiențe vizuale. Viziune creativă care transformă idei în identități de brand, interfețe și materiale de marketing captivante.',
           skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'After Effects', 'Brand Design', 'UI Design', 'Motion Graphics'],
         },
         denis: {
           name: 'Denis Kovaci',
           role: 'Sales Manager',
-          bio: '3+ ani în vânzări, construind relații solide cu clienții și stimulând creșterea afacerii. Concentrat pe înțelegerea nevoilor clienților și livrarea de soluții personalizate.',
+          bio: '{years}+ ani în vânzări, construind relații solide cu clienții și stimulând creșterea afacerii. Concentrat pe înțelegerea nevoilor clienților și livrarea de soluții personalizate.',
           skills: ['Relații cu Clienții', 'Dezvoltare Afacere', 'Negociere', 'Account Management', 'Generare Lead-uri', 'CRM'],
         },
       },

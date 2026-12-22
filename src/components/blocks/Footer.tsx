@@ -1,3 +1,7 @@
+'use client';
+
+import { useCurrentMonth } from '@/lib/today';
+
 export type ContactInfo = {
   address?: string;
   phone?: string;
@@ -16,6 +20,8 @@ export default function Footer({
   contact: ContactInfo;
   ctaLabel: string;
 }) {
+  const year = useCurrentMonth().slice(0, 4);
+
   return (
     <footer id="contact" className="bg-[var(--ink)] text-[var(--bg)]">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-20 sm:px-8 lg:pt-28">
@@ -58,7 +64,7 @@ export default function Footer({
           {brandName}
         </p>
         <p className="mt-10 text-sm opacity-80">
-          © {new Date().getFullYear()} {brandName}. Demo-Konzept, gebaut von MOTOGNA Tech Studio.
+          © {year} {brandName}. Demo-Konzept, gebaut von MOTOGNA Tech Studio.
         </p>
       </div>
     </footer>

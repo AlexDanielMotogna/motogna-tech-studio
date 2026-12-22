@@ -88,7 +88,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "practices": [
       {
         "title": "Opens right away.",
-        "description": "Every photo is sent at the size of your screen. Nobody should have to wait to see a menu."
+        "description": "Every photo is sent at the size of your screen. Nobody should have to wait for a page."
       },
       {
         "title": "Private stays private.",
@@ -167,7 +167,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "practices": [
       {
         "title": "Sofort da.",
-        "description": "Jedes Foto kommt in der Größe Ihres Bildschirms an. Auf eine Speisekarte sollte niemand warten müssen."
+        "description": "Jedes Foto kommt in der Größe Ihres Bildschirms an. Auf eine Seite sollte niemand warten müssen."
       },
       {
         "title": "Privates bleibt privat.",
@@ -246,7 +246,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "practices": [
       {
         "title": "Abre al momento.",
-        "description": "Cada foto llega al tamaño de tu pantalla. Nadie debería esperar para ver una carta."
+        "description": "Cada foto llega al tamaño de tu pantalla. Nadie debería esperar para ver una página."
       },
       {
         "title": "Lo privado se queda privado.",
@@ -325,7 +325,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "practices": [
       {
         "title": "Si apre subito.",
-        "description": "Ogni foto arriva nella misura del tuo schermo. Nessuno dovrebbe aspettare per vedere un menù."
+        "description": "Ogni foto arriva nella misura del tuo schermo. Nessuno dovrebbe aspettare per vedere una pagina."
       },
       {
         "title": "Ciò che è privato resta privato.",
@@ -404,7 +404,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "practices": [
       {
         "title": "Se deschide imediat.",
-        "description": "Fiecare fotografie vine la dimensiunea ecranului tău. Nimeni n-ar trebui să aștepte ca să vadă un meniu."
+        "description": "Fiecare fotografie vine la dimensiunea ecranului tău. Nimeni n-ar trebui să aștepte ca să vadă o pagină."
       },
       {
         "title": "Ce e privat rămâne privat.",

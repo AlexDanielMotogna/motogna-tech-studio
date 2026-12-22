@@ -17,7 +17,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [index, setIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   const data = t.work.projects[project.key];
-  const images = project.gallery ?? [];
+  const images = project.gallery;
 
   useEffect(() => {
     const dialog = dialogRef.current;

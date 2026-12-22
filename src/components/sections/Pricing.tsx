@@ -95,24 +95,6 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <div
-                className={`mb-4 pt-4 border-t ${
-                  pkg.highlighted ? 'border-white/25' : 'border-neutral-200'
-                }`}
-              >
-                <div className="flex items-baseline gap-1">
-                  <span className={`text-xs font-semibold ${pkg.highlighted ? 'text-white' : 'text-neutral-900'}`}>
-                    + {pkg.data.monthlyPrice}
-                  </span>
-                  <span className={`text-[13px] ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
-                    {t.pricing.monthlyPer}
-                  </span>
-                </div>
-                <div className={`text-[13px] ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
-                  {t.pricing.monthlyRequired}
-                </div>
-              </div>
-
               <Button
                 variant={pkg.highlighted ? 'inverse' : 'secondary'}
                 className="w-full"
@@ -129,10 +111,7 @@ export default function Pricing() {
           ))}
         </div>
 
-        <div className="pt-8 border-t border-neutral-200 space-y-3">
-          <p className="text-sm text-neutral-600 text-center max-w-2xl mx-auto">
-            {t.pricing.monthlyNote}
-          </p>
+        <div className="pt-8 border-t border-neutral-200">
           <p className="text-sm text-neutral-500 text-center max-w-2xl mx-auto">
             {t.pricing.note}
           </p>

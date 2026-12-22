@@ -1,6 +1,6 @@
 export type FilterType = 'all' | 'platforms' | 'software' | 'websites';
 
-export type ProjectKey = 'rhinos' | 'ecohousing' | 'tradefighters' | 'filipbonat' | 'teamtrainer' | 'restaurantedel' | 'azmoldovan' | 'l2pcontrol' | 'schrattererdbau';
+export type ProjectKey = 'rhinos' | 'tradefighters' | 'filipbonat' | 'teamtrainer' | 'restaurantedel' | 'azmoldovan' | 'l2pcontrol' | 'schrattererdbau';
 
 export interface ProjectMeta {
   id: number;
@@ -15,7 +15,9 @@ export interface ProjectMeta {
   category: FilterType;
   url?: string;
   isLive: boolean;
-  gallery?: string[];
+  gallery: string[];
+  /** Part of the screenshot kept in view on narrow cards; centred by default */
+  focus?: string;
 }
 
 const buildGallery = (folder: string, count: number, startIndex = 1): string[] =>
@@ -36,8 +38,8 @@ export const projectsMeta: ProjectMeta[] = [
   {
     id: 1,
     key: 'rhinos',
-    color: '#14572f',
-    colorTo: '#3f8a1f',
+    color: '#14502f',
+    colorTo: '#2f7d36',
     stack: ['React', 'TypeScript', 'Vite', 'MUI', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
     category: 'platforms',
     url: 'https://rhinos-training.at',
@@ -45,20 +47,10 @@ export const projectsMeta: ProjectMeta[] = [
     gallery: rhinosGallery,
   },
   {
-    id: 2,
-    key: 'ecohousing',
-    color: '#3045ff',
-    colorTo: '#101532',
-    stack: ['React', 'TypeScript', 'Vite', 'MUI', 'Firebase', 'Thirdweb', 'Chart.js', 'Bootstrap'],
-    category: 'platforms',
-    url: 'https://www.ecohousing-uruguay.com',
-    isLive: true,
-  },
-  {
     id: 3,
     key: 'tradefighters',
-    color: '#0d6b68',
-    colorTo: '#1b3fa8',
+    color: '#0b5570',
+    colorTo: '#0a2748',
     stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'Prisma', 'Solana', 'Anchor', 'WebSockets'],
     category: 'platforms',
     url: 'https://tradefighters.xyz',
@@ -68,9 +60,8 @@ export const projectsMeta: ProjectMeta[] = [
   {
     id: 4,
     key: 'filipbonat',
-    color: '#2fce7c',
-    colorTo: '#8be35a',
-    darkText: true,
+    color: '#1c6b41',
+    colorTo: '#358a48',
     stack: ['React', 'TypeScript', 'Vite', 'Bootstrap', 'SCSS', 'AOS'],
     category: 'websites',
     url: 'https://filip-bonat-deploy.vercel.app',
@@ -80,18 +71,19 @@ export const projectsMeta: ProjectMeta[] = [
   {
     id: 5,
     key: 'teamtrainer',
-    color: '#6b45f5',
-    colorTo: '#c13bd0',
+    color: '#5a35cc',
+    colorTo: '#7d4ee6',
     stack: ['React', 'TypeScript', 'Vite', 'MUI', 'Express', 'Prisma', 'PWA', 'Cloudinary'],
     category: 'software',
     isLive: false,
     gallery: teamTrainerGallery,
+    focus: '25% 0',
   },
   {
     id: 6,
     key: 'restaurantedel',
-    color: '#0f4a40',
-    colorTo: '#8a6a1f',
+    color: '#0f463f',
+    colorTo: '#2f6847',
     stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
     category: 'websites',
     url: 'https://restaurant-edel.at',
@@ -101,8 +93,8 @@ export const projectsMeta: ProjectMeta[] = [
   {
     id: 7,
     key: 'azmoldovan',
-    color: '#b85c1e',
-    colorTo: '#8e2348',
+    color: '#bd571f',
+    colorTo: '#84371a',
     stack: ['WordPress', 'PHP', 'CSS', 'JavaScript'],
     category: 'websites',
     url: 'https://az-moldovan.at',
@@ -112,19 +104,20 @@ export const projectsMeta: ProjectMeta[] = [
   {
     id: 8,
     key: 'l2pcontrol',
-    color: '#c21f30',
-    colorTo: '#5a1a86',
+    color: '#c42c42',
+    colorTo: '#5e1029',
     stack: ['React', 'FastAPI', 'PostgreSQL', 'WebSocket', 'Python', 'TanStack Query', 'Tailwind CSS'],
     category: 'software',
     url: 'https://l2p-control-zehr.vercel.app',
     isLive: true,
     gallery: l2pControlGallery,
+    focus: '22% 0',
   },
   {
     id: 9,
     key: 'schrattererdbau',
-    color: '#f6b21b',
-    colorTo: '#ff8a3d',
+    color: '#fcc033',
+    colorTo: '#eda112',
     darkText: true,
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'Vercel'],
     category: 'websites',
@@ -136,3 +129,16 @@ export const projectsMeta: ProjectMeta[] = [
 
 export const projectGradient = ({ color, colorTo }: ProjectMeta) =>
   `linear-gradient(140deg, ${color} 30%, ${colorTo})`;
+
+const FILTER_EVENT = 'work-filter';
+
+/** Sets the filter of the Work section from elsewhere on the page. */
+export function filterWork(filter: FilterType) {
+  window.dispatchEvent(new CustomEvent(FILTER_EVENT, { detail: filter }));
+}
+
+export function onFilterWork(listener: (filter: FilterType) => void) {
+  const handle = (e: Event) => listener((e as CustomEvent<FilterType>).detail);
+  window.addEventListener(FILTER_EVENT, handle);
+  return () => window.removeEventListener(FILTER_EVENT, handle);
+}
