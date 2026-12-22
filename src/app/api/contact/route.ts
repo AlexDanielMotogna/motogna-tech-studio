@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
+import { html, isEmail, line, paragraphs, text } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -14,7 +15,11 @@ export async function POST(request: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
     const body = await request.json();
-    const { name, email, projectType, budget, message } = body;
+    const name = line(body.name);
+    const email = line(body.email);
+    const projectType = line(body.projectType);
+    const budget = line(body.budget);
+    const message = text(body.message);
 
     // Validate required fields
     if (!name || !email || !message) {
@@ -24,12 +29,16 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
+    }
+
     const { data, error } = await resend.emails.send({
       from: 'MOTOGNA Tech Studio <noreply@motogna.tech>',
       to: ['alex@motogna.tech'],
       replyTo: email,
       subject: `New Contact: ${projectType || 'General Inquiry'} from ${name}`,
-      html: `
+      html: html`
         <h2>New Contact Form Submission</h2>
         <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
           <tr>
@@ -50,12 +59,12 @@ export async function POST(request: Request) {
           </tr>
           <tr>
             <td style="padding: 10px; font-weight: bold; vertical-align: top;">Message:</td>
-            <td style="padding: 10px;">${message.replace(/\n/g, '<br>')}</td>
+            <td style="padding: 10px;">${paragraphs(message)}</td>
           </tr>
         </table>
         <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
         <p style="color: #666; font-size: 12px;">Sent from MOTOGNA Tech Studio website contact form</p>
-      `,
+      `.value,
     });
 
     if (error) {
