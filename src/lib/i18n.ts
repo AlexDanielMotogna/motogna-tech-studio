@@ -881,7 +881,7 @@ export const translations = {
       packages: {
         basic: {
           title: 'Basic',
-          price: '€1.200',
+          price: '€700',
           duration: '1–2 Wochen',
           description: 'Professionelle Landing Page für kleine Unternehmen.',
           features: [
@@ -895,7 +895,7 @@ export const translations = {
         },
         standard: {
           title: 'Standard',
-          price: '€2.900',
+          price: '€1.200',
           duration: '2–4 Wochen',
           description: 'Mehrseitige Firmenwebsite mit CMS.',
           features: [
@@ -910,7 +910,7 @@ export const translations = {
         },
         premium: {
           title: 'Premium',
-          price: '€5.900',
+          price: '€3.900',
           duration: '4–8 Wochen',
           description: 'E-Commerce und anspruchsvolle Custom-Websites.',
           features: [
@@ -1450,7 +1450,7 @@ export const translations = {
       packages: {
         basic: {
           title: 'Basic',
-          price: '€1.200',
+          price: '€700',
           duration: '1–2 semanas',
           description: 'Landing page profesional para pequeñas empresas.',
           features: [
@@ -1464,7 +1464,7 @@ export const translations = {
         },
         standard: {
           title: 'Standard',
-          price: '€2.900',
+          price: '€1.200',
           duration: '2–4 semanas',
           description: 'Sitio corporativo multi-página con CMS.',
           features: [
@@ -1479,7 +1479,7 @@ export const translations = {
         },
         premium: {
           title: 'Premium',
-          price: '€5.900',
+          price: '€3.900',
           duration: '4–8 semanas',
           description: 'E-commerce y sitios avanzados a medida.',
           features: [
@@ -2019,7 +2019,7 @@ export const translations = {
       packages: {
         basic: {
           title: 'Basic',
-          price: '€1.200',
+          price: '€700',
           duration: '1–2 settimane',
           description: 'Landing page professionale per piccole imprese.',
           features: [
@@ -2033,7 +2033,7 @@ export const translations = {
         },
         standard: {
           title: 'Standard',
-          price: '€2.900',
+          price: '€1.200',
           duration: '2–4 settimane',
           description: 'Sito aziendale multi-pagina con CMS.',
           features: [
@@ -2048,7 +2048,7 @@ export const translations = {
         },
         premium: {
           title: 'Premium',
-          price: '€5.900',
+          price: '€3.900',
           duration: '4–8 settimane',
           description: 'E-commerce e siti avanzati su misura.',
           features: [
@@ -2588,7 +2588,7 @@ export const translations = {
       packages: {
         basic: {
           title: 'Basic',
-          price: '€1.200',
+          price: '€700',
           duration: '1–2 săptămâni',
           description: 'Landing page profesional pentru afaceri mici.',
           features: [
@@ -2602,7 +2602,7 @@ export const translations = {
         },
         standard: {
           title: 'Standard',
-          price: '€2.900',
+          price: '€1.200',
           duration: '2–4 săptămâni',
           description: 'Site corporate multi-pagină cu CMS.',
           features: [
@@ -2617,7 +2617,7 @@ export const translations = {
         },
         premium: {
           title: 'Premium',
-          price: '€5.900',
+          price: '€3.900',
           duration: '4–8 săptămâni',
           description: 'E-commerce și site-uri avansate la comandă.',
           features: [
