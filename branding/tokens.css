@@ -1,0 +1,22 @@
+/* Motogna Tech Studio | v2.0 */
+:root {
+  --brand-blue: #3045FF; --brand-midnight: #101532;
+  --brand-graphite: #18181B; --brand-surface: #F5F6FA;
+  --brand-white: #FFFFFF; --brand-muted: #555B70;
+  --brand-border: #DDE1EC; --brand-hover: #2335D9;
+  --brand-success: #087F5B; --brand-error: #B42318;
+  --font-display: -apple-system, BlinkMacSystemFont, var(--font-inter-next, "Inter"), sans-serif;
+  --font-heading: var(--font-display);
+  --font-brand: var(--font-inter-next, "Inter"), sans-serif;
+  --font-mono: var(--font-jetbrains-next, "JetBrains Mono"), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-body: var(--font-inter-next, "Inter"), sans-serif;
+  --radius-button: 8px; --radius-card: 16px;
+  --container: 1280px; --section-space: clamp(64px, 8vw, 120px);
+  --hero-size: clamp(40px, 5.5vw, 72px);
+  --section-title: clamp(32px, 4vw, 48px);
+}
+:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 3px; }
+
+body { font-family: var(--font-body); letter-spacing: -0.015em; line-height: 1.6; }
+h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.045em; line-height: 1.12; }
+code,pre,.technical { font-family: var(--font-mono); }

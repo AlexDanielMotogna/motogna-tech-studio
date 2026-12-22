@@ -6,7 +6,7 @@ import Container from '../ui/Container';
 import Button from '../ui/Button';
 
 export default function Contact() {
-  const { t } = useLocale();
+  const { t, ui } = useLocale();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -45,7 +45,7 @@ export default function Contact() {
         message: '',
       });
     } catch {
-      setError('Failed to send message. Please try again or email us directly.');
+      setError(ui.error);
     } finally {
       setIsSubmitting(false);
     }
@@ -59,68 +59,68 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-32 bg-white">
+    <section id="contact" className="py-20 lg:py-30 bg-white">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           <div>
-            <h2 className="text-3xl lg:text-4xl font-semibold text-neutral-900 tracking-tight mb-4">
+            <h2 className="text-[2rem] lg:text-5xl font-semibold text-neutral-900 mb-4">
               {t.contact.title}
             </h2>
             <p className="text-lg text-neutral-600 mb-8">
               {t.contact.subtitle}
             </p>
 
-            <div className="space-y-6 mb-8">
+            <div className="space-y-4 mb-8">
               <a
                 href="mailto:alex@motogna.tech"
-                className="flex items-center gap-4 p-4 border border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 transition-all group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-linear-to-r from-[#e4e8ff] to-[#f5f6fa] hover:from-[#d3daff] hover:to-[#e4e8ff] transition-colors group"
               >
-                <div className="w-10 h-10 bg-neutral-100 flex items-center justify-center text-neutral-600">
+                <div className="w-11 h-11 rounded-xl bg-brand flex items-center justify-center text-white transition-transform group-hover:-rotate-6">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
                 <div>
-                  <div className="text-sm font-medium text-neutral-900">alex@motogna.tech</div>
-                  <div className="text-xs text-neutral-500">Email</div>
+                  <div className="font-semibold text-neutral-900">alex@motogna.tech</div>
+                  <div className="text-sm text-neutral-600">{ui.email}</div>
                 </div>
               </a>
 
               <a
                 href="tel:+436601759059"
-                className="flex items-center gap-4 p-4 border border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 transition-all group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-linear-to-r from-[#e4e8ff] to-[#f5f6fa] hover:from-[#d3daff] hover:to-[#e4e8ff] transition-colors group"
               >
-                <div className="w-10 h-10 bg-neutral-100 flex items-center justify-center text-neutral-600">
+                <div className="w-11 h-11 rounded-xl bg-brand flex items-center justify-center text-white transition-transform group-hover:-rotate-6">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 </div>
                 <div>
-                  <div className="text-sm font-medium text-neutral-900">+43 660 175 9059</div>
-                  <div className="text-xs text-neutral-500">Phone</div>
+                  <div className="font-semibold text-neutral-900">+43 660 175 9059</div>
+                  <div className="text-sm text-neutral-600">{ui.phone}</div>
                 </div>
               </a>
             </div>
 
             <div className="space-y-3 pt-6 border-t border-neutral-100">
               <div className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 <span className="text-neutral-600">{t.contact.location}</span>
               </div>
               <div className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                 </svg>
                 <span className="text-neutral-600">{t.contact.languages}</span>
               </div>
               <div className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span className="text-neutral-600">Response within 24 hours</span>
+                <span className="text-neutral-600">{ui.response}</span>
               </div>
             </div>
           </div>
@@ -128,20 +128,20 @@ export default function Contact() {
           {isSubmitted ? (
             <div className="flex flex-col items-center justify-center text-center p-8 border border-neutral-200 bg-neutral-50">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-8 h-8 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold text-neutral-900 mb-2">Message sent!</h3>
-              <p className="text-neutral-600 mb-4">We will get back to you within 24 hours.</p>
+              <h3 className="text-lg font-semibold text-neutral-900 mb-2">{ui.sentTitle}</h3>
+              <p className="text-neutral-600 mb-4">{ui.sentBody}</p>
               <Button variant="outline" onClick={() => setIsSubmitted(false)}>
-                Send another message
+                {ui.sendAnother}
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl bg-neutral-50 p-6 sm:p-8">
               {error && (
-                <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm">
+                <div className="p-4 bg-red-50 border border-red-200 text-error text-sm">
                   {error}
                 </div>
               )}
@@ -156,7 +156,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-neutral-300 bg-white focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition-colors"
                 />
               </div>
 
@@ -171,7 +171,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-neutral-300 bg-white focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition-colors"
                 />
               </div>
 
@@ -185,9 +185,9 @@ export default function Contact() {
                   value={formData.projectType}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors bg-white"
+                  className="w-full px-4 py-3 border border-neutral-300 bg-white focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition-colors select"
                 >
-                  <option value="">--</option>
+                  <option value="">{ui.select}</option>
                   <option value="website">{t.contact.form.projectTypes.website}</option>
                   <option value="software">{t.contact.form.projectTypes.software}</option>
                   <option value="design">{t.contact.form.projectTypes.design}</option>
@@ -206,9 +206,9 @@ export default function Contact() {
                   name="budget"
                   value={formData.budget}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors bg-white"
+                  className="w-full px-4 py-3 border border-neutral-300 bg-white focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition-colors select"
                 >
-                  <option value="">--</option>
+                  <option value="">{ui.select}</option>
                   <option value="small">{t.contact.form.budgets.small}</option>
                   <option value="medium">{t.contact.form.budgets.medium}</option>
                   <option value="large">{t.contact.form.budgets.large}</option>
@@ -227,12 +227,12 @@ export default function Contact() {
                   onChange={handleChange}
                   rows={4}
                   required
-                  className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors resize-none"
+                  className="w-full px-4 py-3 border border-neutral-300 bg-white focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition-colors resize-none"
                 />
               </div>
 
               <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? 'Sending...' : t.contact.form.submit}
+                {isSubmitting ? ui.sending : t.contact.form.submit}
               </Button>
             </form>
           )}

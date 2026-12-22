@@ -1,0 +1,55 @@
+/* Styles used only by the /demos sample sites */
+[data-demo] { letter-spacing: normal; line-height: 1.5; }
+[data-demo] section[id], [data-demo] footer[id] { scroll-margin-top: 6.5rem; }
+[data-demo] ::selection { background-color: var(--brand); color: var(--brand-ink); }
+
+/* ── Trattoria Verde ── */
+.gingham {
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, rgb(207 52 32 / 0.55) 50%, transparent 50%),
+    linear-gradient(rgb(207 52 32 / 0.55) 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+/* The plate turns as the page scrolls */
+@supports (animation-timeline: scroll()) {
+  .plate-turn { animation: plateTurn linear both; animation-timeline: scroll(); animation-range: 0 110vh; }
+}
+@keyframes plateTurn { to { rotate: 140deg; } }
+.plate { transition: opacity 0.45s ease, rotate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.plate[data-active='false'] { opacity: 0; rotate: -70deg; scale: 0.85; }
+
+/* ── PULSE Athletic: the headline gains weight and width ── */
+.wide { font-stretch: 125%; font-weight: 900; }
+.bulk {
+  display: block;
+  white-space: nowrap;
+  animation: bulkUp 1s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 140ms + 150ms);
+}
+@keyframes bulkUp { from { font-stretch: 62%; font-weight: 200; } }
+
+/* ── Nordhaus ── */
+.warmth { transition: background-color 0.3s; }
+.thermostat {
+  appearance: none;
+  height: 2.75rem;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+.thermostat::-webkit-slider-runnable-track { height: 0.75rem; border-radius: 99px; background: linear-gradient(90deg, #0b86a8, #ffb27a, #e8501a); }
+.thermostat::-moz-range-track { height: 0.75rem; border-radius: 99px; background: linear-gradient(90deg, #0b86a8, #ffb27a, #e8501a); }
+.thermostat::-webkit-slider-thumb { appearance: none; margin-top: -0.625rem; height: 2rem; width: 2rem; border-radius: 99px; border: 5px solid #fff; background: #08303b; box-shadow: 0 2px 10px rgb(8 48 59 / 0.35); }
+.thermostat::-moz-range-thumb { height: 1.4rem; width: 1.4rem; border-radius: 99px; border: 5px solid #fff; background: #08303b; box-shadow: 0 2px 10px rgb(8 48 59 / 0.35); }
+
+/* Water runs through the pipe that joins the steps */
+.pipe { background: #c9dfe4; overflow: hidden; border-radius: 99px; }
+.pipe::after { content: ''; display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(135deg, #0b86a8, #e8501a); transition: clip-path 2s ease-in-out 0.2s; clip-path: inset(0); }
+[data-inview='false'] .pipe::after { clip-path: inset(0 0 100% 0); }
+@media (min-width: 768px) { [data-inview='false'] .pipe::after { clip-path: inset(0 100% 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-turn, .bulk { animation: none; }
+  .plate, .warmth { transition: none; }
+}

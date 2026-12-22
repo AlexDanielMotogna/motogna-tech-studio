@@ -28,10 +28,11 @@ export const translations = {
       getQuote: 'Get a Quote',
     },
     hero: {
-      headline: 'Configurable software, modern websites, and product-grade design.',
+      headline: 'Software engineered',
+      headlineAccent: 'for your business.',
       subheadline: 'We build scalable digital solutions for businesses in Austria and beyond focused on clarity, performance, and long-term maintainability.',
       cta1: 'Book a Call',
-      cta2: 'See Capabilities',
+      cta2: 'See our work',
       trust1: 'Built for SMEs & startups',
       trust2: 'Transparent scope & milestones',
       trust3: 'Security & performance first',
@@ -288,13 +289,12 @@ export const translations = {
       },
     },
     tech: {
-      title: 'Tech & Quality',
-      subtitle: 'Enterprise-grade engineering practices.',
+      title: 'Well made on the inside, too.',
+      subtitle: 'A website launches once and gets used for years. This is how we make it last.',
       metrics: {
-        yearsExperience: 'Years of Experience',
-        projects: 'Projects Delivered',
-        satisfiedClients: 'Satisfied Clients',
-        technologies: 'Technologies',
+        yearsExperience: 'years of experience',
+        projects: 'projects delivered',
+        technologies: 'technologies',
         countries: 'Countries Served',
       },
       engineering: {
@@ -326,7 +326,7 @@ export const translations = {
       packages: {
         basic: {
           title: 'Basic',
-          price: '€1,200',
+          price: '€700',
           monthlyPrice: '€50',
           duration: '1–2 weeks',
           description: 'Professional landing page for small businesses.',
@@ -341,7 +341,7 @@ export const translations = {
         },
         standard: {
           title: 'Standard',
-          price: '€2,900',
+          price: '€1,200',
           monthlyPrice: '€99',
           duration: '2–4 weeks',
           description: 'Multi-page corporate site with CMS.',
@@ -357,7 +357,7 @@ export const translations = {
         },
         premium: {
           title: 'Premium',
-          price: '€5,900',
+          price: '€3,900',
           monthlyPrice: '€249',
           duration: '4–8 weeks',
           description: 'E-commerce and advanced custom sites.',
@@ -404,7 +404,7 @@ export const translations = {
       languages: 'German / English support',
     },
     footer: {
-      tagline: 'Human-driven technology. Built for clarity and scale.',
+      tagline: 'Engineered for business. Built to scale.',
       copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Privacy Policy',
@@ -607,10 +607,11 @@ export const translations = {
       getQuote: 'Angebot anfordern',
     },
     hero: {
-      headline: 'Konfigurierbare Software, moderne Websites und Design auf Produktniveau.',
+      headline: 'Software, die zu',
+      headlineAccent: 'Ihrem Unternehmen passt.',
       subheadline: 'Wir entwickeln skalierbare digitale Lösungen für Unternehmen in Österreich und darüber hinaus – mit Fokus auf Klarheit, Performance und langfristige Wartbarkeit.',
       cta1: 'Termin vereinbaren',
-      cta2: 'Leistungen ansehen',
+      cta2: 'Unsere Projekte',
       trust1: 'Für KMU & Startups',
       trust2: 'Transparenter Umfang & Meilensteine',
       trust3: 'Sicherheit & Performance zuerst',
@@ -867,12 +868,11 @@ export const translations = {
       },
     },
     tech: {
-      title: 'Technik & Qualität',
-      subtitle: 'Enterprise-Grade Engineering-Praktiken.',
+      title: 'Auch innen gut gebaut.',
+      subtitle: 'Eine Website geht einmal online und ist jahrelang im Einsatz. So bauen wir sie, damit sie hält.',
       metrics: {
         yearsExperience: 'Jahre Erfahrung',
         projects: 'Projekte geliefert',
-        satisfiedClients: 'Zufriedene Kunden',
         technologies: 'Technologien',
         countries: 'Länder bedient',
       },
@@ -983,7 +983,7 @@ export const translations = {
       languages: 'Deutsch / Englisch Support',
     },
     footer: {
-      tagline: 'Menschengetriebene Technologie. Gebaut für Klarheit und Skalierung.',
+      tagline: 'Für Unternehmen entwickelt. Für Wachstum gebaut.',
       copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Datenschutz',
@@ -1186,10 +1186,11 @@ export const translations = {
       getQuote: 'Solicitar cotización',
     },
     hero: {
-      headline: 'Software configurable, websites modernas y diseño a nivel de producto.',
+      headline: 'Software a la medida',
+      headlineAccent: 'de tu empresa.',
       subheadline: 'Creamos soluciones digitales escalables para empresas en Austria y más allá—con foco en claridad, rendimiento y mantenibilidad a largo plazo.',
       cta1: 'Agendar llamada',
-      cta2: 'Ver capacidades',
+      cta2: 'Ver proyectos',
       trust1: 'Para PYMES y startups',
       trust2: 'Alcance y metas transparentes',
       trust3: 'Seguridad y rendimiento primero',
@@ -1446,13 +1447,12 @@ export const translations = {
       },
     },
     tech: {
-      title: 'Tecnología y calidad',
-      subtitle: 'Prácticas de ingeniería enterprise-grade.',
+      title: 'Bien hecho también por dentro.',
+      subtitle: 'Una web se estrena una vez y se usa durante años. Así la hacemos para que dure.',
       metrics: {
-        yearsExperience: 'Años de Experiencia',
-        projects: 'Proyectos entregados',
-        satisfiedClients: 'Clientes satisfechos',
-        technologies: 'Tecnologías',
+        yearsExperience: 'años de experiencia',
+        projects: 'proyectos entregados',
+        technologies: 'tecnologías',
         countries: 'Países atendidos',
       },
       engineering: {
@@ -1562,7 +1562,7 @@ export const translations = {
       languages: 'Soporte en alemán / inglés',
     },
     footer: {
-      tagline: 'Tecnología impulsada por humanos. Construida para claridad y escala.',
+      tagline: 'Hecho para empresas. Preparado para crecer.',
       copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
       impressum: 'Aviso legal',
       datenschutz: 'Política de privacidad',
@@ -1765,10 +1765,11 @@ export const translations = {
       getQuote: 'Richiedi preventivo',
     },
     hero: {
-      headline: 'Software configurabile, siti web moderni e design di livello prodotto.',
+      headline: 'Software su misura',
+      headlineAccent: 'per la tua azienda.',
       subheadline: 'Realizziamo soluzioni digitali scalabili per aziende in Austria e oltre—con focus su chiarezza, performance e mantenibilità nel tempo.',
       cta1: 'Prenota una call',
-      cta2: 'Vedi capacità',
+      cta2: 'Vedi i progetti',
       trust1: 'Per PMI e startup',
       trust2: 'Scope e milestone trasparenti',
       trust3: 'Sicurezza e performance prima',
@@ -2025,13 +2026,12 @@ export const translations = {
       },
     },
     tech: {
-      title: 'Tecnologia e qualità',
-      subtitle: 'Pratiche di ingegneria enterprise-grade.',
+      title: 'Fatto bene, anche dentro.',
+      subtitle: 'Un sito va online una volta e si usa per anni. Ecco come lo costruiamo perché duri.',
       metrics: {
-        yearsExperience: 'Anni di Esperienza',
-        projects: 'Progetti consegnati',
-        satisfiedClients: 'Clienti soddisfatti',
-        technologies: 'Tecnologie',
+        yearsExperience: 'anni di esperienza',
+        projects: 'progetti consegnati',
+        technologies: 'tecnologie',
         countries: 'Paesi serviti',
       },
       engineering: {
@@ -2141,7 +2141,7 @@ export const translations = {
       languages: 'Supporto tedesco / inglese',
     },
     footer: {
-      tagline: 'Tecnologia guidata dall\'uomo. Costruita per chiarezza e scalabilità.',
+      tagline: 'Progettato per le aziende. Costruito per crescere.',
       copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Privacy Policy',
@@ -2344,10 +2344,11 @@ export const translations = {
       getQuote: 'Solicită ofertă',
     },
     hero: {
-      headline: 'Software configurabil, website-uri moderne și design la nivel de produs.',
+      headline: 'Software construit',
+      headlineAccent: 'pentru afacerea ta.',
       subheadline: 'Construim soluții digitale scalabile pentru afaceri din Austria și nu numai—cu focus pe claritate, performanță și mentenanță pe termen lung.',
       cta1: 'Programează un apel',
-      cta2: 'Vezi capabilități',
+      cta2: 'Vezi proiectele',
       trust1: 'Pentru IMM-uri și startup-uri',
       trust2: 'Scope și milestone-uri transparente',
       trust3: 'Securitate și performanță pe primul loc',
@@ -2604,13 +2605,12 @@ export const translations = {
       },
     },
     tech: {
-      title: 'Tehnologie și calitate',
-      subtitle: 'Practici de inginerie enterprise-grade.',
+      title: 'Bine făcut și pe dinăuntru.',
+      subtitle: 'Un site se lansează o dată și se folosește ani la rând. Așa îl construim ca să reziste.',
       metrics: {
-        yearsExperience: 'Ani de Experiență',
-        projects: 'Proiecte livrate',
-        satisfiedClients: 'Clienți mulțumiți',
-        technologies: 'Tehnologii',
+        yearsExperience: 'ani de experiență',
+        projects: 'proiecte livrate',
+        technologies: 'tehnologii',
         countries: 'Țări deservite',
       },
       engineering: {
@@ -2720,7 +2720,7 @@ export const translations = {
       languages: 'Suport germană / engleză',
     },
     footer: {
-      tagline: 'Tehnologie condusă de oameni. Construită pentru claritate și scalare.',
+      tagline: 'Creat pentru afaceri. Construit să crească.',
       copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Politica de confidențialitate',

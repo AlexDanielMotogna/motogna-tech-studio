@@ -1,31 +1,50 @@
 'use client';
 
-import { useState } from 'react';
+import { CSSProperties, Fragment, PointerEvent, useState } from 'react';
 import { useLocale } from '@/lib/locale-context';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
-import CodeAnimation from '../ui/CodeAnimation';
+import HeroScene, { HeroWave } from '../ui/HeroScene';
 import ContactModal from '../ui/ContactModal';
 
 export default function Hero() {
   const { t } = useLocale();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const scrollToServices = () => {
-    const servicesSection = document.getElementById('services');
-    if (servicesSection) {
-      servicesSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scrollToWork = () => {
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const renderWords = (text: string, offset = 0) =>
+    text.split(' ').map((word, i) => (
+      <Fragment key={i}>
+        <span className="hero-word" style={{ '--i': i + offset } as CSSProperties}>{word}</span>{' '}
+      </Fragment>
+    ));
+
+  // The windows in HeroScene lean towards the mouse
+  const followPointer = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--px', (((e.clientX - left) / width) * 2 - 1).toFixed(3));
+    e.currentTarget.style.setProperty('--py', (((e.clientY - top) / height) * 2 - 1).toFixed(3));
+  };
+
+  const resetPointer = (e: PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.setProperty('--px', '0');
+    e.currentTarget.style.setProperty('--py', '0');
   };
 
   return (
     <>
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-neutral-50 to-white overflow-hidden">
+      <section onPointerMove={followPointer} onPointerLeave={resetPointer} className="pt-32 pb-20 lg:pt-40 lg:pb-30 relative isolate bg-linear-to-b from-[#f7f8ff] to-white overflow-hidden">
+        <HeroWave />
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            <div className="max-w-xl pt-8">
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-semibold text-neutral-900 leading-tight tracking-tight mb-6">
-                {t.hero.headline}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="max-w-xl">
+              <h1 className="text-[clamp(2.5rem,4.2vw,3.75rem)] font-semibold text-neutral-900 leading-[1.05] mb-6">
+                {renderWords(t.hero.headline)}
+                <span className="block text-accent">{renderWords(t.hero.headlineAccent, t.hero.headline.split(' ').length)}</span>
               </h1>
               <p className="text-lg text-neutral-600 leading-relaxed mb-8">
                 {t.hero.subheadline}
@@ -34,25 +53,25 @@ export default function Hero() {
                 <Button size="lg" onClick={() => setIsModalOpen(true)}>
                   {t.hero.cta1}
                 </Button>
-                <Button variant="outline" size="lg" onClick={scrollToServices}>
+                <Button variant="outline" size="lg" onClick={scrollToWork}>
                   {t.hero.cta2}
                 </Button>
               </div>
               <div className="flex flex-wrap gap-x-8 gap-y-4">
                 <div className="flex items-center gap-2">
-                  <svg className="w-5 h-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   <span className="text-sm text-neutral-600">{t.hero.trust1}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <svg className="w-5 h-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   <span className="text-sm text-neutral-600">{t.hero.trust2}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <svg className="w-5 h-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   <span className="text-sm text-neutral-600">{t.hero.trust3}</span>
@@ -60,8 +79,8 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="relative lg:-mr-8 xl:-mr-16">
-              <CodeAnimation />
+            <div className="lg:-mr-6 xl:-mr-10">
+              <HeroScene />
             </div>
           </div>
         </Container>

@@ -1,9 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import { useLocale } from '@/lib/locale-context';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Container from '@/components/ui/Container';
+import { tones } from '@/lib/tones';
 
 function TeamContent() {
   const { t } = useLocale();
@@ -12,22 +14,22 @@ function TeamContent() {
     {
       ...t.team.members.alex,
       initials: 'AM',
-      color: 'bg-neutral-900',
+      photo: '/images/Alex.png',
     },
     {
       ...t.team.members.paul,
-      initials: 'PE',
-      color: 'bg-neutral-700',
+      initials: 'PC',
+      photo: null,
     },
     {
       ...t.team.members.madalina,
       initials: 'MM',
-      color: 'bg-neutral-500',
+      photo: null,
     },
     {
       ...t.team.members.denis,
       initials: 'DK',
-      color: 'bg-neutral-800',
+      photo: null,
     },
   ];
 
@@ -36,10 +38,10 @@ function TeamContent() {
       <Header />
       <main className="pt-20 lg:pt-24">
         {/* Hero Section */}
-        <section className="py-20 lg:py-32">
+        <section className="py-16 lg:py-24">
           <Container>
             <div className="max-w-3xl">
-              <h1 className="text-4xl lg:text-5xl font-semibold tracking-tight text-neutral-900 mb-6">
+              <h1 className="text-4xl lg:text-5xl font-semibold text-neutral-900 mb-6">
                 {t.team.hero.title}
               </h1>
               <p className="text-xl text-neutral-600">
@@ -52,14 +54,16 @@ function TeamContent() {
         {/* Team Members Section */}
         <section className="py-16 lg:py-24 bg-neutral-50">
           <Container>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
               {members.map((member, index) => (
-                <div key={index} className="bg-white border border-neutral-200 overflow-hidden group hover:border-neutral-300 hover:shadow-sm transition-all">
+                <div key={index} className="bg-white rounded-2xl overflow-hidden transition-transform duration-250 hover:-translate-y-1.5">
                   {/* Avatar placeholder */}
-                  <div className={`${member.color} aspect-square flex items-center justify-center`}>
-                    <span className="text-4xl lg:text-5xl font-semibold text-white">
-                      {member.initials}
-                    </span>
+                  <div className={`${tones[index].solid} relative overflow-hidden aspect-[4/3] flex items-center justify-center`}>
+                    {member.photo ? (
+                      <Image src={member.photo} alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-contain object-right-bottom" />
+                    ) : (
+                      <span className="text-5xl font-semibold text-white" aria-hidden="true">{member.initials}</span>
+                    )}
                   </div>
 
                   {/* Content */}
@@ -79,7 +83,7 @@ function TeamContent() {
                       {member.skills.map((skill, skillIndex) => (
                         <span
                           key={skillIndex}
-                          className="px-2 py-1 bg-neutral-100 text-neutral-600 text-xs"
+                          className="rounded-full px-2.5 py-1 bg-neutral-100 text-neutral-700 text-xs"
                         >
                           {skill}
                         </span>

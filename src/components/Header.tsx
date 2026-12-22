@@ -10,7 +10,7 @@ import ContactModal from './ui/ContactModal';
 import Logo from './ui/Logo';
 
 export default function Header() {
-  const { t } = useLocale();
+  const { t, ui } = useLocale();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHomeMenuOpen, setIsHomeMenuOpen] = useState(false);
@@ -39,8 +39,8 @@ export default function Header() {
     { href: '#services', label: t.nav.services },
     { href: '#work', label: t.nav.work },
     { href: '#process', label: t.nav.process },
-    { href: '#tech', label: t.nav.tech },
     { href: '#pricing', label: t.nav.pricing },
+    { href: '#tech', label: t.nav.tech },
     { href: '#contact', label: t.nav.contact },
   ];
 
@@ -67,13 +67,14 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-sm border-b border-neutral-100' : 'bg-transparent'
+        style={{ viewTransitionName: 'site-header' }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-250 ${isScrolled ? 'bg-white/95 backdrop-blur-sm border-b border-neutral-100' : isMobileMenuOpen ? 'bg-white' : 'bg-transparent'
           }`}
       >
         <Container>
           <nav className="flex items-center justify-between h-16 lg:h-20">
-            <Link href="/">
-              <Logo className="h-10 w-auto" variant="dark" />
+            <Link href="/" aria-label="MOTOGNA Tech Studio">
+              <Logo className="w-40 lg:w-44" variant="dark" />
             </Link>
 
             {/* Desktop Navigation */}
@@ -82,9 +83,10 @@ export default function Header() {
               <div className="relative" ref={homeMenuRef}>
                 <button
                   onClick={() => setIsHomeMenuOpen(!isHomeMenuOpen)}
-                  className="flex items-center gap-1 text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
+                  aria-expanded={isHomeMenuOpen}
+                  className="flex items-center gap-1 text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
                 >
-                  Home
+                  {ui.home}
                   <svg
                     className={`w-4 h-4 transition-transform ${isHomeMenuOpen ? 'rotate-180' : ''}`}
                     fill="none"
@@ -96,19 +98,19 @@ export default function Header() {
                 </button>
 
                 {isHomeMenuOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-neutral-200 shadow-lg py-2">
+                  <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-neutral-200 shadow-lg py-2 overflow-hidden">
                     <button
                       onClick={handleHomeClick}
                       className="w-full text-left px-4 py-2 text-sm font-medium text-neutral-900 hover:bg-neutral-50 transition-colors"
                     >
-                      Home
+                      {ui.home}
                     </button>
                     <div className="border-t border-neutral-100 my-1"></div>
                     {homeSections.map((item) => (
                       <button
                         key={item.href}
                         onClick={() => handleSectionClick(item.href)}
-                        className="w-full text-left px-4 py-2 text-sm text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
+                        className="w-full text-left px-4 py-2 text-sm text-neutral-600 hover:text-accent hover:bg-neutral-50 transition-colors"
                       >
                         {item.label}
                       </button>
@@ -119,16 +121,23 @@ export default function Header() {
 
               <Link
                 href="/about"
-                className="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
+                className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
               >
                 {t.nav.about || 'Über uns'}
               </Link>
 
               <Link
                 href="/team"
-                className="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
+                className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
               >
                 {t.nav.team || 'Team'}
+              </Link>
+
+              <Link
+                href="/demos"
+                className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
+              >
+                Demos
               </Link>
             </div>
 
@@ -147,8 +156,9 @@ export default function Header() {
               <LanguageSelector />
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 text-neutral-600 hover:text-neutral-900"
-                aria-label="Toggle menu"
+                className="p-2 text-neutral-600 hover:text-accent"
+                aria-label={ui.menu}
+                aria-expanded={isMobileMenuOpen}
               >
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   {isMobileMenuOpen ? (
@@ -163,7 +173,7 @@ export default function Header() {
 
           {/* Mobile Menu */}
           {isMobileMenuOpen && (
-            <div className="lg:hidden py-4 border-t border-neutral-100 bg-white">
+            <div className="lg:hidden py-4 border-t border-neutral-100 bg-white max-h-[calc(100dvh-4rem)] overflow-y-auto">
               <div className="flex flex-col gap-1">
                 {/* Home section with subsections */}
                 <div className="px-4 py-2">
@@ -172,7 +182,7 @@ export default function Header() {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-sm font-semibold text-neutral-900"
                   >
-                    Home
+                    {ui.home}
                   </Link>
                 </div>
                 <div className="pl-8 flex flex-col gap-1 mb-2">
@@ -180,7 +190,7 @@ export default function Header() {
                     <button
                       key={item.href}
                       onClick={() => handleSectionClick(item.href)}
-                      className="text-left px-4 py-1.5 text-sm text-neutral-500 hover:text-neutral-900 transition-colors"
+                      className="text-left px-4 py-1.5 text-sm text-neutral-500 hover:text-accent transition-colors"
                     >
                       {item.label}
                     </button>
@@ -192,7 +202,7 @@ export default function Header() {
                 <Link
                   href="/about"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-accent hover:bg-neutral-50 transition-colors"
                 >
                   {t.nav.about || 'Über uns'}
                 </Link>
@@ -200,9 +210,17 @@ export default function Header() {
                 <Link
                   href="/team"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-accent hover:bg-neutral-50 transition-colors"
                 >
                   {t.nav.team || 'Team'}
+                </Link>
+
+                <Link
+                  href="/demos"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-accent hover:bg-neutral-50 transition-colors"
+                >
+                  Demos
                 </Link>
 
                 <div className="flex flex-col gap-2 px-4 pt-4 border-t border-neutral-100 mt-2">

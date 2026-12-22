@@ -1,218 +1,201 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useLocale } from '@/lib/locale-context';
 import Container from '../ui/Container';
+import InView from '../ui/InView';
+import { AlertScene, CodeScene, GrowthScene, PrivacyScene, SpeedScene, TestScene } from '../ui/PracticeScenes';
+import CountUp from '../ui/CountUp';
 
 export default function Tech() {
-  const { t } = useLocale();
+  const { t, ui } = useLocale();
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  // Scrolling pushes the logos along; they ease back to their normal pace
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let boost = 0;
+    let frame = 0;
+
+    const settle = () => {
+      boost = boost < 0.05 ? 0 : boost * 0.94;
+      marqueeRef.current?.querySelectorAll('.marquee-track').forEach((track) => {
+        track.getAnimations().forEach((animation) => { animation.playbackRate = 1 + boost; });
+      });
+      frame = boost ? requestAnimationFrame(settle) : 0;
+    };
+    const onScroll = () => {
+      boost = Math.min(boost + Math.abs(window.scrollY - lastY) / 60, 7);
+      lastY = window.scrollY;
+      if (!frame) frame = requestAnimationFrame(settle);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const technologies = [
     // Frontend
-    { name: 'Next.js', category: 'Frontend' },
-    { name: 'React', category: 'Frontend' },
-    { name: 'React Native', category: 'Mobile' },
-    { name: 'Vue.js', category: 'Frontend' },
-    { name: 'Tailwind CSS', category: 'Styling' },
-    { name: 'SCSS/CSS', category: 'Styling' },
+    { name: 'Next.js', logo: 'nextjs' },
+    { name: 'React', logo: 'react' },
+    { name: 'React Native', logo: 'react' },
+    { name: 'Vue.js', logo: 'vue' },
+    { name: 'Tailwind CSS', logo: 'tailwind' },
+    { name: 'SCSS/CSS', logo: 'sass' },
     // Languages
-    { name: 'TypeScript', category: 'Language' },
-    { name: 'JavaScript', category: 'Language' },
-    { name: 'Java', category: 'Language' },
-    { name: 'Kotlin', category: 'Language' },
-    { name: 'Python', category: 'Language' },
-    { name: 'PHP', category: 'Language' },
+    { name: 'TypeScript', logo: 'typescript' },
+    { name: 'JavaScript', logo: 'javascript' },
+    { name: 'Java', logo: 'java' },
+    { name: 'Kotlin', logo: 'kotlin' },
+    { name: 'Python', logo: 'python' },
+    { name: 'PHP', logo: 'php' },
     // Backend
-    { name: 'Node.js', category: 'Backend' },
-    { name: 'Express', category: 'Backend' },
-    { name: 'Prisma', category: 'ORM' },
+    { name: 'Node.js', logo: 'nodejs' },
+    { name: 'Express', logo: 'express' },
+    { name: 'Prisma', logo: 'prisma' },
     // CMS
-    { name: 'WordPress', category: 'CMS' },
-    { name: 'Sanity', category: 'CMS' },
-    { name: 'Strapi', category: 'CMS' },
+    { name: 'WordPress', logo: 'wordpress' },
+    { name: 'Sanity', logo: 'sanity' },
+    { name: 'Strapi', logo: 'strapi' },
     // Database
-    { name: 'PostgreSQL', category: 'Database' },
-    { name: 'MongoDB', category: 'Database' },
-    { name: 'MySQL', category: 'Database' },
-    { name: 'Redis', category: 'Cache' },
-    { name: 'Firebase', category: 'Database' },
+    { name: 'PostgreSQL', logo: 'postgresql' },
+    { name: 'MongoDB', logo: 'mongodb' },
+    { name: 'MySQL', logo: 'mysql' },
+    { name: 'Redis', logo: 'redis' },
+    { name: 'Firebase', logo: 'firebase' },
     // Web3
-    { name: 'Solana', category: 'Web3' },
-    { name: 'Web3.js', category: 'Web3' },
-    { name: 'Smart Contracts', category: 'Web3' },
+    { name: 'Solana', logo: 'solana' },
+    { name: 'Web3.js', logo: 'web3js' },
+    { name: 'Smart Contracts', logo: 'solidity' },
     // Mobile
-    { name: 'Flutter', category: 'Mobile' },
-    { name: 'Android', category: 'Mobile' },
-    { name: 'iOS (Swift)', category: 'Mobile' },
-    { name: 'Expo', category: 'Mobile' },
+    { name: 'Flutter', logo: 'flutter' },
+    { name: 'Android', logo: 'android' },
+    { name: 'iOS (Swift)', logo: 'apple' },
+    { name: 'Expo', logo: 'expo' },
     // DevOps & Cloud
-    { name: 'Docker', category: 'DevOps' },
-    { name: 'AWS', category: 'Cloud' },
-    { name: 'Google Cloud', category: 'Cloud' },
-    { name: 'Vercel', category: 'Hosting' },
-    { name: 'Netlify', category: 'Hosting' },
+    { name: 'Docker', logo: 'docker' },
+    { name: 'AWS', logo: 'aws' },
+    { name: 'Google Cloud', logo: 'googlecloud' },
+    { name: 'Vercel', logo: 'vercel' },
+    { name: 'Netlify', logo: 'netlify' },
     // Design
-    { name: 'Figma', category: 'Design' },
-    { name: 'Adobe XD', category: 'Design' },
-    { name: 'Photoshop', category: 'Design' },
-    { name: 'Illustrator', category: 'Design' },
+    { name: 'Figma', logo: 'figma' },
+    { name: 'Adobe XD', logo: 'xd' },
+    { name: 'Photoshop', logo: 'photoshop' },
+    { name: 'Illustrator', logo: 'illustrator' },
     // Analytics & Tools
-    { name: 'GA4', category: 'Analytics' },
-    { name: 'PostHog', category: 'Analytics' },
-    { name: 'Sentry', category: 'Monitoring' },
+    { name: 'GA4', logo: 'googleanalytics' },
+    { name: 'PostHog', logo: 'posthog' },
+    { name: 'Sentry', logo: 'sentry' },
   ];
 
-  const practices = [
-    {
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      ),
-      title: 'Security First',
-      description: 'OWASP guidelines, input validation, encrypted data at rest and in transit, regular dependency audits.',
-    },
-    {
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-      title: 'Performance',
-      description: 'Core Web Vitals optimization, lazy loading, image optimization, CDN delivery, caching strategies.',
-    },
-    {
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-        </svg>
-      ),
-      title: 'Testing & QA',
-      description: 'Unit tests, integration tests, E2E testing with Playwright, automated CI/CD pipelines.',
-    },
-    {
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-      ),
-      title: 'Code Quality',
-      description: 'Clean architecture, mandatory code reviews, linting, type safety, comprehensive documentation.',
-    },
-    {
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>
-      ),
-      title: 'Scalability',
-      description: 'Horizontal scaling, microservices-ready architecture, database optimization, load balancing.',
-    },
-    {
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-        </svg>
-      ),
-      title: 'Monitoring',
-      description: 'Real-time error tracking, performance monitoring, uptime alerts, analytics dashboards.',
-    },
+  const tiles = [
+    { span: 'lg:col-span-4', color: 'bg-[#18181b]', scene: <SpeedScene /> },
+    { span: 'lg:col-span-2', color: 'bg-[#18181b]', scene: <PrivacyScene /> },
+    { span: 'lg:col-span-2', color: 'bg-[#18181b]', scene: <AlertScene alerts={ui.alerts} /> },
+    { span: 'lg:col-span-4', color: 'bg-[#18181b]', scene: <CodeScene /> },
+    { span: 'lg:col-span-3', color: 'bg-[#18181b]', scene: <TestScene /> },
+    { span: 'lg:col-span-3', color: 'bg-accent', scene: <GrowthScene modules={ui.modules} /> },
   ];
 
   const metrics = [
     { value: '8', label: t.tech.metrics.yearsExperience },
     { value: '25+', label: t.tech.metrics.projects },
-    { value: '100%', label: t.tech.metrics.satisfiedClients },
     { value: '30+', label: t.tech.metrics.technologies },
   ];
 
+  const half = Math.ceil(technologies.length / 2);
+  const rows = [technologies.slice(0, half), technologies.slice(half)];
+
   return (
-    <section id="tech" className="py-20 lg:py-32 bg-neutral-900 text-white">
+    <section id="tech" className="py-20 lg:py-30 bg-black text-white overflow-hidden">
       <Container>
-        <div className="max-w-2xl mb-16">
-          <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight mb-4">
+        <div className="mb-12 max-w-4xl lg:mb-16">
+          <h2 className="mb-5 text-[2.5rem] font-semibold leading-[1.05] lg:text-7xl">
             {t.tech.title}
           </h2>
-          <p className="text-lg text-neutral-400">
+          <p className="max-w-3xl text-pretty text-xl leading-normal text-[#a1a1aa] lg:text-2xl">
             {t.tech.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
-          {metrics.map((metric, index) => (
-            <div key={index} className="text-center p-6 border border-neutral-800 bg-neutral-800/30">
-              <div className="text-3xl lg:text-4xl font-bold text-white mb-2">{metric.value}</div>
-              <div className="text-sm text-neutral-400">{metric.label}</div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-6 lg:gap-5">
+          {tiles.map((tile, index) => (
+            <InView key={index} className={`flex flex-col overflow-hidden rounded-2xl ${tile.color} ${tile.span}`}>
+              <p className={`max-w-2xl text-pretty px-8 pt-8 text-xl font-medium leading-snug tracking-[-0.025em] lg:px-10 lg:pt-10 lg:text-2xl ${tile.color === 'bg-accent' ? 'text-white/85' : 'text-[#a1a1aa]'}`}>
+                <strong className="font-semibold text-white">{ui.practices[index].title}</strong>{' '}
+                {ui.practices[index].description}
+              </p>
+              {tile.scene}
+            </InView>
+          ))}
+        </div>
+
+        <dl className="mt-24 grid grid-cols-1 gap-10 sm:grid-cols-3 lg:mt-32">
+          {metrics.map((metric) => (
+            <div key={metric.label} className="flex flex-col-reverse">
+              <dt className="mt-2 text-lg text-[#a1a1aa]">{metric.label}</dt>
+              <dd className="text-7xl font-semibold leading-none tracking-[-0.05em] lg:text-8xl"><CountUp value={metric.value} /></dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 className="sr-only">{ui.stack}</h3>
+        <div ref={marqueeRef} className="marquee mt-16 space-y-8 mx-[calc(50%-50vw)] lg:mt-20">
+          {rows.map((row, rowIndex) => (
+            <div key={rowIndex} className="overflow-hidden motion-reduce:overflow-x-auto">
+              <div className={`marquee-track flex w-max ${rowIndex % 2 ? 'reverse' : ''}`}>
+                {[false, true].map((isCopy) => (
+                  <ul key={String(isCopy)} aria-hidden={isCopy} className="flex">
+                    {row.map((tech) => (
+                      <li key={tech.name} className="flex w-28 flex-col items-center gap-3 text-center text-[13px] text-[#a1a1aa]">
+                        {/* White tile, so dark logos stay readable in their real colours */}
+                        <span className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-[1.05rem] bg-white">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={`/images/tech/${tech.logo}.svg`} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                        </span>
+                        {tech.name}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="mb-20">
-          <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-8">
-            Technology Stack
-          </h3>
-          <div className="flex flex-wrap gap-3">
-            {technologies.map((tech, index) => (
-              <div
-                key={index}
-                className="group relative px-4 py-2.5 bg-neutral-800/50 border border-neutral-700 hover:border-neutral-500 transition-colors"
-              >
-                <span className="text-sm font-medium text-neutral-200">{tech.name}</span>
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-neutral-700 text-xs text-neutral-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                  {tech.category}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-8">
-            {t.tech.engineering.title}
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practices.map((practice, index) => (
-              <div key={index} className="p-6 border border-neutral-800 bg-neutral-800/20 hover:bg-neutral-800/40 transition-colors">
-                <div className="w-12 h-12 bg-neutral-800 flex items-center justify-center mb-4 text-neutral-400">
-                  {practice.icon}
-                </div>
-                <h4 className="text-lg font-semibold text-white mb-2">{practice.title}</h4>
-                <p className="text-sm text-neutral-400 leading-relaxed">{practice.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-20 pt-12 border-t border-neutral-800">
+        <div className="mt-20 border-t border-white/15 pt-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h4 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4">
-                Compliance
+              <h4 className="text-sm font-semibold text-white mb-3">
+                {ui.compliance}
               </h4>
               <ul className="space-y-2">
-                <li className="text-sm text-neutral-400">GDPR Ready</li>
-                <li className="text-sm text-neutral-400">WCAG 2.1 AA</li>
-                <li className="text-sm text-neutral-400">ISO 27001 Practices</li>
+                <li className="text-sm text-[#a1a1aa]">GDPR Ready</li>
+                <li className="text-sm text-[#a1a1aa]">{ui.wcagGoal}</li>
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4">
-                Integrations
+              <h4 className="text-sm font-semibold text-white mb-3">
+                {ui.integrations}
               </h4>
               <ul className="space-y-2">
-                <li className="text-sm text-neutral-400">Payment: Stripe, PayPal</li>
-                <li className="text-sm text-neutral-400">Auth: OAuth, SAML, SSO</li>
-                <li className="text-sm text-neutral-400">APIs: REST, GraphQL</li>
+                <li className="text-sm text-[#a1a1aa]">Stripe, PayPal</li>
+                <li className="text-sm text-[#a1a1aa]">OAuth, SAML, SSO</li>
+                <li className="text-sm text-[#a1a1aa]">REST, GraphQL</li>
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4">
-                Tools & Workflow
+              <h4 className="text-sm font-semibold text-white mb-3">
+                {ui.workflow}
               </h4>
               <ul className="space-y-2">
-                <li className="text-sm text-neutral-400">Git, GitHub Actions</li>
-                <li className="text-sm text-neutral-400">Figma, Storybook</li>
-                <li className="text-sm text-neutral-400">Jira, Linear, Notion</li>
+                <li className="text-sm text-[#a1a1aa]">Git, GitHub Actions</li>
+                <li className="text-sm text-[#a1a1aa]">Figma, Storybook</li>
+                <li className="text-sm text-[#a1a1aa]">Jira, Linear, Notion</li>
               </ul>
             </div>
           </div>

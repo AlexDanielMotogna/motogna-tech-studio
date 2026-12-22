@@ -2,11 +2,13 @@
 
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
 import { Locale, defaultLocale, locales, getTranslation } from './i18n';
+import { uiCopy, UiCopy } from './ui-copy';
 
 interface LocaleContextType {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   t: ReturnType<typeof getTranslation>;
+  ui: UiCopy;
 }
 
 const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
@@ -45,6 +47,11 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     setLocaleState(detectedLocale);
   }, []);
 
+  // Keep <html lang> in sync for screen readers and browser translation
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale);
     if (typeof window !== 'undefined') {
@@ -55,7 +62,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const t = getTranslation(locale);
 
   return (
-    <LocaleContext.Provider value={{ locale, setLocale, t }}>
+    <LocaleContext.Provider value={{ locale, setLocale, t, ui: uiCopy[locale] }}>
       {children}
     </LocaleContext.Provider>
   );

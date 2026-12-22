@@ -1,8 +1,10 @@
 'use client';
 
+import { CSSProperties } from 'react';
 import { useLocale } from '@/lib/locale-context';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
+import InView from '../ui/InView';
 
 export default function Pricing() {
   const { t } = useLocale();
@@ -26,10 +28,10 @@ export default function Pricing() {
   ];
 
   return (
-    <section id="pricing" className="py-20 lg:py-32 bg-neutral-50">
+    <section id="pricing" className="py-20 lg:py-30 bg-neutral-50">
       <Container>
         <div className="max-w-2xl mb-12 lg:mb-16">
-          <h2 className="text-3xl lg:text-4xl font-semibold text-neutral-900 tracking-tight mb-4">
+          <h2 className="text-[2rem] lg:text-5xl font-semibold text-neutral-900 mb-4">
             {t.pricing.title}
           </h2>
           <p className="text-lg text-neutral-600">
@@ -37,18 +39,18 @@ export default function Pricing() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12 items-stretch">
           {packages.map((pkg) => (
-            <div
+            <InView
               key={pkg.key}
               className={`relative flex flex-col p-8 transition-all duration-200 ${
                 pkg.highlighted
-                  ? 'bg-neutral-900 text-white border border-neutral-900 shadow-lg md:-translate-y-2'
-                  : 'bg-white border border-neutral-200 hover:border-neutral-300 hover:shadow-sm text-neutral-900'
+                  ? 'bg-brand bg-brand-live text-white rounded-2xl shadow-xl shadow-[#3045ff]/30 lg:-translate-y-3'
+                  : 'bg-white rounded-2xl ring-1 ring-neutral-200 hover:ring-2 hover:ring-accent text-neutral-900'
               }`}
             >
               {pkg.highlighted && (
-                <div className="absolute -top-3 left-8 px-3 py-1 bg-white text-neutral-900 text-xs font-semibold tracking-wide uppercase">
+                <div className="absolute top-7 right-8 rounded-full px-3 py-1 bg-white text-accent text-xs font-semibold">
                   {t.pricing.popular}
                 </div>
               )}
@@ -58,19 +60,19 @@ export default function Pricing() {
               </h3>
 
               <div className="flex items-baseline gap-2 mb-2">
-                <span className={`text-sm ${pkg.highlighted ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                <span className={`text-sm ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
                   {t.pricing.startingFrom}
                 </span>
-                <span className={`text-3xl font-semibold ${pkg.highlighted ? 'text-white' : 'text-neutral-900'}`}>
+                <span className={`text-4xl font-semibold ${pkg.highlighted ? 'text-white' : 'text-neutral-900'}`}>
                   {pkg.data.price}
                 </span>
               </div>
 
-              <div className={`text-sm mb-5 ${pkg.highlighted ? 'text-neutral-400' : 'text-neutral-500'}`}>
+              <div className={`text-sm mb-5 ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
                 {pkg.data.duration}
               </div>
 
-              <p className={`text-sm mb-6 ${pkg.highlighted ? 'text-neutral-300' : 'text-neutral-600'}`}>
+              <p className={`text-sm mb-6 ${pkg.highlighted ? 'text-white' : 'text-neutral-600'}`}>
                 {pkg.data.description}
               </p>
 
@@ -78,14 +80,15 @@ export default function Pricing() {
                 {pkg.data.features.map((feature, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm">
                     <svg
-                      className={`w-5 h-5 flex-shrink-0 mt-0.5 ${pkg.highlighted ? 'text-white' : 'text-neutral-900'}`}
+                      style={{ '--i': i } as CSSProperties}
+                      className={`tick w-5 h-5 flex-shrink-0 mt-0.5 ${pkg.highlighted ? 'text-white' : 'text-accent'}`}
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      <path pathLength={1} strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span className={pkg.highlighted ? 'text-neutral-200' : 'text-neutral-700'}>
+                    <span className={pkg.highlighted ? 'text-white' : 'text-neutral-700'}>
                       {feature}
                     </span>
                   </li>
@@ -94,24 +97,24 @@ export default function Pricing() {
 
               <div
                 className={`mb-4 pt-4 border-t ${
-                  pkg.highlighted ? 'border-neutral-700' : 'border-neutral-200'
+                  pkg.highlighted ? 'border-white/25' : 'border-neutral-200'
                 }`}
               >
                 <div className="flex items-baseline gap-1">
                   <span className={`text-xs font-semibold ${pkg.highlighted ? 'text-white' : 'text-neutral-900'}`}>
                     + {pkg.data.monthlyPrice}
                   </span>
-                  <span className={`text-[11px] ${pkg.highlighted ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                  <span className={`text-[13px] ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
                     {t.pricing.monthlyPer}
                   </span>
                 </div>
-                <div className={`text-[11px] ${pkg.highlighted ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                <div className={`text-[13px] ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
                   {t.pricing.monthlyRequired}
                 </div>
               </div>
 
               <Button
-                variant={pkg.highlighted ? 'primary' : 'outline'}
+                variant={pkg.highlighted ? 'inverse' : 'secondary'}
                 className="w-full"
                 onClick={() => {
                   const element = document.querySelector('#contact');
@@ -122,7 +125,7 @@ export default function Pricing() {
               >
                 {t.pricing.cta}
               </Button>
-            </div>
+            </InView>
           ))}
         </div>
 

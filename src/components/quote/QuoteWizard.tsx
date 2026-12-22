@@ -183,13 +183,13 @@ export default function QuoteWizard() {
       case 'monitor':
         return (
           <svg className={`w-8 h-8 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
         );
       case 'smartphone':
         return (
           <svg className={`w-8 h-8 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
         );
       case 'devices':
@@ -197,11 +197,11 @@ export default function QuoteWizard() {
         return (
           <div className="flex items-center gap-2">
             <svg className={`w-7 h-7 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             <span className={colorClass}>+</span>
             <svg className={`w-6 h-6 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
           </div>
         );
@@ -239,9 +239,9 @@ export default function QuoteWizard() {
                     <button
                       key={platform.id}
                       onClick={() => handlePlatformSelect(platform.id)}
-                      className={`p-6 text-left border transition-all ${
+                      className={`flex flex-col items-start p-6 text-left border transition-all ${
                         isSelected
-                          ? 'border-neutral-900 bg-neutral-900 text-white'
+                          ? 'border-accent bg-accent text-white'
                           : 'border-neutral-200 bg-white hover:border-neutral-400'
                       }`}
                     >
@@ -273,9 +273,9 @@ export default function QuoteWizard() {
                   <button
                     key={type.id}
                     onClick={() => handleProjectTypeSelect(type.id)}
-                    className={`p-6 text-left border transition-all ${
+                    className={`flex flex-col items-start p-6 text-left border transition-all ${
                       quoteState.projectType === type.id
-                        ? 'border-neutral-900 bg-neutral-900 text-white'
+                        ? 'border-accent bg-accent text-white'
                         : 'border-neutral-200 bg-white hover:border-neutral-400'
                     }`}
                   >
@@ -308,7 +308,7 @@ export default function QuoteWizard() {
                     onClick={() => handlePageToggle(page.id)}
                     className={`p-4 text-left border transition-all ${
                       quoteState.selectedPages.includes(page.id)
-                        ? 'border-neutral-900 bg-neutral-900 text-white'
+                        ? 'border-accent bg-accent text-white'
                         : 'border-neutral-200 bg-white hover:border-neutral-400'
                     }`}
                   >
@@ -348,7 +348,7 @@ export default function QuoteWizard() {
                     onClick={() => handleFeatureToggle(feature.id)}
                     className={`p-4 text-left border transition-all ${
                       quoteState.selectedFeatures.includes(feature.id)
-                        ? 'border-neutral-900 bg-neutral-900 text-white'
+                        ? 'border-accent bg-accent text-white'
                         : 'border-neutral-200 bg-white hover:border-neutral-400'
                     }`}
                   >
@@ -396,9 +396,9 @@ export default function QuoteWizard() {
                   <button
                     key={design.id}
                     onClick={() => handleDesignSelect(design.id)}
-                    className={`p-6 text-left border transition-all ${
+                    className={`flex flex-col items-start p-6 text-left border transition-all ${
                       quoteState.designOption === design.id
-                        ? 'border-neutral-900 bg-neutral-900 text-white'
+                        ? 'border-accent bg-accent text-white'
                         : 'border-neutral-200 bg-white hover:border-neutral-400'
                     }`}
                   >
@@ -490,19 +490,19 @@ export default function QuoteWizard() {
               {isSent ? (
                 <div className="mt-8 p-8 bg-green-50 border border-green-200 text-center">
                   <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-8 h-8 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h2 className="text-xl font-semibold text-green-800 mb-2">
+                  <h2 className="text-xl font-semibold text-success mb-2">
                     Quote Request Sent!
                   </h2>
-                  <p className="text-green-700">
+                  <p className="text-success">
                     We will review your project and get back to you within 24 hours.
                   </p>
                 </div>
               ) : (
-                <div className="mt-8 p-6 bg-neutral-900 text-white text-center">
+                <div className="mt-8 p-6 bg-accent text-white text-center">
                   <h2 className="text-xl font-semibold mb-2">{t.quote.summary.ctaTitle}</h2>
                   <p className="text-neutral-400 mb-4">{t.quote.summary.ctaSubtitle}</p>
                   <button
@@ -548,7 +548,7 @@ export default function QuoteWizard() {
                 disabled={!canProceed()}
                 className={`px-6 py-2 font-medium transition-colors ${
                   canProceed()
-                    ? 'bg-neutral-900 text-white hover:bg-neutral-800'
+                    ? 'bg-accent text-white hover:bg-accent-dark'
                     : 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
                 }`}
               >
@@ -558,7 +558,7 @@ export default function QuoteWizard() {
               <button
                 onClick={isSent ? undefined : openContactModal}
                 disabled={isSent}
-                className="px-6 py-2 bg-neutral-900 text-white font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2 bg-accent text-white font-medium hover:bg-accent-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSent ? 'Sent!' : t.quote.summary.sendQuote}
               </button>
@@ -596,28 +596,28 @@ export default function QuoteWizard() {
               <div className="space-y-4">
                 <div>
                   <label htmlFor="contact-name" className="block text-sm font-medium text-neutral-700 mb-1">
-                    Name <span className="text-red-500">*</span>
+                    Name <span className="text-error">*</span>
                   </label>
                   <input
                     type="text"
                     id="contact-name"
                     value={contactInfo.name}
                     onChange={(e) => setContactInfo({ ...contactInfo, name: e.target.value })}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors"
+                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors"
                     placeholder="Your name"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="contact-email" className="block text-sm font-medium text-neutral-700 mb-1">
-                    Email <span className="text-red-500">*</span>
+                    Email <span className="text-error">*</span>
                   </label>
                   <input
                     type="email"
                     id="contact-email"
                     value={contactInfo.email}
                     onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors"
+                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -631,7 +631,7 @@ export default function QuoteWizard() {
                     id="contact-phone"
                     value={contactInfo.phone}
                     onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors"
+                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors"
                     placeholder="+49 123 456 789"
                   />
                 </div>
@@ -645,14 +645,14 @@ export default function QuoteWizard() {
                     value={contactInfo.notes}
                     onChange={(e) => setContactInfo({ ...contactInfo, notes: e.target.value })}
                     rows={3}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors resize-none"
                     placeholder="Any additional details about your project..."
                   />
                 </div>
               </div>
 
               {sendError && (
-                <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm">
+                <div className="mt-4 p-3 bg-red-50 border border-red-200 text-error text-sm">
                   {sendError}
                 </div>
               )}
@@ -667,7 +667,7 @@ export default function QuoteWizard() {
                 <button
                   onClick={handleSendQuote}
                   disabled={isSending}
-                  className="flex-1 px-4 py-3 bg-neutral-900 text-white font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 px-4 py-3 bg-accent text-white font-medium hover:bg-accent-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSending ? 'Sending...' : 'Send Quote Request'}
                 </button>

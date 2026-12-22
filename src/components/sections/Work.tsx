@@ -1,234 +1,149 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Image from 'next/image';
 import { useLocale } from '@/lib/locale-context';
+import { FilterType, ProjectMeta, projectGradient, projectsMeta } from '@/lib/projects';
+import { prefersReducedMotion } from '@/lib/motion';
 import Container from '../ui/Container';
-import GalleryModal from '../ui/GalleryModal';
+import LogoIcon from '../ui/LogoIcon';
+import ProjectModal from '../ui/ProjectModal';
 
-interface ProjectGalleryPreviewProps {
-  images: string[];
-  title: string;
-  viewGalleryLabel: string;
-  onOpen: () => void;
-}
+const WIDE = 'lg:col-span-4';
+const HALF = 'lg:col-span-3';
+const THIRD = 'lg:col-span-2';
 
-function ProjectGalleryPreview({ images, title, viewGalleryLabel, onOpen }: ProjectGalleryPreviewProps) {
-  const [index, setIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+// Card widths on the 6-column grid; every row adds up to 6
+const layouts: Record<number, string[]> = {
+  2: [HALF, HALF],
+  3: [THIRD, THIRD, THIRD],
+  4: [WIDE, THIRD, THIRD, WIDE],
+  9: [WIDE, THIRD, THIRD, WIDE, THIRD, THIRD, THIRD, HALF, HALF],
+};
 
-  useEffect(() => {
-    if (isPaused || images.length <= 1) return;
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % images.length);
-    }, 4000);
-    return () => clearInterval(id);
-  }, [isPaused, images.length]);
+function ProjectCard({ project, span, onOpen }: { project: ProjectMeta; span: string; onOpen: () => void }) {
+  const { t, ui } = useLocale();
+  const data = t.work.projects[project.key];
+  const shots = project.gallery?.slice(0, 5) ?? [];
+  const shotCount = shots.length;
 
-  const goTo = (e: React.MouseEvent, target: number) => {
-    e.stopPropagation();
-    setIndex(((target % images.length) + images.length) % images.length);
+  // The browser window flips through the project's screenshots while the card is
+  // hovered or focused, or while it is mid-screen on touch devices
+  const cardRef = useRef<HTMLButtonElement>(null);
+  const loaded = useRef(new Set<number>());
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const [shot, setShot] = useState(0);
+
+  const play = () => {
+    if (shotCount < 2 || prefersReducedMotion()) return;
+    setHasPlayed(true);
+    setIsPlaying(true);
+  };
+  const stop = () => {
+    setIsPlaying(false);
+    setShot(0);
   };
 
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setShot((current) => {
+        const next = (current + 1) % shotCount;
+        return next === 0 || loaded.current.has(next) ? next : current;
+      });
+    }, 1500);
+    return () => clearInterval(timer);
+  }, [isPlaying, shotCount]);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || shotCount < 2 || prefersReducedMotion() || !window.matchMedia('(hover: none)').matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setHasPlayed(true);
+        else setShot(0);
+        setIsPlaying(entry.isIntersecting);
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [shotCount]);
+
   return (
-    <div
-      className="relative w-full aspect-[16/9] bg-neutral-50 group overflow-hidden cursor-pointer"
+    <button
+      ref={cardRef}
+      type="button"
       onClick={onOpen}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      role="button"
-      tabIndex={0}
-      aria-label={`Open gallery for ${title}`}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onOpen();
-        }
-      }}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') play(); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') stop(); }}
+      onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) play(); }}
+      onBlur={stop}
+      style={{ backgroundImage: projectGradient(project), viewTransitionName: `project-${project.key}` }}
+      className={`group relative flex h-[25rem] flex-col overflow-hidden rounded-2xl text-left cursor-pointer transition-transform duration-250 hover:-translate-y-1.5 focus-visible:outline-accent ${
+        project.darkText ? 'text-neutral-900' : 'text-white'
+      } ${span}`}
     >
-      {images.map((src, i) => (
-        <Image
-          key={src}
-          src={src}
-          alt={`${title} ${i + 1}`}
-          fill
-          className={`object-contain transition-opacity duration-700 ${
-            i === index ? 'opacity-100' : 'opacity-0'
-          }`}
-          sizes="(max-width: 1024px) 100vw, 1024px"
-          quality={95}
-          unoptimized
-          priority={i === 0}
-        />
-      ))}
+      <span className="flex w-full items-start justify-between gap-4 p-6 lg:p-7">
+        <span className="min-w-0">
+          <span className="block text-xl sm:text-2xl font-semibold hyphens-auto break-words">{data.title}</span>
+          <span className="mt-1 block text-sm">{data.industry}</span>
+        </span>
+        {project.isLive && (
+          <span className="flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-neutral-900">
+            <span className="h-2 w-2 rounded-full bg-[#087f5b] live-dot" />
+            {ui.live}
+          </span>
+        )}
+      </span>
 
-      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center pointer-events-none">
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 px-4 py-2 bg-white text-neutral-900 text-sm font-medium">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 16l4-4a3 3 0 014 0l4 4M14 14l1-1a3 3 0 014 0l1 1M14 8h.01" />
-          </svg>
-          {viewGalleryLabel} ({images.length})
-        </div>
-      </div>
-
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={(e) => goTo(e, index - 1)}
-            className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white text-neutral-900 opacity-0 group-hover:opacity-100 transition-opacity"
-            aria-label="Previous image"
-          >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            onClick={(e) => goTo(e, index + 1)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white text-neutral-900 opacity-0 group-hover:opacity-100 transition-opacity"
-            aria-label="Next image"
-          >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                onClick={(e) => goTo(e, i)}
-                className={`h-1.5 transition-all ${
-                  i === index ? 'w-6 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
-                }`}
-                aria-label={`Go to image ${i + 1}`}
+      {shotCount > 0 ? (
+        <span className="relative mx-6 lg:mx-7 mt-auto block h-[16.5rem] self-stretch overflow-hidden rounded-t-xl bg-white shadow-2xl translate-y-4 transition-transform duration-250 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0">
+          <span className="flex h-7 items-center gap-1.5 bg-neutral-100 px-3" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-neutral-300" />
+            <span className="h-2 w-2 rounded-full bg-neutral-300" />
+            <span className="h-2 w-2 rounded-full bg-neutral-300" />
+          </span>
+          <span className="absolute inset-x-0 bottom-0 top-7">
+            {(hasPlayed ? shots : shots.slice(0, 1)).map((src, i) => (
+              <Image
+                key={src}
+                src={src}
+                alt=""
+                fill
+                quality={90}
+                sizes="(max-width: 1024px) 100vw, 800px"
+                onLoad={() => loaded.current.add(i)}
+                className={`object-cover object-top transition-opacity duration-250 ${i === 0 || i === shot ? 'opacity-100' : 'opacity-0'}`}
               />
             ))}
-          </div>
-        </>
+          </span>
+        </span>
+      ) : (
+        <span className="mt-auto flex w-full items-end justify-between gap-6 p-6 lg:p-7">
+          <span className="block max-w-md leading-relaxed">{data.description}</span>
+          <LogoIcon variant="light" className="hidden sm:block w-28 shrink-0" />
+        </span>
       )}
-
-      <div className="absolute top-3 right-3 px-2 py-1 bg-black/60 text-white text-xs font-medium backdrop-blur-sm">
-        {index + 1} / {images.length}
-      </div>
-    </div>
+    </button>
   );
 }
-
-type FilterType = 'all' | 'platforms' | 'software' | 'websites';
-
-type ProjectKey = 'rhinos' | 'ecohousing' | 'tradefighters' | 'filipbonat' | 'teamtrainer' | 'restaurantedel' | 'azmoldovan' | 'l2pcontrol' | 'schrattererdbau';
-
-interface ProjectMeta {
-  id: number;
-  key: ProjectKey;
-  stack: string[];
-  category: FilterType;
-  url?: string;
-  isLive: boolean;
-  gallery?: string[];
-}
-
-const buildGallery = (folder: string, count: number, startIndex = 1): string[] =>
-  Array.from({ length: count }, (_, i) =>
-    `/images/${folder}/${String(i + startIndex).padStart(2, '0')}.png`
-  );
-
-const rhinosGallery = buildGallery('Rhinos-training', 21);
-const teamTrainerGallery = buildGallery('Team-Trainer', 16);
-const azMoldovanGallery = buildGallery('Az-Moldovan', 3);
-const edelRestaurantGallery = buildGallery('Edel-Restaurant', 9);
-const filipBonatGallery = buildGallery('Filip-Bonat', 7);
-const l2pControlGallery = buildGallery('L2P-Controll', 6);
-const schratterGallery = buildGallery('Schratter', 10);
-const tradefightersGallery = buildGallery('Tfc.gg', 17);
-
-const projectsMeta: ProjectMeta[] = [
-  {
-    id: 1,
-    key: 'rhinos',
-    stack: ['React', 'TypeScript', 'Vite', 'MUI', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
-    category: 'platforms',
-    url: 'https://rhinos-training.at',
-    isLive: true,
-    gallery: rhinosGallery,
-  },
-  {
-    id: 2,
-    key: 'ecohousing',
-    stack: ['React', 'TypeScript', 'Vite', 'MUI', 'Firebase', 'Thirdweb', 'Chart.js', 'Bootstrap'],
-    category: 'platforms',
-    url: 'https://www.ecohousing-uruguay.com',
-    isLive: true,
-  },
-  {
-    id: 3,
-    key: 'tradefighters',
-    stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'Prisma', 'Solana', 'Anchor', 'WebSockets'],
-    category: 'platforms',
-    url: 'https://tradefighters.xyz',
-    isLive: true,
-    gallery: tradefightersGallery,
-  },
-  {
-    id: 4,
-    key: 'filipbonat',
-    stack: ['React', 'TypeScript', 'Vite', 'Bootstrap', 'SCSS', 'AOS'],
-    category: 'websites',
-    url: 'https://filip-bonat-deploy.vercel.app',
-    isLive: true,
-    gallery: filipBonatGallery,
-  },
-  {
-    id: 5,
-    key: 'teamtrainer',
-    stack: ['React', 'TypeScript', 'Vite', 'MUI', 'Express', 'Prisma', 'PWA', 'Cloudinary'],
-    category: 'software',
-    isLive: false,
-    gallery: teamTrainerGallery,
-  },
-  {
-    id: 6,
-    key: 'restaurantedel',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
-    category: 'websites',
-    url: 'https://restaurant-edel.at',
-    isLive: true,
-    gallery: edelRestaurantGallery,
-  },
-  {
-    id: 7,
-    key: 'azmoldovan',
-    stack: ['WordPress', 'PHP', 'CSS', 'JavaScript'],
-    category: 'websites',
-    url: 'https://az-moldovan.at',
-    isLive: true,
-    gallery: azMoldovanGallery,
-  },
-  {
-    id: 8,
-    key: 'l2pcontrol',
-    stack: ['React', 'FastAPI', 'PostgreSQL', 'WebSocket', 'Python', 'TanStack Query', 'Tailwind CSS'],
-    category: 'software',
-    url: 'https://l2p-control-zehr.vercel.app',
-    isLive: true,
-    gallery: l2pControlGallery,
-  },
-  {
-    id: 9,
-    key: 'schrattererdbau',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'Vercel'],
-    category: 'websites',
-    url: 'https://www.schratter-erdbau.at',
-    isLive: true,
-    gallery: schratterGallery,
-  },
-];
 
 export default function Work() {
   const { t } = useLocale();
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
-  const [expandedProject, setExpandedProject] = useState<number | null>(null);
-  const [galleryProject, setGalleryProject] = useState<ProjectMeta | null>(null);
+  const [openProject, setOpenProject] = useState<ProjectMeta | null>(null);
+
+  const changeFilter = (filter: FilterType) => {
+    if (!document.startViewTransition || prefersReducedMotion()) {
+      setActiveFilter(filter);
+      return;
+    }
+    // ready rejects when the browser skips the animation; the filter still applies
+    document.startViewTransition(() => flushSync(() => setActiveFilter(filter))).ready.catch(() => {});
+  };
 
   const filters: { key: FilterType; label: string }[] = [
     { key: 'all', label: t.work.filters.all },
@@ -237,31 +152,29 @@ export default function Work() {
     { key: 'websites', label: t.work.filters.websites },
   ];
 
-  const filteredProjects = activeFilter === 'all'
-    ? projectsMeta
-    : projectsMeta.filter((p) => p.category === activeFilter);
+  // Projects without screenshots go last
+  const visible = projectsMeta
+    .filter((p) => activeFilter === 'all' || p.category === activeFilter)
+    .sort((a, b) => Number(!a.gallery) - Number(!b.gallery));
+  const spans = layouts[visible.length] ?? visible.map(() => HALF);
 
   return (
-    <section id="work" className="py-20 lg:py-32 bg-neutral-50">
+    <section id="work" className="py-20 lg:py-30 bg-neutral-50">
       <Container>
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-14">
           <div className="max-w-2xl">
-            <h2 className="text-3xl lg:text-4xl font-semibold text-neutral-900 tracking-tight mb-4">
-              {t.work.title}
-            </h2>
-            <p className="text-lg text-neutral-600">
-              {t.work.subtitle}
-            </p>
+            <h2 className="text-[2rem] lg:text-5xl font-semibold text-neutral-900 mb-4">{t.work.title}</h2>
+            <p className="text-lg text-neutral-600">{t.work.subtitle}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1 self-start lg:self-auto rounded-2xl bg-white ring-1 ring-neutral-200 p-1.5">
             {filters.map((filter) => (
               <button
                 key={filter.key}
-                onClick={() => setActiveFilter(filter.key)}
+                type="button"
+                onClick={() => changeFilter(filter.key)}
+                aria-pressed={activeFilter === filter.key}
                 className={`px-4 py-2 text-sm font-medium transition-colors ${
-                  activeFilter === filter.key
-                    ? 'bg-neutral-900 text-white'
-                    : 'bg-white text-neutral-600 hover:bg-neutral-100 border border-neutral-200'
+                  activeFilter === filter.key ? 'btn-brand text-white' : 'text-neutral-700 hover:text-accent'
                 }`}
               >
                 {filter.label}
@@ -270,121 +183,16 @@ export default function Work() {
           </div>
         </div>
 
-        <div className="space-y-6">
-          {filteredProjects.map((project) => {
-            const projectData = t.work.projects[project.key];
-            return (
-              <article
-                key={project.id}
-                className="bg-white border border-neutral-200 hover:border-neutral-300 transition-all duration-200 overflow-hidden"
-              >
-                {project.gallery && project.gallery.length > 0 && (
-                  <ProjectGalleryPreview
-                    images={project.gallery}
-                    title={projectData.title}
-                    viewGalleryLabel={t.work.viewGallery}
-                    onOpen={() => setGalleryProject(project)}
-                  />
-                )}
-                <div className="p-6 lg:p-8">
-                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-semibold text-neutral-900">{projectData.title}</h3>
-                        {project.isLive && (
-                          <span className="px-2 py-0.5 text-xs font-medium bg-green-100 text-green-700 rounded-full">
-                            Live
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-neutral-500 mb-4">
-                        <span>{projectData.client}</span>
-                        <span>·</span>
-                        <span>{projectData.industry}</span>
-                      </div>
-                      <p className="text-neutral-600 leading-relaxed max-w-3xl">
-                        {projectData.description}
-                      </p>
-                    </div>
-                    {project.url && (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 border border-neutral-200 text-sm font-medium text-neutral-700 hover:bg-neutral-50 hover:border-neutral-300 transition-colors shrink-0"
-                      >
-                        {t.work.visitSite}
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </a>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.stack.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="px-3 py-1 text-xs font-medium bg-neutral-100 text-neutral-700"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <button
-                    onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
-                    className="text-sm font-medium text-neutral-600 hover:text-neutral-900 flex items-center gap-1 transition-colors"
-                  >
-                    {expandedProject === project.id ? t.work.showLess : t.work.viewFeatures}
-                    <svg
-                      className={`w-4 h-4 transition-transform ${expandedProject === project.id ? 'rotate-180' : ''}`}
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-
-                  {expandedProject === project.id && (
-                    <div className="mt-6 pt-6 border-t border-neutral-100">
-                      <h4 className="text-sm font-semibold text-neutral-900 mb-4">{t.work.keyFeatures}</h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {projectData.features.map((feature, index) => (
-                          <div key={index} className="flex items-start gap-2">
-                            <svg className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                            </svg>
-                            <span className="text-sm text-neutral-600">{feature}</span>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="mt-6 p-4 bg-neutral-50">
-                        <p className="text-sm text-neutral-600">
-                          <span className="font-medium text-neutral-900">{t.work.result}:</span> {projectData.outcome}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </article>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+          {visible.map((project, index) => (
+            <ProjectCard key={project.key} project={project} span={spans[index]} onOpen={() => setOpenProject(project)} />
+          ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <p className="text-sm text-neutral-500">{t.work.ndaNote}</p>
-        </div>
+        <p className="mt-10 text-center text-sm text-neutral-500">{t.work.ndaNote}</p>
       </Container>
 
-      {galleryProject && galleryProject.gallery && (
-        <GalleryModal
-          images={galleryProject.gallery}
-          title={t.work.projects[galleryProject.key].title}
-          onClose={() => setGalleryProject(null)}
-        />
-      )}
+      {openProject && <ProjectModal project={openProject} onClose={() => setOpenProject(null)} />}
     </section>
   );
 }

@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import Link from 'next/link';
+import { tones } from '@/lib/tones';
 
 function AboutContent() {
   const { t } = useLocale();
@@ -17,7 +18,7 @@ function AboutContent() {
       description: t.about.values.quality.description,
       icon: (
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       ),
     },
@@ -26,8 +27,8 @@ function AboutContent() {
       description: t.about.values.transparency.description,
       icon: (
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
         </svg>
       ),
     },
@@ -36,7 +37,7 @@ function AboutContent() {
       description: t.about.values.partnership.description,
       icon: (
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
         </svg>
       ),
     },
@@ -47,10 +48,10 @@ function AboutContent() {
       <Header />
       <main className="pt-20 lg:pt-24">
         {/* Hero Section */}
-        <section className="py-20 lg:py-32">
+        <section className="py-16 lg:py-24">
           <Container>
             <div className="max-w-3xl">
-              <h1 className="text-4xl lg:text-5xl font-semibold tracking-tight text-neutral-900 mb-6">
+              <h1 className="text-4xl lg:text-5xl font-semibold text-neutral-900 mb-6">
                 {t.about.hero.title}
               </h1>
               <p className="text-xl text-neutral-600">
@@ -65,7 +66,7 @@ function AboutContent() {
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               <div>
-                <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 tracking-tight mb-8">
+                <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-8">
                   {t.about.story.title}
                 </h2>
                 <div className="space-y-6 text-neutral-600 leading-relaxed">
@@ -74,15 +75,14 @@ function AboutContent() {
                   {'p3' in t.about.story && <p className="font-medium text-neutral-900">{(t.about.story as { p3: string }).p3}</p>}
                 </div>
               </div>
-              <div className="relative aspect-[4/3] bg-neutral-100 overflow-hidden">
+              <div className="relative aspect-[4/3] rounded-2xl bg-brand bg-brand-live overflow-hidden">
                 <Image
                   src="/images/Alex.png"
                   alt="Alex Daniel Motogna"
                   fill
-                  className="object-contain object-right"
+                  className="object-contain object-right-bottom"
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  quality={95}
-                  unoptimized
+                  quality={90}
                   priority
                 />
               </div>
@@ -93,19 +93,19 @@ function AboutContent() {
         {/* Values Section */}
         <section className="py-16 lg:py-24">
           <Container>
-            <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 tracking-tight mb-12">
+            <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-12">
               {t.about.values.title}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {values.map((value, index) => (
-                <div key={index} className="group">
-                  <div className="w-12 h-12 bg-neutral-100 flex items-center justify-center mb-4 text-neutral-700 group-hover:bg-neutral-900 group-hover:text-white transition-colors">
+                <div key={index} className={`group rounded-2xl p-6 ${tones[index].soft}`}>
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-white transition-transform group-hover:-rotate-6 ${tones[index].solid}`}>
                     {value.icon}
                   </div>
                   <h3 className="text-lg font-semibold text-neutral-900 mb-2">
                     {value.title}
                   </h3>
-                  <p className="text-neutral-600 text-sm leading-relaxed">
+                  <p className="text-neutral-700 text-sm leading-relaxed">
                     {value.description}
                   </p>
                 </div>
@@ -115,13 +115,13 @@ function AboutContent() {
         </section>
 
         {/* Approach Section */}
-        <section className="py-16 lg:py-24 bg-neutral-900 text-white">
+        <section className="py-16 lg:py-24 bg-night text-white">
           <Container>
             <div className="max-w-3xl">
-              <h2 className="text-2xl lg:text-3xl font-semibold tracking-tight mb-6">
+              <h2 className="text-2xl lg:text-3xl font-semibold mb-6">
                 {t.about.approach.title}
               </h2>
-              <p className="text-neutral-300 text-lg leading-relaxed">
+              <p className="text-[#cfd5ef] text-lg leading-relaxed">
                 {t.about.approach.description}
               </p>
             </div>
@@ -132,7 +132,7 @@ function AboutContent() {
         <section className="py-16 lg:py-24">
           <Container>
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 tracking-tight mb-4">
+              <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-4">
                 {t.about.cta.title}
               </h2>
               <p className="text-neutral-600 mb-8">

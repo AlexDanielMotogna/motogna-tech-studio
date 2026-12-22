@@ -256,7 +256,7 @@ Titlu profesional: Furnizor servicii IT
               </svg>
               Back
             </Link>
-            <h1 className="text-3xl lg:text-4xl font-semibold text-neutral-900 tracking-tight mb-4">
+            <h1 className="text-3xl lg:text-4xl font-semibold text-neutral-900 mb-4">
               {t.title}
             </h1>
             <p className="text-lg text-neutral-600 mb-12">

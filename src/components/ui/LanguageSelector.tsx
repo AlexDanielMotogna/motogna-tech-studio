@@ -39,7 +39,7 @@ export default function LanguageSelector() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 py-1 w-36 bg-white border border-neutral-200 shadow-lg z-50">
+        <div className="absolute right-0 mt-2 py-1 w-36 bg-white border border-neutral-200 shadow-lg z-50 overflow-hidden">
           {locales.map((loc: Locale) => (
             <button
               key={loc}
@@ -48,7 +48,7 @@ export default function LanguageSelector() {
                 setIsOpen(false);
               }}
               className={`w-full px-4 py-2 text-left text-sm hover:bg-neutral-50 transition-colors ${
-                locale === loc ? 'text-neutral-900 font-medium bg-neutral-50' : 'text-neutral-600'
+                locale === loc ? 'text-neutral-900 font-medium bg-accent-soft' : 'text-neutral-600'
               }`}
             >
               {localeNames[loc]}
