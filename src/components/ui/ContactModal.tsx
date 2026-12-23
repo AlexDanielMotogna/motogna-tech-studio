@@ -72,9 +72,8 @@ function Dialog({ onClose }: { onClose: () => void }) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className="contact-modal m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-3xl bg-white p-0 text-left shadow-[0_30px_80px_rgba(16,21,50,0.35)]"
     >
-      <div className="relative overflow-hidden bg-linear-to-r from-[#eef2ff] to-[#c9d7ff] py-8 pl-6 pr-40 sm:py-12 sm:pl-8">
+      <div className="relative flex h-40 items-center overflow-hidden bg-linear-to-r from-[#eef2ff] to-[#c9d7ff] pl-6 pr-32 sm:pl-8">
         <h2 id="contact-modal-title" className="text-2xl text-neutral-900 sm:text-[1.7rem]">{t.nav.bookCall}</h2>
-        <p className="mt-1.5 text-neutral-600">MOTOGNA Tech Studio</p>
         <Image src="/images/Alex.png" alt="" width={400} height={400} quality={90} className="absolute bottom-0 right-0 h-[92%] w-40 object-contain object-right-bottom" />
         <button
           type="button"

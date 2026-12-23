@@ -395,7 +395,7 @@ export const translations = {
     },
     footer: {
       tagline: 'Engineered for business. Built to scale.',
-      copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
+      copyright: '© {year} Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Privacy Policy',
     },
@@ -516,7 +516,7 @@ export const translations = {
       story: {
         title: 'Our story',
         headline: 'A practical vision for better software.',
-        p1: 'MOTOGNA Tech Studio started with something we kept seeing: small companies need reliable software, but getting it built is often slow, complicated and expensive.',
+        p1: 'It started with something we kept seeing: small companies need reliable software, but getting it built is often slow, complicated and expensive.',
         p2: 'So we work directly with you, keep the process short and build only what your business needs.',
       },
       values: {
@@ -549,7 +549,7 @@ export const translations = {
       hero: {
         title: 'Meet the team',
         titleAccent: 'and collaborators',
-        subtitle: 'MOTOGNA Tech Studio works with a network of independent professionals who join specific projects and bring expertise in development, design and sales.',
+        subtitle: 'We work with a network of independent professionals who join specific projects and bring expertise in development, design and sales.',
       },
       founder: 'Founder',
       external: 'External collaborator',
@@ -964,7 +964,7 @@ export const translations = {
     },
     footer: {
       tagline: 'Für Unternehmen entwickelt. Für Wachstum gebaut.',
-      copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
+      copyright: '© {year} Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Datenschutz',
     },
@@ -1085,7 +1085,7 @@ export const translations = {
       story: {
         title: 'Unsere Geschichte',
         headline: 'Bessere Software, praktisch gedacht.',
-        p1: 'Am Anfang von MOTOGNA Tech Studio stand eine Beobachtung: Kleine Unternehmen brauchen zuverlässige Software, doch die Entwicklung ist oft langsam, kompliziert und teuer.',
+        p1: 'Am Anfang stand eine Beobachtung: Kleine Unternehmen brauchen zuverlässige Software, doch die Entwicklung ist oft langsam, kompliziert und teuer.',
         p2: 'Deshalb arbeiten wir direkt mit Ihnen, halten die Wege kurz und bauen nur, was Ihr Unternehmen wirklich braucht.',
       },
       values: {
@@ -1118,7 +1118,7 @@ export const translations = {
       hero: {
         title: 'Unser Team',
         titleAccent: 'und Netzwerk',
-        subtitle: 'MOTOGNA Tech Studio arbeitet mit einem Netzwerk selbstständiger Fachleute, die bei einzelnen Projekten mitwirken und Erfahrung in Entwicklung, Design und Vertrieb einbringen.',
+        subtitle: 'Wir arbeiten mit einem Netzwerk selbstständiger Fachleute, die bei einzelnen Projekten mitwirken und Erfahrung in Entwicklung, Design und Vertrieb einbringen.',
       },
       founder: 'Gründer',
       external: 'Freie Mitarbeit',
@@ -1533,7 +1533,7 @@ export const translations = {
     },
     footer: {
       tagline: 'Hecho para empresas. Preparado para crecer.',
-      copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
+      copyright: '© {year} Alex Daniel Motogna',
       impressum: 'Aviso legal',
       datenschutz: 'Política de privacidad',
     },
@@ -1654,7 +1654,7 @@ export const translations = {
       story: {
         title: 'Nuestra historia',
         headline: 'Una visión práctica para un software mejor.',
-        p1: 'MOTOGNA Tech Studio nació de algo que veíamos a menudo: las pequeñas empresas necesitan un software fiable, pero desarrollarlo suele ser lento, complicado y caro.',
+        p1: 'Todo empezó con algo que veíamos a menudo: las pequeñas empresas necesitan un software fiable, pero desarrollarlo suele ser lento, complicado y caro.',
         p2: 'Por eso trabajamos directamente contigo, con un proceso corto, y creamos solo lo que tu negocio necesita.',
       },
       values: {
@@ -1687,7 +1687,7 @@ export const translations = {
       hero: {
         title: 'Conoce al equipo',
         titleAccent: 'y colaboradores',
-        subtitle: 'MOTOGNA Tech Studio trabaja con una red de profesionales independientes que colaboran en proyectos específicos, aportando experiencia en desarrollo, diseño y estrategia comercial.',
+        subtitle: 'Trabajamos con una red de profesionales independientes que colaboran en proyectos específicos, aportando experiencia en desarrollo, diseño y estrategia comercial.',
       },
       founder: 'Fundador',
       external: 'Colaboración externa',
@@ -2102,7 +2102,7 @@ export const translations = {
     },
     footer: {
       tagline: 'Progettato per le aziende. Costruito per crescere.',
-      copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
+      copyright: '© {year} Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Privacy Policy',
     },
@@ -2223,7 +2223,7 @@ export const translations = {
       story: {
         title: 'La nostra storia',
         headline: 'Una visione pratica per un software migliore.',
-        p1: 'MOTOGNA Tech Studio è nato da qualcosa che vedevamo spesso: le piccole imprese hanno bisogno di software affidabile, ma realizzarlo è spesso lento, complicato e costoso.',
+        p1: 'Tutto è nato da qualcosa che vedevamo spesso: le piccole imprese hanno bisogno di software affidabile, ma realizzarlo è spesso lento, complicato e costoso.',
         p2: 'Per questo lavoriamo direttamente con te, con un processo breve, e realizziamo solo ciò che serve alla tua azienda.',
       },
       values: {
@@ -2256,7 +2256,7 @@ export const translations = {
       hero: {
         title: 'Conosci il team',
         titleAccent: 'e i collaboratori',
-        subtitle: 'MOTOGNA Tech Studio lavora con una rete di professionisti indipendenti che collaborano a progetti specifici, con esperienza in sviluppo, design e strategia commerciale.',
+        subtitle: 'Lavoriamo con una rete di professionisti indipendenti che collaborano a progetti specifici, con esperienza in sviluppo, design e strategia commerciale.',
       },
       founder: 'Fondatore',
       external: 'Collaborazione esterna',
@@ -2671,7 +2671,7 @@ export const translations = {
     },
     footer: {
       tagline: 'Creat pentru afaceri. Construit să crească.',
-      copyright: '© {year} MOTOGNA Tech Studio – Alex Daniel Motogna',
+      copyright: '© {year} Alex Daniel Motogna',
       impressum: 'Impressum',
       datenschutz: 'Politica de confidențialitate',
     },
@@ -2792,7 +2792,7 @@ export const translations = {
       story: {
         title: 'Povestea noastră',
         headline: 'O viziune practică pentru un software mai bun.',
-        p1: 'MOTOGNA Tech Studio a pornit de la ceva ce vedeam des: firmele mici au nevoie de software fiabil, dar dezvoltarea lui este adesea lentă, complicată și scumpă.',
+        p1: 'Totul a pornit de la ceva ce vedeam des: firmele mici au nevoie de software fiabil, dar dezvoltarea lui este adesea lentă, complicată și scumpă.',
         p2: 'De aceea lucrăm direct cu tine, cu un proces scurt, și construim doar ce îi trebuie afacerii tale.',
       },
       values: {
@@ -2825,7 +2825,7 @@ export const translations = {
       hero: {
         title: 'Cunoaște echipa',
         titleAccent: 'și colaboratorii',
-        subtitle: 'MOTOGNA Tech Studio lucrează cu o rețea de profesioniști independenți care colaborează la proiecte specifice și aduc experiență în dezvoltare, design și vânzări.',
+        subtitle: 'Lucrăm cu o rețea de profesioniști independenți care colaborează la proiecte specifice și aduc experiență în dezvoltare, design și vânzări.',
       },
       founder: 'Fondator',
       external: 'Colaborare externă',

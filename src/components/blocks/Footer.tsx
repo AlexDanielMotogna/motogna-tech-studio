@@ -64,7 +64,7 @@ export default function Footer({
           {brandName}
         </p>
         <p className="mt-10 text-sm opacity-80">
-          © {year} {brandName}. Demo-Konzept, gebaut von MOTOGNA Tech Studio.
+          © {year} {brandName}. Beispielseite, kein echter Betrieb.
         </p>
       </div>
     </footer>
