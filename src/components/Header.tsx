@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLocale } from '@/lib/locale-context';
+import { stripLocale } from '@/lib/locale-path';
 import Container from './ui/Container';
 import Button from './ui/Button';
 import LanguageHint from './ui/LanguageHint';
@@ -12,6 +14,7 @@ import Logo from './ui/Logo';
 
 export default function Header() {
   const { t, ui, path } = useLocale();
+  const page = stripLocale(usePathname());
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHomeMenuOpen, setIsHomeMenuOpen] = useState(false);
@@ -122,21 +125,24 @@ export default function Header() {
 
               <Link
                 href={path('/about')}
-                className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
+                aria-current={page === '/about' ? 'page' : undefined}
+                className="border-b-2 border-transparent py-1 text-sm font-medium text-neutral-600 hover:text-accent transition-colors aria-[current=page]:border-accent aria-[current=page]:text-accent"
               >
                 {t.nav.about || 'Über uns'}
               </Link>
 
               <Link
                 href={path('/team')}
-                className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
+                aria-current={page === '/team' ? 'page' : undefined}
+                className="border-b-2 border-transparent py-1 text-sm font-medium text-neutral-600 hover:text-accent transition-colors aria-[current=page]:border-accent aria-[current=page]:text-accent"
               >
                 {t.nav.team || 'Team'}
               </Link>
 
               <Link
                 href={path('/demos')}
-                className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
+                aria-current={page === '/demos' ? 'page' : undefined}
+                className="border-b-2 border-transparent py-1 text-sm font-medium text-neutral-600 hover:text-accent transition-colors aria-[current=page]:border-accent aria-[current=page]:text-accent"
               >
                 Demos
               </Link>

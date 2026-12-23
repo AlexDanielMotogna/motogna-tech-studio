@@ -1,157 +1,127 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useLocale } from '@/lib/locale-context';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Container from '@/components/ui/Container';
-import Button from '@/components/ui/Button';
-import Link from 'next/link';
-import { tones } from '@/lib/tones';
+import Label from '@/components/ui/Label';
+import PageHero from '@/components/ui/PageHero';
 
-function AboutContent() {
+const primary = 'btn-brand inline-flex items-center gap-3 rounded-lg px-6 py-3 font-medium text-white';
+
+function Arrow({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`h-4 w-4 ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 12h16m-6-6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export default function About() {
   const { t, path } = useLocale();
-
-  const values = [
-    {
-      title: t.about.values.quality.title,
-      description: t.about.values.quality.description,
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-    },
-    {
-      title: t.about.values.transparency.title,
-      description: t.about.values.transparency.description,
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-        </svg>
-      ),
-    },
-    {
-      title: t.about.values.partnership.title,
-      description: t.about.values.partnership.description,
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-        </svg>
-      ),
-    },
-  ];
+  const { hero, story, values, approach, cta } = t.about;
 
   return (
     <>
       <Header />
-      <main className="pt-20 lg:pt-24">
-        {/* Hero Section */}
-        <section className="py-16 lg:py-24">
-          <Container>
-            <div className="max-w-3xl">
-              <h1 className="text-4xl lg:text-5xl font-semibold text-neutral-900 mb-6">
-                {t.about.hero.title}
-              </h1>
-              <p className="text-xl text-neutral-600">
-                {t.about.hero.subtitle}
-              </p>
-            </div>
-          </Container>
-        </section>
+      <main>
+        <PageHero
+          label={t.nav.about}
+          title={hero.title}
+          titleAccent={hero.titleAccent}
+          subtitle={hero.subtitle}
+          image="/images/about-coding.jpg"
+          imageClass="object-left-top lg:translate-y-12"
+        >
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a href="#story" className={primary}>
+              {story.title}
+              <Arrow className="rotate-90" />
+            </a>
+            <Link
+              href={path('/#contact')}
+              className="inline-flex items-center rounded-lg border border-neutral-300 bg-white px-6 py-3 font-medium text-neutral-900 transition-colors hover:border-accent hover:text-accent"
+            >
+              {cta.button}
+            </Link>
+          </div>
+        </PageHero>
 
-        {/* Story Section */}
-        <section className="py-16 lg:py-24 bg-neutral-50">
+        <section id="story" className="py-20 lg:py-28">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              <div>
-                <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-8">
-                  {t.about.story.title}
-                </h2>
-                <div className="space-y-6 text-neutral-600 leading-relaxed">
-                  <p>{t.about.story.p1}</p>
-                  <p>{t.about.story.p2}</p>
-                  {'p3' in t.about.story && <p className="font-medium text-neutral-900">{(t.about.story as { p3: string }).p3}</p>}
-                </div>
-              </div>
-              <div className="relative aspect-[4/3] rounded-2xl bg-brand bg-brand-live overflow-hidden">
+            <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-linear-to-b from-[#b9cdf3] to-[#e9f0fd]">
                 <Image
                   src="/images/Alex.png"
                   alt="Alex Daniel Motogna"
                   fill
-                  className="object-contain object-right-bottom"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
                   quality={90}
-                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-top"
                 />
+              </div>
+              <div>
+                <Label>{story.title}</Label>
+                <h2 className="mt-5 text-[2rem] text-neutral-900 lg:text-5xl">{story.headline}</h2>
+                <div className="mt-6 max-w-xl space-y-4 text-pretty text-lg text-neutral-600">
+                  <p>{story.p1}</p>
+                  <p>{story.p2}</p>
+                </div>
               </div>
             </div>
           </Container>
         </section>
 
-        {/* Values Section */}
-        <section className="py-16 lg:py-24">
+        <section className="pb-20 lg:pb-28">
           <Container>
-            <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-12">
-              {t.about.values.title}
+            <h2 className="[font:inherit] [letter-spacing:inherit]">
+              <Label>{values.title}</Label>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {values.map((value, index) => (
-                <div key={index} className={`group rounded-2xl p-6 ${tones[index].soft}`}>
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-white transition-transform group-hover:-rotate-6 ${tones[index].solid}`}>
-                    {value.icon}
-                  </div>
-                  <h3 className="text-lg font-semibold text-neutral-900 mb-2">
-                    {value.title}
-                  </h3>
-                  <p className="text-neutral-700 text-sm leading-relaxed">
-                    {value.description}
-                  </p>
+            <div className="mt-8 grid divide-y divide-neutral-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {[values.quality, values.transparency, values.partnership].map((value) => (
+                <div key={value.title} className="py-6 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 lg:px-12">
+                  <h3 className="text-2xl text-neutral-900">{value.title}</h3>
+                  <p className="mt-2 max-w-xs text-pretty text-neutral-600">{value.description}</p>
                 </div>
               ))}
             </div>
           </Container>
         </section>
 
-        {/* Approach Section */}
-        <section className="py-16 lg:py-24 bg-night text-white">
+        <section className="relative isolate overflow-hidden bg-ink py-16 text-white lg:py-20">
+          <svg aria-hidden="true" viewBox="0 0 1440 320" preserveAspectRatio="none" className="absolute inset-0 -z-10 h-full w-full">
+            <path d="M620 320C860 190 1010 250 1160 190S1340 60 1440 40V320Z" fill="#1a2768" />
+            <path d="M760 320C940 250 1080 300 1230 250S1390 160 1440 150V320Z" fill="#243694" />
+          </svg>
           <Container>
-            <div className="max-w-3xl">
-              <h2 className="text-2xl lg:text-3xl font-semibold mb-6">
-                {t.about.approach.title}
+            <Label dark>{approach.title}</Label>
+            <div className="mt-6 grid items-center gap-6 lg:grid-cols-2 lg:gap-0">
+              <h2 className="text-[2rem] lg:text-5xl">
+                {approach.headline.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
               </h2>
-              <p className="text-[#cfd5ef] text-lg leading-relaxed">
-                {t.about.approach.description}
+              <p className="max-w-lg text-pretty text-lg text-[#dfe4fa] lg:border-l lg:border-white/40 lg:py-3 lg:pl-12">
+                {approach.description}
               </p>
             </div>
           </Container>
         </section>
 
-        {/* CTA Section */}
-        <section className="py-16 lg:py-24">
+        <section className="py-20 text-center lg:py-28">
           <Container>
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-4">
-                {t.about.cta.title}
-              </h2>
-              <p className="text-neutral-600 mb-8">
-                {t.about.cta.subtitle}
-              </p>
-              <Link href={path('/#contact')}>
-                <Button size="lg">
-                  {t.about.cta.button}
-                </Button>
-              </Link>
-            </div>
+            <h2 className="text-[2rem] text-neutral-900 lg:text-5xl">{cta.title}</h2>
+            <p className="mt-4 text-lg text-neutral-600">{cta.subtitle}</p>
+            <Link href={path('/#contact')} className={`${primary} mt-8`}>
+              {cta.button}
+              <Arrow />
+            </Link>
           </Container>
         </section>
       </main>
       <Footer />
     </>
   );
-}
-
-export default function AboutPage() {
-  return <AboutContent />;
 }

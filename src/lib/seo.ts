@@ -25,7 +25,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     team: {
       title: 'Our team | MOTOGNA Tech Studio',
-      description: 'Meet the people behind MOTOGNA Tech Studio: web, mobile and design in one small team.',
+      description: 'The people behind MOTOGNA Tech Studio: a founder and a network of independent professionals for web, mobile and design.',
     },
     demos: {
       title: 'Website demos | MOTOGNA Tech Studio',
@@ -51,7 +51,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     team: {
       title: 'Unser Team | MOTOGNA Tech Studio, Kapfenberg',
-      description: 'Die Menschen hinter MOTOGNA Tech Studio: Web, Mobile und Design in einem kleinen Team.',
+      description: 'Die Menschen hinter MOTOGNA Tech Studio: ein Netzwerk selbstständiger Fachleute für Web, Mobile und Design.',
     },
     demos: {
       title: 'Webdesign-Beispiele | MOTOGNA Tech Studio',
@@ -77,7 +77,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     team: {
       title: 'Nuestro equipo | MOTOGNA Tech Studio',
-      description: 'Las personas detrás de MOTOGNA Tech Studio: web, móvil y diseño en un equipo pequeño.',
+      description: 'Las personas detrás de MOTOGNA Tech Studio: una red de profesionales independientes de web, móvil y diseño.',
     },
     demos: {
       title: 'Ejemplos de páginas web | MOTOGNA Tech Studio',
@@ -103,7 +103,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     team: {
       title: 'Il nostro team | MOTOGNA Tech Studio',
-      description: 'Le persone dietro MOTOGNA Tech Studio: web, mobile e design in un piccolo team.',
+      description: 'Le persone dietro MOTOGNA Tech Studio: una rete di professionisti indipendenti per web, mobile e design.',
     },
     demos: {
       title: 'Esempi di siti web | MOTOGNA Tech Studio',
@@ -129,7 +129,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     team: {
       title: 'Echipa noastră | MOTOGNA Tech Studio',
-      description: 'Oamenii din spatele MOTOGNA Tech Studio: web, mobil și design într-o echipă mică.',
+      description: 'Oamenii din spatele MOTOGNA Tech Studio: o rețea de profesioniști independenți pentru web, mobil și design.',
     },
     demos: {
       title: 'Exemple de site-uri web | MOTOGNA Tech Studio',
