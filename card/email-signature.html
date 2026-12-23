@@ -1,25 +1,42 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="es">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MOTOGNA Tech Studio — E-Mail-Signatur</title>
+<title>MOTOGNA Tech Studio: firma de email</title>
 <style>
   body { margin: 0; padding: 40px 16px; background: #F5F6FA; font-family: Arial, Helvetica, sans-serif; }
   .note { max-width: 640px; margin: 0 auto 24px; font-size: 13px; line-height: 1.6; color: #555B70; }
   .note code { background: #DDE1EC; padding: 1px 5px; border-radius: 3px; }
   .preview { max-width: 640px; margin: 0 auto; background: #fff; padding: 32px; border: 1px solid #DDE1EC; }
+  .note ol { margin: 0; padding-left: 20px; }
+  .bar { max-width: 640px; margin: 0 auto 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 14px; color: #101532; }
+  .bar select, .bar button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid #DDE1EC; background: #fff; color: #101532; }
+  .bar button { background: #3045FF; border-color: #3045FF; color: #fff; font-weight: bold; cursor: pointer; }
+  .bar button:hover { background: #2335D9; }
 </style>
 </head>
 <body>
 
 <div class="note">
-  <strong>Gmail:</strong> Einstellungen → Alle Einstellungen → Signatur → Neu. Die Signatur unten mit der Maus
-  vom Foto bis zur letzten Zeile markieren, <code>Ctrl + C</code>, im Signaturfeld <code>Ctrl + V</code>.<br />
-  <strong>Outlook:</strong> Einstellungen → E-Mail → Signaturen, gleiches Vorgehen.
+  <ol>
+    <li>Elige el cargo y pulsa <strong>Copiar firma</strong>.</li>
+    <li>En Gmail: rueda dentada → Ver todos los ajustes → General → Firma.</li>
+    <li>Borra la firma antigua, pega la nueva con <code>Ctrl + V</code> y pulsa Guardar cambios al final de la página.</li>
+  </ol>
 </div>
 
-<div class="preview">
+<div class="bar">
+  <label for="role">Cargo</label>
+  <select id="role">
+    <option>Founder &amp; Full-Stack Developer</option>
+    <option>IT Service Provider</option>
+  </select>
+  <button type="button" id="copy">Copiar firma</button>
+  <span id="status" role="status"></span>
+</div>
+
+<div class="preview" id="signature">
 <!-- signature start -->
 <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#101532;">
   <tr>
@@ -34,7 +51,7 @@
           <td style="font-size:16px;line-height:20px;font-weight:bold;color:#101532;padding:0;">Alex Daniel Motogna</td>
         </tr>
         <tr>
-          <td style="font-size:10px;line-height:14px;letter-spacing:2px;text-transform:uppercase;color:#555B70;padding:2px 0 10px;">IT Service Provider</td>
+          <td data-role style="font-size:13px;line-height:18px;color:#555B70;padding:2px 0 8px;">Founder &amp; Full-Stack Developer</td>
         </tr>
         <tr>
           <td style="font-size:12px;line-height:18px;color:#555B70;padding:0;">
@@ -47,7 +64,7 @@
           <td style="font-size:12px;line-height:18px;color:#555B70;padding:0;">
             <a href="https://motogna.tech" style="color:#3045FF;text-decoration:none;font-weight:bold;">motogna.tech</a>
             <span style="color:#DDE1EC;">&nbsp;|&nbsp;</span>
-            Murzgasse 2/13, 8600 Bruck an der Mur
+            Am Höllhammer 7, 8605 Kapfenberg
           </td>
         </tr>
       </table>
@@ -67,6 +84,35 @@
 </table>
 <!-- signature end -->
 </div>
+
+<script>
+  const signature = document.getElementById('signature');
+  const role = document.getElementById('role');
+  const status = document.getElementById('status');
+
+  const update = () => {
+    signature.querySelector('[data-role]').textContent = role.value;
+    status.textContent = '';
+  };
+  role.addEventListener('change', update);
+  update();
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const table = signature.querySelector('table');
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/html': new Blob([table.outerHTML], { type: 'text/html' }),
+          'text/plain': new Blob([table.innerText], { type: 'text/plain' }),
+        }),
+      ]);
+      status.textContent = 'Copiada. Pégala en Gmail.';
+    } catch {
+      getSelection().selectAllChildren(signature);
+      status.textContent = 'Pulsa Ctrl + C para copiarla.';
+    }
+  });
+</script>
 
 </body>
 </html>

@@ -390,7 +390,7 @@ export const translations = {
           enterprise: '> €50,000',
         },
       },
-      location: 'Murzgasse 2/13, 8600 Bruck an der Mur, Austria',
+      location: 'Am Höllhammer 7, 8605 Kapfenberg, Austria',
       languages: 'German / English support',
     },
     footer: {
@@ -959,7 +959,7 @@ export const translations = {
           enterprise: '> €50.000',
         },
       },
-      location: 'Murzgasse 2/13, 8600 Bruck an der Mur, Österreich',
+      location: 'Am Höllhammer 7, 8605 Kapfenberg, Österreich',
       languages: 'Deutsch / Englisch Support',
     },
     footer: {
@@ -1528,7 +1528,7 @@ export const translations = {
           enterprise: '> €50.000',
         },
       },
-      location: 'Murzgasse 2/13, 8600 Bruck an der Mur, Austria',
+      location: 'Am Höllhammer 7, 8605 Kapfenberg, Austria',
       languages: 'Soporte en alemán / inglés',
     },
     footer: {
@@ -2097,7 +2097,7 @@ export const translations = {
           enterprise: '> €50.000',
         },
       },
-      location: 'Murzgasse 2/13, 8600 Bruck an der Mur, Austria',
+      location: 'Am Höllhammer 7, 8605 Kapfenberg, Austria',
       languages: 'Supporto tedesco / inglese',
     },
     footer: {
@@ -2666,7 +2666,7 @@ export const translations = {
           enterprise: '> €50.000',
         },
       },
-      location: 'Murzgasse 2/13, 8600 Bruck an der Mur, Austria',
+      location: 'Am Höllhammer 7, 8605 Kapfenberg, Austria',
       languages: 'Suport germană / engleză',
     },
     footer: {

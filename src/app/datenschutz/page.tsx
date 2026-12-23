@@ -13,14 +13,14 @@ export default function Datenschutz() {
     en: {
       title: 'Privacy Policy',
       subtitle: 'Information about data processing according to GDPR',
-      lastUpdated: 'Last updated: January 26, 2026',
+      lastUpdated: 'Last updated: December 23, 2026',
       sections: [
         {
           title: '1. Data Controller',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria
 
 Email: alex@motogna.tech`
@@ -85,14 +85,14 @@ Our security measures are continuously improved in line with technological devel
     de: {
       title: 'Datenschutzerklärung',
       subtitle: 'Informationen zur Datenverarbeitung gemäß DSGVO',
-      lastUpdated: 'Zuletzt aktualisiert: 26. Januar 2026',
+      lastUpdated: 'Zuletzt aktualisiert: 23. Dezember 2026',
       sections: [
         {
           title: '1. Verantwortlicher',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Österreich
 
 E-Mail: alex@motogna.tech`
@@ -157,14 +157,14 @@ Unsere Sicherheitsmaßnahmen werden entsprechend der technologischen Entwicklung
     es: {
       title: 'Política de Privacidad',
       subtitle: 'Información sobre el procesamiento de datos según el RGPD',
-      lastUpdated: 'Última actualización: 26 de enero de 2026',
+      lastUpdated: 'Última actualización: 23 de diciembre de 2026',
       sections: [
         {
           title: '1. Responsable del Tratamiento',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria
 
 Email: alex@motogna.tech`
@@ -223,14 +223,14 @@ No utilizamos cookies de seguimiento ni cookies de terceros.`
     it: {
       title: 'Informativa sulla Privacy',
       subtitle: 'Informazioni sul trattamento dei dati secondo il GDPR',
-      lastUpdated: 'Ultimo aggiornamento: 26 gennaio 2026',
+      lastUpdated: 'Ultimo aggiornamento: 23 dicembre 2026',
       sections: [
         {
           title: '1. Titolare del Trattamento',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria
 
 Email: alex@motogna.tech`
@@ -289,14 +289,14 @@ Non utilizziamo cookie di tracciamento o cookie di terze parti.`
     ro: {
       title: 'Politica de Confidențialitate',
       subtitle: 'Informații despre prelucrarea datelor conform GDPR',
-      lastUpdated: 'Ultima actualizare: 26 ianuarie 2026',
+      lastUpdated: 'Ultima actualizare: 23 decembrie 2026',
       sections: [
         {
           title: '1. Operator de Date',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria
 
 Email: alex@motogna.tech`

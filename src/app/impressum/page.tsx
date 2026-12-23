@@ -18,8 +18,8 @@ export default function Impressum() {
           title: 'Company Information',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria`
         },
         {
@@ -64,8 +64,8 @@ Awarding country: Austria`
           title: 'Angaben zum Unternehmen',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Österreich`
         },
         {
@@ -110,8 +110,8 @@ Verleihungsstaat: Österreich`
           title: 'Información de la Empresa',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria`
         },
         {
@@ -156,8 +156,8 @@ País otorgante: Austria`
           title: 'Informazioni Aziendali',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria`
         },
         {
@@ -202,8 +202,8 @@ Paese di conferimento: Austria`
           title: 'Informații Companie',
           content: `MOTOGNA Tech Studio
 Alex Daniel Motogna
-Murzgasse 2/13
-8600 Bruck an der Mur
+Am Höllhammer 7
+8605 Kapfenberg
 Austria`
         },
         {
