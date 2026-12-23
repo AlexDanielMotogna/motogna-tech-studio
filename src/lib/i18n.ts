@@ -1,7 +1,7 @@
 export type Locale = 'en' | 'de' | 'es' | 'it' | 'ro';
 
 export const locales: Locale[] = ['en', 'de', 'es', 'it', 'ro'];
-export const defaultLocale: Locale = 'en';
+export const defaultLocale: Locale = 'de';
 
 export const localeNames: Record<Locale, string> = {
   en: 'English',

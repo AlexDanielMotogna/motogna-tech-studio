@@ -34,7 +34,7 @@ The site runs on [localhost:3000](http://localhost:3000). The contact and quote 
 
 ## Languages
 
-English is served at `/`, the other languages at `/de`, `/es`, `/it` and `/ro`. All of them share the routes in `src/app/[locale]`. Internal links go through `path()` from `useLocale()`.
+German is served at `/`, the other languages at `/en`, `/es`, `/it` and `/ro`. All of them share the routes in `src/app/[locale]`. Internal links go through `path()` from `useLocale()`.
 
 ## Brand
 

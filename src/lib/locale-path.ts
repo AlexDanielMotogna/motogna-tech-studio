@@ -2,7 +2,7 @@ import { defaultLocale, locales, type Locale } from './i18n';
 
 export const siteUrl = 'https://motogna.tech';
 
-// English lives at the root, every other language under its own prefix
+// German lives at the root, every other language under its own prefix
 export function localePath(locale: Locale, path: string) {
   if (locale === defaultLocale) return path;
   return `/${locale}${path === '/' || path.startsWith('/#') ? path.slice(1) : path}`;

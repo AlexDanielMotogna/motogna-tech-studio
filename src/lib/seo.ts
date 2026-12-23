@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { defaultLocale, locales, type Locale } from './i18n';
+import { locales, type Locale } from './i18n';
 import { localePath, siteUrl } from './locale-path';
 
 const pagePaths = {
@@ -153,7 +153,8 @@ const pageUrl = (locale: Locale, page: Page) => {
 
 const languageUrls = (page: Page) => ({
   ...Object.fromEntries(locales.map((locale) => [locale, pageUrl(locale, page)])),
-  'x-default': pageUrl(defaultLocale, page),
+  // For visitors whose language we don't offer
+  'x-default': pageUrl('en', page),
 });
 
 export function sitemapEntries() {
