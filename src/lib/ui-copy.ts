@@ -83,7 +83,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "design": "Design",
     "analytics": "Analytics",
     "demosTitle": "See what we can build.",
-    "demosIntro": "Three working sample sites we built, each for a different industry and in its own style. Click through them like a real website.",
+    "demosIntro": "Nine working sample sites we built, each for a different industry and in its own style. Click through them like a real website.",
     "viewDemo": "Open demo",
     "demoNote": "Sample site by MOTOGNA, not a real business",
     "allDemos": "All demos",
@@ -129,6 +129,30 @@ export const uiCopy: Record<Locale, UiCopy> = {
       "services": {
         "industry": "Local services",
         "tagline": "A clear, trustworthy site for a local trade business."
+      },
+      "hotel": {
+        "industry": "Hotel",
+        "tagline": "A day in the mountains: scroll, and the sun rises, sets and the stars come out."
+      },
+      "club": {
+        "industry": "Music and nightlife",
+        "tagline": "The front page is a drum machine, and it really plays."
+      },
+      "architecture": {
+        "industry": "Architecture",
+        "tagline": "A house in 3D that you turn, open up and look inside."
+      },
+      "gelato": {
+        "industry": "Ice cream parlour",
+        "tagline": "Stack your own cone, and the page changes with every flavour."
+      },
+      "optics": {
+        "industry": "Optician",
+        "tagline": "The page is blurred and your cursor is the lens."
+      },
+      "florist": {
+        "industry": "Florist",
+        "tagline": "Tap the meadow, watch flowers grow and tie them into a bouquet."
       }
     }
   },
@@ -164,7 +188,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "design": "Design",
     "analytics": "Analytics",
     "demosTitle": "Sehen Sie, was wir bauen können.",
-    "demosIntro": "Drei funktionierende Beispielseiten, die wir selbst gebaut haben, jede für eine andere Branche und mit eigenem Stil. Klicken Sie sich durch wie auf einer echten Website.",
+    "demosIntro": "Neun funktionierende Beispielseiten, die wir selbst gebaut haben, jede für eine andere Branche und mit eigenem Stil. Klicken Sie sich durch wie auf einer echten Website.",
     "viewDemo": "Demo ansehen",
     "demoNote": "Beispielseite von MOTOGNA, kein echter Betrieb",
     "allDemos": "Alle Demos",
@@ -210,6 +234,30 @@ export const uiCopy: Record<Locale, UiCopy> = {
       "services": {
         "industry": "Handwerk und Service",
         "tagline": "Eine klare, vertrauenswürdige Website für einen lokalen Handwerksbetrieb."
+      },
+      "hotel": {
+        "industry": "Hotel",
+        "tagline": "Ein Tag in den Bergen: Beim Scrollen geht die Sonne auf, unter, und die Sterne kommen."
+      },
+      "club": {
+        "industry": "Musik und Nachtleben",
+        "tagline": "Die Startseite ist eine Drum-Machine, die wirklich spielt."
+      },
+      "architecture": {
+        "industry": "Architektur",
+        "tagline": "Ein Haus in 3D zum Drehen, Öffnen und Hineinschauen."
+      },
+      "gelato": {
+        "industry": "Eisdiele",
+        "tagline": "Eis selbst stapeln, und mit jeder Sorte ändert sich die Seite."
+      },
+      "optics": {
+        "industry": "Optiker",
+        "tagline": "Die Seite ist unscharf, und Ihr Mauszeiger ist die Linse."
+      },
+      "florist": {
+        "industry": "Floristik",
+        "tagline": "Auf die Wiese tippen, Blumen wachsen lassen und zum Strauß binden."
       }
     }
   },
@@ -245,7 +293,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "design": "Diseño",
     "analytics": "Analítica",
     "demosTitle": "Mira lo que podemos construir.",
-    "demosIntro": "Tres sitios de ejemplo que funcionan, hechos por nosotros, cada uno para un sector distinto y con su propio estilo. Navégalos como una web real.",
+    "demosIntro": "Nueve sitios de ejemplo que funcionan, hechos por nosotros, cada uno para un sector distinto y con su propio estilo. Navégalos como una web real.",
     "viewDemo": "Abrir demo",
     "demoNote": "Web de ejemplo de MOTOGNA, no es un negocio real",
     "allDemos": "Todas las demos",
@@ -291,6 +339,30 @@ export const uiCopy: Record<Locale, UiCopy> = {
       "services": {
         "industry": "Servicios locales",
         "tagline": "Una web clara y de confianza para una empresa local de instalaciones."
+      },
+      "hotel": {
+        "industry": "Hotel",
+        "tagline": "Un día en la montaña: al bajar por la página sale el sol, se pone y llegan las estrellas."
+      },
+      "club": {
+        "industry": "Música y ocio nocturno",
+        "tagline": "La portada es una caja de ritmos que suena de verdad."
+      },
+      "architecture": {
+        "industry": "Arquitectura",
+        "tagline": "Una casa en 3D para girarla, abrirla y mirar dentro."
+      },
+      "gelato": {
+        "industry": "Heladería",
+        "tagline": "Monta tu helado bola a bola y la página cambia con cada sabor."
+      },
+      "optics": {
+        "industry": "Óptica",
+        "tagline": "La página se ve borrosa y tu cursor es la lente."
+      },
+      "florist": {
+        "industry": "Floristería",
+        "tagline": "Toca el prado, haz crecer flores y átalas en un ramo."
       }
     }
   },
@@ -326,7 +398,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "design": "Design",
     "analytics": "Analisi",
     "demosTitle": "Guarda cosa possiamo realizzare.",
-    "demosIntro": "Tre siti di esempio funzionanti, creati da noi, ognuno per un settore diverso e con il proprio stile. Navigali come un vero sito.",
+    "demosIntro": "Nove siti di esempio funzionanti, creati da noi, ognuno per un settore diverso e con il proprio stile. Navigali come un vero sito.",
     "viewDemo": "Apri demo",
     "demoNote": "Sito di esempio di MOTOGNA, non è un’attività reale",
     "allDemos": "Tutte le demo",
@@ -372,6 +444,30 @@ export const uiCopy: Record<Locale, UiCopy> = {
       "services": {
         "industry": "Servizi locali",
         "tagline": "Un sito chiaro e affidabile per un’impresa artigiana locale."
+      },
+      "hotel": {
+        "industry": "Hotel",
+        "tagline": "Un giorno in montagna: scorrendo la pagina il sole sorge, tramonta e arrivano le stelle."
+      },
+      "club": {
+        "industry": "Musica e vita notturna",
+        "tagline": "La home è una drum machine che suona davvero."
+      },
+      "architecture": {
+        "industry": "Architettura",
+        "tagline": "Una casa in 3D da girare, aprire e guardare dentro."
+      },
+      "gelato": {
+        "industry": "Gelateria",
+        "tagline": "Componi il tuo cono e la pagina cambia a ogni gusto."
+      },
+      "optics": {
+        "industry": "Ottico",
+        "tagline": "La pagina è sfocata e il tuo cursore è la lente."
+      },
+      "florist": {
+        "industry": "Fiorista",
+        "tagline": "Tocca il prato, fai crescere i fiori e legali in un mazzo."
       }
     }
   },
@@ -407,7 +503,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     "design": "Design",
     "analytics": "Analiză",
     "demosTitle": "Vezi ce putem construi.",
-    "demosIntro": "Trei site-uri demonstrative funcționale, făcute de noi, fiecare pentru alt domeniu și cu stil propriu. Navighează prin ele ca pe un site real.",
+    "demosIntro": "Nouă site-uri demonstrative funcționale, făcute de noi, fiecare pentru alt domeniu și cu stil propriu. Navighează prin ele ca pe un site real.",
     "viewDemo": "Deschide demo",
     "demoNote": "Site demonstrativ MOTOGNA, nu este o firmă reală",
     "allDemos": "Toate demo-urile",
@@ -453,6 +549,30 @@ export const uiCopy: Record<Locale, UiCopy> = {
       "services": {
         "industry": "Servicii locale",
         "tagline": "Un site clar, de încredere, pentru o firmă locală de instalații."
+      },
+      "hotel": {
+        "industry": "Hotel",
+        "tagline": "O zi la munte: derulezi, soarele răsare, apune și apar stelele."
+      },
+      "club": {
+        "industry": "Muzică și viață de noapte",
+        "tagline": "Prima pagină este o mașină de ritmuri care chiar cântă."
+      },
+      "architecture": {
+        "industry": "Arhitectură",
+        "tagline": "O casă în 3D pe care o rotești, o deschizi și privești înăuntru."
+      },
+      "gelato": {
+        "industry": "Gelaterie",
+        "tagline": "Îți faci înghețata cupă cu cupă, iar pagina se schimbă cu fiecare aromă."
+      },
+      "optics": {
+        "industry": "Optică",
+        "tagline": "Pagina este neclară, iar cursorul tău este lentila."
+      },
+      "florist": {
+        "industry": "Florărie",
+        "tagline": "Atingi pajiștea, crești flori și le legi într-un buchet."
       }
     }
   }

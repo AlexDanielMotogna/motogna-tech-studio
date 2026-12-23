@@ -29,7 +29,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     demos: {
       title: 'Website demos | MOTOGNA Tech Studio',
-      description: 'Three sample websites to click through: a restaurant, a training studio and a local trade business.',
+      description: 'Nine sample websites to click through, from a mountain hotel and a music club to an optician and a florist.',
     },
     impressum: {
       title: 'Legal notice | MOTOGNA Tech Studio',
@@ -55,7 +55,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     demos: {
       title: 'Webdesign-Beispiele | MOTOGNA Tech Studio',
-      description: 'Drei Beispiel-Websites zum Durchklicken: ein Restaurant, ein Fitnessstudio und ein Handwerksbetrieb.',
+      description: 'Neun Beispiel-Websites zum Durchklicken, vom Berghotel und Musikclub bis zum Optiker und zur Floristik.',
     },
     impressum: {
       title: 'Impressum | MOTOGNA Tech Studio',
@@ -81,7 +81,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     demos: {
       title: 'Ejemplos de páginas web | MOTOGNA Tech Studio',
-      description: 'Tres webs de ejemplo para recorrer: un restaurante, un gimnasio y una empresa de servicios.',
+      description: 'Nueve webs de ejemplo para recorrer, desde un hotel de montaña y un club de música hasta una óptica y una floristería.',
     },
     impressum: {
       title: 'Aviso legal | MOTOGNA Tech Studio',
@@ -107,7 +107,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     demos: {
       title: 'Esempi di siti web | MOTOGNA Tech Studio',
-      description: 'Tre siti di esempio da esplorare: un ristorante, una palestra e un’impresa di servizi.',
+      description: 'Nove siti di esempio da esplorare, da un hotel di montagna e un club musicale a un ottico e un fiorista.',
     },
     impressum: {
       title: 'Note legali | MOTOGNA Tech Studio',
@@ -133,7 +133,7 @@ const copy: Record<Locale, Record<Page, { title: string; description: string }>>
     },
     demos: {
       title: 'Exemple de site-uri web | MOTOGNA Tech Studio',
-      description: 'Trei site-uri demonstrative de explorat: un restaurant, o sală de fitness și o firmă de servicii.',
+      description: 'Nouă site-uri demonstrative de explorat, de la un hotel de munte și un club de muzică la o optică și o florărie.',
     },
     impressum: {
       title: 'Informații legale | MOTOGNA Tech Studio',

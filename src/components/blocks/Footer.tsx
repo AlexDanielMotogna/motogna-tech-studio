@@ -24,7 +24,7 @@ export default function Footer({
 
   return (
     <footer id="contact" className="bg-[var(--ink)] text-[var(--bg)]">
-      <div className="mx-auto max-w-7xl px-5 pb-8 pt-20 sm:px-8 lg:pt-28">
+      <div className="mx-auto max-w-[var(--shell,80rem)] px-5 pb-8 pt-20 sm:px-8 lg:pt-28">
         <div className="grid gap-12 text-lg md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="max-w-sm text-xl leading-relaxed">{blurb}</p>

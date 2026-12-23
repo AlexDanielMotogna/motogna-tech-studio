@@ -49,7 +49,50 @@
 [data-inview='false'] .pipe::after { clip-path: inset(0 0 100% 0); }
 @media (min-width: 768px) { [data-inview='false'] .pipe::after { clip-path: inset(0 100% 0 0); } }
 
+/* ── Hochlicht ── */
+@media (min-width: 1024px) {
+  .room { transition: flex-grow 0.6s; }
+}
+
+/* ── STROM: a letter shoots up when its track plays ── */
+.volt { display: inline-block; transform-origin: 50% 84%; transform: scaleY(var(--rest)); transition: transform 0.28s ease-out; }
+.volt[data-hit='true'] { transform: scaleY(1.08); transition-duration: 0.03s; }
+
+/* ── Atelier Kante: the house is made of plain elements in 3D ── */
+.solid { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.solid > i { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.house { left: 50%; top: 56%; --size: 0.72; transform: scale(calc(var(--size) * var(--zoom))) rotateX(var(--tilt)) rotateZ(var(--spin)); transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.2, 1); }
+.house[data-dragging='true'] { transition: none; }
+@media (min-width: 640px) { .house { --size: 1.15; } }
+@media (min-width: 1280px) { .house { --size: 1.45; } }
+.storey { transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.2, 1), visibility 0s 0.4s; }
+.solid > .seam { background: repeating-linear-gradient(90deg, #41535e 0 16px, #33434d 16px 18px); }
+.solid > .seam.dark { background: repeating-linear-gradient(90deg, #34444e 0 16px, #29373f 16px 18px); }
+.solid > .gable { clip-path: polygon(50% 0, 100% 100%, 0 100%); background: repeating-linear-gradient(90deg, #b67c49 0 9px, #a06a3b 9px 10px); }
+@media (min-width: 1024px) { [data-after='true'] { grid-column: var(--from) / -1; } }
+
+/* ── Drei Kugeln ── */
+.melt, .melt header { transition: background-color 0.5s; }
+.scoop { animation: scoopDrop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes scoopDrop { from { transform: translateY(-190px) scale(0.92, 1.1); } 55% { transform: translateY(0) scale(1.12, 0.84); } }
+
+/* ── Optik Seeliger: a sharp copy shows through the round lens ── */
+.lens-area { --x: 24%; --y: 38%; --r: 6.5rem; }
+@media (min-width: 1024px) { .lens-area { --r: 10rem; cursor: none; } }
+.lens-view { clip-path: circle(var(--r) at var(--x) var(--y)); }
+.lens-ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2 + 1.25rem); height: calc(var(--r) * 2 + 1.25rem); translate: -50% -50%; border: 0.8rem solid var(--ink); border-radius: 50%; pointer-events: none; }
+.frame-paint path { transition: stroke 0.3s, fill 0.3s; }
+
+/* ── Wildwuchs ── */
+.stem, .stalk { transition: transform 1s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.stem { animation: sprout 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+.bloom { animation: openUp 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.45s backwards; }
+.paper { opacity: 0; transform: translateY(140px); transition: opacity 0.3s, transform 0.7s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.paper[data-tied='true'] { opacity: 1; transform: none; transition-delay: 0.5s; }
+@keyframes sprout { from { clip-path: inset(100% -200px 0 -200px); } to { clip-path: inset(-100px -200px 0 -200px); } }
+@keyframes openUp { from { transform: scale(0) rotate(-70deg); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .plate-turn, .bulk { animation: none; }
-  .plate, .warmth { transition: none; }
+  .plate-turn, .bulk, .scoop, .stem, .bloom { animation: none; }
+  .plate, .warmth, .volt, .house, .storey, .melt, .melt header, .stem, .stalk, .paper { transition: none; }
 }

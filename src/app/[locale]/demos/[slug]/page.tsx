@@ -5,11 +5,23 @@ import DemoFrame from '@/components/demo/DemoFrame';
 import RestaurantDemo from '@/components/demos/RestaurantDemo';
 import FitnessDemo from '@/components/demos/FitnessDemo';
 import ServicesDemo from '@/components/demos/ServicesDemo';
+import HotelDemo from '@/components/demos/HotelDemo';
+import ClubDemo from '@/components/demos/ClubDemo';
+import ArchitectureDemo from '@/components/demos/ArchitectureDemo';
+import GelatoDemo from '@/components/demos/GelatoDemo';
+import OpticsDemo from '@/components/demos/OpticsDemo';
+import FloristDemo from '@/components/demos/FloristDemo';
 
 const COMPOSITIONS: Record<string, React.ComponentType> = {
   restaurant: RestaurantDemo,
   fitness: FitnessDemo,
   services: ServicesDemo,
+  hotel: HotelDemo,
+  club: ClubDemo,
+  architecture: ArchitectureDemo,
+  gelato: GelatoDemo,
+  optics: OpticsDemo,
+  florist: FloristDemo,
 };
 
 export function generateStaticParams() {

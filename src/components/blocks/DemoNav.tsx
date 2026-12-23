@@ -19,7 +19,7 @@ export default function DemoNav({
 
   return (
     <header className="sticky top-11 z-50 bg-[var(--bg)]">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
+      <nav className="mx-auto flex max-w-[var(--shell,80rem)] items-center justify-between px-5 py-3 sm:px-8">
         <a
           href="#top"
           className="text-xl text-[var(--ink)] [font-family:var(--font-display)] [font-weight:var(--brand-weight,400)]"
@@ -27,7 +27,7 @@ export default function DemoNav({
           {brandName}
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
           {links.map((l) => (
             <a
               key={l.href}
