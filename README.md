@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MOTOGNA Tech Studio
 
-## Getting Started
+Company website, available in English, German, Spanish, Italian and Romanian. Live at [motogna.tech](https://motogna.tech).
 
-First, run the development server:
+Built with Next.js, React, TypeScript and Tailwind CSS. Email is sent through Resend.
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs on [localhost:3000](http://localhost:3000). The contact and quote forms need `RESEND_API_KEY` in `.env`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | |
+|---|---|
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+| Path | |
+|---|---|
+| `src/app` | Pages and API routes |
+| `src/components` | Page sections and shared UI |
+| `src/lib/i18n.ts`, `src/lib/ui-copy.ts` | Copy in all five languages |
+| `src/lib/projects.ts` | Portfolio |
+| `branding` | Brandbook v2.0, tokens and source files |
+| `logos` | Logo and icon exports |
+| `card` | Business card and email signature |
 
-To learn more about Next.js, take a look at the following resources:
+## Brand
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Electric Blue `#3045FF`, Midnight `#101532`, Soft Gray `#F5F6FA`. Inter for text, JetBrains Mono for code. Colours and type are set in `src/app/globals.css`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pushing to `master` deploys to production on Vercel.
