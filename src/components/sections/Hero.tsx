@@ -6,6 +6,7 @@ import Container from '../ui/Container';
 import Button from '../ui/Button';
 import HeroScene, { HeroWave } from '../ui/HeroScene';
 import ContactModal from '../ui/ContactModal';
+import Snow from '../ui/Snow';
 
 export default function Hero() {
   const { t } = useLocale();
@@ -39,6 +40,7 @@ export default function Hero() {
     <>
       <section onPointerMove={followPointer} onPointerLeave={resetPointer} className="pt-32 pb-20 lg:pt-40 lg:pb-30 relative isolate bg-linear-to-b from-[#f7f8ff] to-white overflow-hidden">
         <HeroWave />
+        <Snow />
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="max-w-xl">

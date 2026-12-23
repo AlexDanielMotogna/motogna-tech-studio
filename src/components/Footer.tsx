@@ -5,13 +5,15 @@ import { useLocale } from '@/lib/locale-context';
 import { useCurrentMonth } from '@/lib/today';
 import Container from './ui/Container';
 import Logo from './ui/Logo';
+import Snow from './ui/Snow';
 
 export default function Footer() {
   const { t, ui, path } = useLocale();
   const currentYear = useCurrentMonth().slice(0, 4);
 
   return (
-    <footer className="bg-night text-white py-16">
+    <footer className="relative isolate overflow-hidden bg-night text-white py-16">
+      <Snow color="#ffffff" />
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div className="lg:col-span-2">

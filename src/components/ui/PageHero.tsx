@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Container from './Container';
 import Label from './Label';
+import Snow from './Snow';
 
 interface PageHeroProps {
   label: string;
@@ -38,6 +39,7 @@ export default function PageHero({ label, title, titleAccent, subtitle, image, i
           className={`object-cover ${imageClass}`}
         />
       </div>
+      <Snow />
     </section>
   );
 }
