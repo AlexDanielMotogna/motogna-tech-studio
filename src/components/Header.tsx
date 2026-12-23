@@ -5,12 +5,13 @@ import Link from 'next/link';
 import { useLocale } from '@/lib/locale-context';
 import Container from './ui/Container';
 import Button from './ui/Button';
+import LanguageHint from './ui/LanguageHint';
 import LanguageSelector from './ui/LanguageSelector';
 import ContactModal from './ui/ContactModal';
 import Logo from './ui/Logo';
 
 export default function Header() {
-  const { t, ui } = useLocale();
+  const { t, ui, path } = useLocale();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHomeMenuOpen, setIsHomeMenuOpen] = useState(false);
@@ -45,7 +46,7 @@ export default function Header() {
   ];
 
   const handleHomeClick = () => {
-    window.location.href = '/';
+    window.location.assign(path('/'));
   };
 
   const handleSectionClick = (href: string) => {
@@ -53,14 +54,14 @@ export default function Header() {
     setIsMobileMenuOpen(false);
 
     // If we're on the home page, scroll to section
-    if (window.location.pathname === '/') {
+    if (window.location.pathname === path('/')) {
       const element = document.querySelector(href);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
       // Navigate to home page with hash
-      window.location.href = '/' + href;
+      window.location.assign(path('/' + href));
     }
   };
 
@@ -73,7 +74,7 @@ export default function Header() {
       >
         <Container>
           <nav className="flex items-center justify-between h-16 lg:h-20">
-            <Link href="/" aria-label="MOTOGNA Tech Studio">
+            <Link href={path('/')} aria-label="MOTOGNA Tech Studio">
               <Logo className="w-40 lg:w-44" variant="dark" />
             </Link>
 
@@ -120,21 +121,21 @@ export default function Header() {
               </div>
 
               <Link
-                href="/about"
+                href={path('/about')}
                 className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
               >
                 {t.nav.about || 'Über uns'}
               </Link>
 
               <Link
-                href="/team"
+                href={path('/team')}
                 className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
               >
                 {t.nav.team || 'Team'}
               </Link>
 
               <Link
-                href="/demos"
+                href={path('/demos')}
                 className="text-sm font-medium text-neutral-600 hover:text-accent transition-colors"
               >
                 Demos
@@ -178,7 +179,7 @@ export default function Header() {
                 {/* Home section with subsections */}
                 <div className="px-4 py-2">
                   <Link
-                    href="/"
+                    href={path('/')}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-sm font-semibold text-neutral-900"
                   >
@@ -200,7 +201,7 @@ export default function Header() {
                 <div className="border-t border-neutral-100 my-2"></div>
 
                 <Link
-                  href="/about"
+                  href={path('/about')}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-accent hover:bg-neutral-50 transition-colors"
                 >
@@ -208,7 +209,7 @@ export default function Header() {
                 </Link>
 
                 <Link
-                  href="/team"
+                  href={path('/team')}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-accent hover:bg-neutral-50 transition-colors"
                 >
@@ -216,7 +217,7 @@ export default function Header() {
                 </Link>
 
                 <Link
-                  href="/demos"
+                  href={path('/demos')}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-accent hover:bg-neutral-50 transition-colors"
                 >
@@ -237,6 +238,7 @@ export default function Header() {
         </Container>
       </header>
 
+      <LanguageHint />
       <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );

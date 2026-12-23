@@ -5,7 +5,7 @@ import { useLocale } from '@/lib/locale-context';
 import Container from '../ui/Container';
 
 export default function Solutions() {
-  const { t } = useLocale();
+  const { t, path } = useLocale();
 
   return (
     <section id="solutions" className="py-20 lg:py-30 bg-neutral-900 text-white">
@@ -59,7 +59,7 @@ export default function Solutions() {
           </div>
 
           <Link
-            href="/quote"
+            href={path('/quote')}
             className="inline-flex items-center gap-2 px-8 py-4 bg-white text-neutral-900 font-semibold hover:bg-neutral-100 transition-colors"
           >
             {t.solutions.cta}

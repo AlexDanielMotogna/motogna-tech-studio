@@ -51,7 +51,7 @@ const Arrow = () => (
 );
 
 export default function Services() {
-  const { t } = useLocale();
+  const { t, path } = useLocale();
   const { software } = t.services;
   const list = (s: { feature1: string; feature2: string; feature3: string }) => [s.feature1, s.feature2, s.feature3];
 
@@ -114,7 +114,7 @@ export default function Services() {
                 <div className="mt-auto flex items-end justify-between gap-3 pt-5">
                   <Features items={list(t.services[key])} color={tick} className="space-y-2 text-sm" />
                   <Anchor
-                    href={href}
+                    href={href.startsWith('/') ? path(href) : href}
                     onClick={onClick}
                     aria-label={t.services[key].title}
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/80 text-neutral-900 ring-1 ring-neutral-200 transition-colors after:absolute after:inset-0 hover:bg-white"

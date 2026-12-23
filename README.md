@@ -26,10 +26,15 @@ The site runs on [localhost:3000](http://localhost:3000). The contact and quote 
 | `src/app` | Pages and API routes |
 | `src/components` | Page sections and shared UI |
 | `src/lib/i18n.ts`, `src/lib/ui-copy.ts` | Copy in all five languages |
+| `src/lib/seo.ts` | Page titles and descriptions per language |
 | `src/lib/projects.ts` | Portfolio |
 | `branding` | Brandbook v2.0, tokens and source files |
 | `logos` | Logo and icon exports |
 | `card` | Business card and email signature |
+
+## Languages
+
+English is served at `/`, the other languages at `/de`, `/es`, `/it` and `/ro`. All of them share the routes in `src/app/[locale]`. Internal links go through `path()` from `useLocale()`.
 
 ## Brand
 

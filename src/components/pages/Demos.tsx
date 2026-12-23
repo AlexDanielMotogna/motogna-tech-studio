@@ -9,7 +9,7 @@ import Container from '@/components/ui/Container';
 import { DEMOS } from '@/lib/demos';
 
 export default function DemosGallery() {
-  const { ui } = useLocale();
+  const { ui, path } = useLocale();
 
   return (
     <>
@@ -25,7 +25,7 @@ export default function DemosGallery() {
             {DEMOS.map((demo) => (
               <li key={demo.slug}>
                 <Link
-                  href={`/demos/${demo.slug}`}
+                  href={path(`/demos/${demo.slug}`)}
                   style={{ backgroundImage: demo.card.background }}
                   className={`group flex h-[34rem] flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1.5 ${
                     demo.card.dark ? 'text-neutral-900' : 'text-white'

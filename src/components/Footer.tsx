@@ -7,7 +7,7 @@ import Container from './ui/Container';
 import Logo from './ui/Logo';
 
 export default function Footer() {
-  const { t, ui } = useLocale();
+  const { t, ui, path } = useLocale();
   const currentYear = useCurrentMonth().slice(0, 4);
 
   return (
@@ -30,37 +30,37 @@ export default function Footer() {
             <h4 className="font-medium text-sm mb-4 text-neutral-300">{ui.navigation}</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/#services" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/#services')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.nav.services}
                 </Link>
               </li>
               <li>
-                <Link href="/#work" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/#work')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.nav.work}
                 </Link>
               </li>
               <li>
-                <Link href="/#process" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/#process')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.nav.process}
                 </Link>
               </li>
               <li>
-                <Link href="/#pricing" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/#pricing')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.nav.pricing}
                 </Link>
               </li>
               <li>
-                <Link href="/#contact" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/#contact')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.nav.contact}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/about')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.nav.about}
                 </Link>
               </li>
               <li>
-                <Link href="/team" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/team')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.nav.team}
                 </Link>
               </li>
@@ -71,12 +71,12 @@ export default function Footer() {
             <h4 className="font-medium text-sm mb-4 text-neutral-300">{ui.legal}</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/impressum" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/impressum')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.footer.impressum}
                 </Link>
               </li>
               <li>
-                <Link href="/datenschutz" className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
+                <Link href={path('/datenschutz')} className="text-sm text-[#b4bcdf] hover:text-white transition-colors">
                   {t.footer.datenschutz}
                 </Link>
               </li>

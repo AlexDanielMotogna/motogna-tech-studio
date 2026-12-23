@@ -1,6 +1,10 @@
-'use client';
-
+import type { Metadata } from 'next';
 import QuoteWizard from '@/components/quote/QuoteWizard';
+
+export const metadata: Metadata = {
+  title: 'MOTOGNA Tech Studio',
+  robots: { index: false },
+};
 
 export default function QuotePage() {
   return (

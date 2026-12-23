@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { tones } from '@/lib/tones';
 
 function AboutContent() {
-  const { t } = useLocale();
+  const { t, path } = useLocale();
 
   const values = [
     {
@@ -138,7 +138,7 @@ function AboutContent() {
               <p className="text-neutral-600 mb-8">
                 {t.about.cta.subtitle}
               </p>
-              <Link href="/#contact">
+              <Link href={path('/#contact')}>
                 <Button size="lg">
                   {t.about.cta.button}
                 </Button>

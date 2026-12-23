@@ -1,5 +1,3 @@
-'use client';
-
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Hero from '@/components/sections/Hero';
@@ -9,6 +7,9 @@ import Process from '@/components/sections/Process';
 import Tech from '@/components/sections/Tech';
 import Pricing from '@/components/sections/Pricing';
 import Contact from '@/components/sections/Contact';
+import { pageMetadata } from '@/lib/seo';
+
+export const generateMetadata = pageMetadata('home');
 
 export default function Home() {
   return (

@@ -27,6 +27,7 @@ export async function generateMetadata({
   return {
     title: `${demo.brandName} — Demo by MOTOGNA`,
     description: demo.tagline,
+    robots: { index: false },
   };
 }
 

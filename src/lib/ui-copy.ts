@@ -3,6 +3,8 @@ import type { Locale } from './i18n';
 // Interface labels shared across pages. Longer page content lives in i18n.ts.
 export interface UiCopy {
   close: string;
+  back: string;
+  viewInLanguage: string;
   home: string;
   menu: string;
   navigation: string;
@@ -51,6 +53,8 @@ export interface UiCopy {
 export const uiCopy: Record<Locale, UiCopy> = {
   "en": {
     "close": "Close",
+    "back": "Back",
+    "viewInLanguage": "View this page in English",
     "home": "Home",
     "menu": "Menu",
     "navigation": "Navigation",
@@ -130,6 +134,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
   },
   "de": {
     "close": "Schließen",
+    "back": "Zurück",
+    "viewInLanguage": "Diese Seite auf Deutsch ansehen",
     "home": "Start",
     "menu": "Menü",
     "navigation": "Navigation",
@@ -209,6 +215,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
   },
   "es": {
     "close": "Cerrar",
+    "back": "Volver",
+    "viewInLanguage": "Ver esta página en español",
     "home": "Inicio",
     "menu": "Menú",
     "navigation": "Navegación",
@@ -288,6 +296,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
   },
   "it": {
     "close": "Chiudi",
+    "back": "Indietro",
+    "viewInLanguage": "Vedi questa pagina in italiano",
     "home": "Home",
     "menu": "Menu",
     "navigation": "Navigazione",
@@ -367,6 +377,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
   },
   "ro": {
     "close": "Închide",
+    "back": "Înapoi",
+    "viewInLanguage": "Vezi această pagină în română",
     "home": "Acasă",
     "menu": "Meniu",
     "navigation": "Navigare",

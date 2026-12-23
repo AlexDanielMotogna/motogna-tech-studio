@@ -9,18 +9,18 @@ import { useLocale } from '@/lib/locale-context';
  * (independent of the demo theme).
  */
 export default function DemoBar() {
-  const { ui } = useLocale();
+  const { ui, path } = useLocale();
 
   return (
     <div className="sticky top-0 z-[100] flex h-11 items-center justify-between gap-4 bg-[#101532] px-4 text-[13px] text-[#cfd5ef] sm:px-6 [font-family:var(--demo-figtree)]">
-      <Link href="/demos" className="flex shrink-0 items-center gap-1.5 font-medium text-white hover:underline underline-offset-4">
+      <Link href={path('/demos')} className="flex shrink-0 items-center gap-1.5 font-medium text-white hover:underline underline-offset-4">
         <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
         {ui.allDemos}
       </Link>
       <span className="hidden truncate md:block">{ui.demoNote}</span>
-      <Link href="/#contact" className="btn-brand shrink-0 rounded-full px-3.5 py-1 font-semibold text-white">
+      <Link href={path('/#contact')} className="btn-brand shrink-0 rounded-full px-3.5 py-1 font-semibold text-white">
         {ui.hireUs}
       </Link>
     </div>

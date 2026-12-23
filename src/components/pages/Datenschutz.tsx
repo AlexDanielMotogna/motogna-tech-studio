@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 import Container from '@/components/ui/Container';
 
 export default function Datenschutz() {
-  const { locale } = useLocale();
+  const { locale, ui, path } = useLocale();
 
   const content = {
     en: {
@@ -362,11 +362,11 @@ Nu folosim cookie-uri de urmărire sau cookie-uri de la terți.`
       <main className="pt-32 pb-20 lg:pt-40 lg:pb-32">
         <Container>
           <div className="max-w-3xl">
-            <Link href="/" className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-neutral-900 mb-8 transition-colors">
+            <Link href={path('/')} className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-neutral-900 mb-8 transition-colors">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
-              Back
+              {ui.back}
             </Link>
             <h1 className="text-3xl lg:text-4xl font-semibold text-neutral-900 mb-4">
               {t.title}
