@@ -209,3 +209,12 @@ dialog[open]::backdrop { animation: backdropIn 0.25s ease-out; }
   background-color: #3045ff;
   color: #ffffff;
 }
+
+/* ── Contact popup ──────────────────────────────────────────── */
+.contact-modal::backdrop { background: rgb(16 21 50 / 0.6); }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-modal { animation: modalIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .contact-modal::backdrop { animation: modalFade 0.2s; }
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } }
+@keyframes modalFade { from { opacity: 0; } }
