@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useLocale } from '@/lib/locale-context';
 import { stripLocale } from '@/lib/locale-path';
 import Container from './ui/Container';
-import Button from './ui/Button';
+import Button, { buttonStyles } from './ui/Button';
 import LanguageHint from './ui/LanguageHint';
 import LanguageSelector from './ui/LanguageSelector';
 import ContactModal from './ui/ContactModal';
@@ -150,9 +150,9 @@ export default function Header() {
 
             <div className="hidden lg:flex items-center gap-4">
               <LanguageSelector />
-              <Button variant="outline" size="sm" onClick={() => handleSectionClick('#contact')}>
+              <Link href={path('/quote')} className={buttonStyles('outline', 'sm')}>
                 {t.nav.getQuote}
-              </Button>
+              </Link>
               <Button size="sm" onClick={() => setIsModalOpen(true)}>
                 {t.nav.bookCall}
               </Button>
@@ -231,9 +231,9 @@ export default function Header() {
                 </Link>
 
                 <div className="flex flex-col gap-2 px-4 pt-4 border-t border-neutral-100 mt-2">
-                  <Button variant="outline" className="w-full" onClick={() => handleSectionClick('#contact')}>
+                  <Link href={path('/quote')} onClick={() => setIsMobileMenuOpen(false)} className={buttonStyles('outline')}>
                     {t.nav.getQuote}
-                  </Button>
+                  </Link>
                   <Button className="w-full" onClick={() => { setIsModalOpen(true); setIsMobileMenuOpen(false); }}>
                     {t.nav.bookCall}
                   </Button>

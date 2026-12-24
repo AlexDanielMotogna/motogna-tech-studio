@@ -1,680 +1,437 @@
 'use client';
 
-import { useState } from 'react';
+import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import { useLocale } from '@/lib/locale-context';
 import Header from '../Header';
+import Button from '../ui/Button';
 import Container from '../ui/Container';
+import Modal from '../ui/Modal';
 import ProgressBar from './ProgressBar';
 import {
-  QuoteState,
-  PlatformType,
-  ProjectType,
-  platformOptions,
-  projectTypes,
-  pageOptions,
-  featureOptions,
+  bookingOptions,
+  compatibleFeatures,
   designOptions,
-  calculatePrice,
+  emptyQuote,
   formatPrice,
-} from '@/lib/quote-data';
+  isScopeComplete,
+  isWebsite,
+  MAX_LANGUAGES,
+  MAX_OTHER_PAGES,
+  mobileOptions,
+  pageOptions,
+  paymentOptions,
+  projectTypes,
+  serviceOptions,
+  shopOptions,
+  startingPrices,
+  type ProjectType,
+  type PublicEstimate,
+  type QuoteState,
+} from '@/lib/quote-options';
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 5;
+const label = 'mb-2 block text-sm font-semibold text-neutral-900';
+const field = 'w-full border border-[#b9c2dc] bg-white px-4 py-3 outline-none transition-colors placeholder:text-neutral-500 focus:border-accent focus:ring-4 focus:ring-accent/15';
+
+const icons: Record<ProjectType, { d: string; tile: string }> = {
+  landing: { d: 'M4 5h16v14H4zM4 9h16', tile: 'bg-accent' },
+  corporate: { d: 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3', tile: 'bg-[#1c2a7a]' },
+  blog: { d: 'M4 20l1-4L16 5l3 3L8 19zM13 20h7', tile: 'bg-[#c2410c]' },
+  ecommerce: { d: 'M6 8h12l1 12H5zM9 8V7a3 3 0 016 0v1', tile: 'bg-[#0b8f5a]' },
+  webapp: { d: 'M9 8l-4 4 4 4M15 8l4 4-4 4', tile: 'bg-[#0e7490]' },
+  mobile: { d: 'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2', tile: 'bg-[#7a4df0]' },
+  webmobile: { d: 'M13 17H4V5h16v4M8 21h5M16 12h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7a1 1 0 011-1z', tile: 'bg-[#be185d]' },
+  software: { d: 'M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0', tile: 'bg-ink' },
+};
+
+function Line({ d, className }: { d: string; className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function Check({ on }: { on: boolean }) {
+  return (
+    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md transition-colors ${on ? 'bg-accent text-white' : 'bg-white ring-1 ring-[#b9c2dc]'}`}>
+      {on && <Line d="M5 13l4 4L19 7" className="h-3.5 w-3.5" />}
+    </span>
+  );
+}
+
+const card = (selected: boolean) =>
+  `rounded-2xl transition-all ${selected ? 'bg-[#e9eeff] ring-2 ring-accent' : 'bg-white ring-1 ring-[#dde4fa] hover:ring-2 hover:ring-[#a9b8f5]'}`;
+
+function Option({ selected, onClick, className = '', children }: { selected: boolean; onClick: () => void; className?: string; children: ReactNode }) {
+  return (
+    <button type="button" aria-pressed={selected} onClick={onClick} className={`cursor-pointer rounded-2xl text-left ${card(selected)} ${className}`}>
+      {children}
+    </button>
+  );
+}
+
+function Step({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
+  return (
+    <div className="mx-auto max-w-4xl">
+      <h1 className="mb-2 text-2xl font-semibold text-neutral-900 lg:text-4xl">{title}</h1>
+      <p className="mb-8 text-neutral-600">{intro}</p>
+      {children}
+    </div>
+  );
+}
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mb-10 last:mb-0">
+      <h2 className="mb-4 text-lg font-semibold text-neutral-900">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Counter({ name, hint, value, min, max, onChange, fewer, more }: {
+  name: string; hint?: string; value: number; min: number; max: number; onChange: (value: number) => void; fewer: string; more: string;
+}) {
+  const button = 'flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-[#e9eeff] text-accent transition-colors hover:bg-[#d9e0ff] disabled:cursor-not-allowed disabled:opacity-40';
+  return (
+    <div className="flex items-center justify-between gap-4 rounded-2xl bg-white p-4 ring-1 ring-[#dde4fa]">
+      <span className="min-w-0">
+        <span className="block font-medium text-neutral-900">{name}</span>
+        {hint && <span className="block text-sm text-neutral-600">{hint}</span>}
+      </span>
+      <span className="flex shrink-0 items-center gap-1">
+        <button type="button" className={button} aria-label={`${fewer}: ${name}`} disabled={value <= min} onClick={() => onChange(value - 1)}><Line d="M6 12h12" className="h-4 w-4" /></button>
+        <span className="w-9 text-center font-semibold tabular-nums text-neutral-900" aria-live="polite">{value}</span>
+        <button type="button" className={button} aria-label={`${more}: ${name}`} disabled={value >= max} onClick={() => onChange(value + 1)}><Line d="M6 12h12M12 6v12" className="h-4 w-4" /></button>
+      </span>
+    </div>
+  );
+}
+
+const toggle = <T extends string>(list: T[], id: T) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
 export default function QuoteWizard() {
-  const { t } = useLocale();
-  const [currentStep, setCurrentStep] = useState(1);
-  const [quoteState, setQuoteState] = useState<QuoteState>({
-    platform: null,
-    projectType: null,
-    selectedPages: ['home'],
-    selectedFeatures: [],
-    designOption: null,
-  });
+  const { t, ui, locale } = useLocale();
+  const q = t.quote;
+  const [step, setStep] = useState(1);
+  const [quote, setQuote] = useState<QuoteState>(emptyQuote);
+  const [answer, setAnswer] = useState<{ key: string; estimate: PublicEstimate | null } | null>(null);
+  const [contact, setContact] = useState({ name: '', email: '', phone: '', notes: '' });
+  const [isOpen, setIsOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
-  const [sendError, setSendError] = useState<string | null>(null);
-  const [showContactModal, setShowContactModal] = useState(false);
-  const [contactInfo, setContactInfo] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    notes: '',
-  });
+  const [failed, setFailed] = useState(false);
 
-  const goNext = () => {
-    if (currentStep < TOTAL_STEPS) {
-      setCurrentStep(currentStep + 1);
-    }
+  const key = JSON.stringify(quote);
+  const started = quote.project !== null;
+  useEffect(() => {
+    if (!started) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch('/api/quote/estimate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key, signal: controller.signal });
+        const estimate: PublicEstimate | null = response.ok ? await response.json() : null;
+        if (!controller.signal.aborted) setAnswer({ key, estimate });
+      } catch {
+        if (!controller.signal.aborted) setAnswer({ key, estimate: null });
+      }
+    }, 120);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [key, started]);
+
+  const update = (change: Partial<QuoteState>) => {
+    setQuote({ ...quote, ...change });
+    setIsSent(false);
+  };
+  const text = (group: object, id: string) => (group as Record<string, string>)[id];
+  const money = (value: number) => formatPrice(value, locale);
+
+  const website = isWebsite(quote.project);
+  const estimate = answer?.estimate ?? null;
+  const isCurrent = answer?.key === key;
+  const isFrom = estimate !== null && estimate.max === null;
+  const price = !estimate ? '–' : estimate.max === null ? `${t.pricing.startingFrom} ${money(estimate.min)}` : `${money(estimate.min)} – ${money(estimate.max)}`;
+  const packageName = estimate?.package ? t.pricing.packages[estimate.package].title : '';
+  const notice = estimate?.notice ? q.notices[estimate.notice].replace('{package}', packageName) : '';
+  const canProceed = step === 1 ? started : step !== 2 || isScopeComplete(quote);
+  const cta = isFrom ? q.summary.consult : q.summary.sendQuote;
+
+  const goTo = (next: number) => {
+    setStep(next);
+    window.scrollTo(0, 0);
   };
 
-  const goBack = () => {
-    if (currentStep > 1) {
-      setCurrentStep(currentStep - 1);
-    }
+  const close = () => {
+    setIsOpen(false);
+    setFailed(false);
   };
 
-  const canProceed = () => {
-    switch (currentStep) {
-      case 1:
-        return quoteState.platform !== null;
-      case 2:
-        return quoteState.projectType !== null;
-      case 3:
-        return quoteState.selectedPages.length > 0;
-      case 4:
-        return true; // Features are optional
-      case 5:
-        return quoteState.designOption !== null;
-      case 6:
-        return true;
-      default:
-        return false;
-    }
-  };
-
-  const handlePlatformSelect = (platform: PlatformType) => {
-    setQuoteState({ ...quoteState, platform });
-  };
-
-  const handleProjectTypeSelect = (type: ProjectType) => {
-    setQuoteState({ ...quoteState, projectType: type });
-  };
-
-  const handlePageToggle = (pageId: string) => {
-    const pages = quoteState.selectedPages.includes(pageId)
-      ? quoteState.selectedPages.filter((p) => p !== pageId)
-      : [...quoteState.selectedPages, pageId];
-    setQuoteState({ ...quoteState, selectedPages: pages });
-  };
-
-  const handleFeatureToggle = (featureId: string) => {
-    const features = quoteState.selectedFeatures.includes(featureId)
-      ? quoteState.selectedFeatures.filter((f) => f !== featureId)
-      : [...quoteState.selectedFeatures, featureId];
-    setQuoteState({ ...quoteState, selectedFeatures: features });
-  };
-
-  const handleDesignSelect = (design: 'custom' | 'template' | 'provided') => {
-    setQuoteState({ ...quoteState, designOption: design });
-  };
-
-  const openContactModal = () => {
-    setShowContactModal(true);
-  };
-
-  const closeContactModal = () => {
-    setShowContactModal(false);
-    setSendError(null);
-  };
-
-  const handleSendQuote = async () => {
-    // Validate contact info
-    if (!contactInfo.name.trim() || !contactInfo.email.trim()) {
-      setSendError('Please provide your name and email.');
-      return;
-    }
-
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
     setIsSending(true);
-    setSendError(null);
-
-    const price = calculatePrice(quoteState);
-    const platformName = quoteState.platform
-      ? t.quote.platform[quoteState.platform as keyof typeof t.quote.platform]
-      : '';
-    const selectedPageNames = quoteState.selectedPages
-      .map((id) => {
-        const key = `quote.pages.${id}` as keyof typeof t.quote.pages;
-        return t.quote.pages[key as keyof typeof t.quote.pages] || id;
-      });
-    const selectedFeatureNames = quoteState.selectedFeatures
-      .map((id) => {
-        const feature = featureOptions.find((f) => f.id === id);
-        if (!feature) return id;
-        const key = feature.id as keyof typeof t.quote.features;
-        return t.quote.features[key as keyof typeof t.quote.features] || id;
-      });
-    const designName = quoteState.designOption
-      ? t.quote.design[quoteState.designOption as keyof typeof t.quote.design]
-      : '';
-    const projectTypeName = quoteState.projectType
-      ? t.quote.projectTypes[quoteState.projectType as keyof typeof t.quote.projectTypes]
-      : '';
-
+    setFailed(false);
     try {
       const response = await fetch('/api/quote', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          platform: platformName,
-          projectType: projectTypeName,
-          pages: selectedPageNames,
-          features: selectedFeatureNames,
-          design: designName,
-          priceMin: formatPrice(price.min),
-          priceMax: formatPrice(price.max),
-          name: contactInfo.name,
-          email: contactInfo.email,
-          phone: contactInfo.phone,
-          notes: contactInfo.notes,
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quote, ...contact }),
       });
-
-      if (!response.ok) {
-        throw new Error('Failed to send quote');
-      }
-
+      if (!response.ok) throw new Error('Request failed');
       setIsSent(true);
-      setShowContactModal(false);
+      setIsOpen(false);
     } catch {
-      setSendError('Failed to send quote. Please try again.');
+      setFailed(true);
     } finally {
       setIsSending(false);
     }
   };
 
-  const price = calculatePrice(quoteState);
+  const chosen = Object.entries(estimate?.features ?? {});
+  const summary: [string, ReactNode][] = [];
+  if (quote.project) summary.push([q.summary.projectType, text(q.project, quote.project)]);
+  if (packageName) summary.push([q.summary.package, packageName]);
+  if (website) {
+    const other = quote.otherPages > 0 ? [q.summary.otherPages.replace('{count}', String(quote.otherPages))] : [];
+    summary.push([q.summary.pages, [...quote.pages.map((id) => text(q.pages, id)), ...other].join(', ')]);
+    if (quote.design) summary.push([q.summary.design, text(q.design, quote.design)]);
+  }
+  if (quote.project === 'ecommerce') summary.push([q.summary.type, text(q.shop, quote.shop)]);
+  if (quote.project === 'mobile' && quote.mobile) summary.push([q.summary.type, text(q.app, quote.mobile)]);
+  summary.push([q.summary.languages, quote.languages]);
+  if (chosen.length > 0) {
+    summary.push([
+      q.summary.features,
+      <ul key="features" className="space-y-1">
+        {chosen.map(([id, status]) => (
+          <li key={id}>{text(q.features, id)} <span className="text-sm font-normal text-neutral-600">({text(q.status, status)})</span></li>
+        ))}
+      </ul>,
+    ]);
+  }
+  if (quote.services.length > 0) summary.push([q.summary.services, quote.services.map((id) => text(q.services, id)).join(', ')]);
 
-  // Platform icons
-  const getPlatformIcon = (iconName: string, isSelected: boolean) => {
-    const colorClass = isSelected ? 'text-white' : 'text-neutral-400';
-    switch (iconName) {
-      case 'monitor':
-        return (
-          <svg className={`w-8 h-8 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-        );
-      case 'smartphone':
-        return (
-          <svg className={`w-8 h-8 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-        );
-      case 'devices':
-        // Web + Mobile: show both icons side by side
-        return (
-          <div className="flex items-center gap-2">
-            <svg className={`w-7 h-7 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span className={colorClass}>+</span>
-            <svg className={`w-6 h-6 ${colorClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-          </div>
-        );
-      default:
-        return null;
-    }
-  };
+  const noticeBox = notice && (
+    <p role="status" className="mt-6 flex items-start gap-3 rounded-2xl bg-[#e4f8ee] p-4 text-neutral-900">
+      <Line d="M12 16v-4m0-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" className="mt-0.5 h-5 w-5 shrink-0 text-[#0b8f5a]" />
+      {notice}
+    </p>
+  );
+
+  const choices = <T extends string>(options: readonly T[], group: object, value: T | null, onChoose: (id: T) => void) => (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {options.map((id) => (
+        <Option key={id} selected={value === id} onClick={() => onChoose(id)} className="flex flex-col p-5">
+          <span className="font-medium text-neutral-900">{text(group, id)}</span>
+          <span className="mt-1 text-sm text-neutral-600">{text(group, `${id}Desc`)}</span>
+        </Option>
+      ))}
+    </div>
+  );
+
+  const variants = <T extends string>(name: string, options: readonly T[], group: object, value: T, onChoose: (id: T) => void) => (
+    <fieldset className="space-y-2 px-5 pb-5 pl-13">
+      <legend className="sr-only">{text(q.features, name)}</legend>
+      {options.map((id) => (
+        <label key={id} className="flex cursor-pointer items-center gap-2.5 text-sm text-neutral-900">
+          <input type="radio" name={name} checked={value === id} onChange={() => onChoose(id)} className="h-4 w-4 accent-[#3045ff]" />
+          {text(group, id)}
+        </label>
+      ))}
+    </fieldset>
+  );
 
   return (
-    <div className="min-h-screen">
-      {/* Header */}
+    <div className="min-h-screen pb-24">
       <Header />
 
-      {/* Progress Bar - with padding top for fixed header */}
-      <div className="bg-white border-b border-neutral-200 pt-16 lg:pt-20">
+      <div className="border-b border-[#dde4fa] bg-white pt-16 lg:pt-20">
         <Container>
-          <ProgressBar currentStep={currentStep} totalSteps={TOTAL_STEPS} />
+          <ProgressBar currentStep={step} totalSteps={TOTAL_STEPS} />
         </Container>
       </div>
 
-      {/* Main Content */}
       <Container>
-        <div className="py-8 lg:py-12">
-          {/* Step 1: Platform */}
-          {currentStep === 1 && (
-            <div className="max-w-3xl mx-auto">
-              <h1 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-2">
-                {t.quote.platform.title}
-              </h1>
-              <p className="text-neutral-600 mb-8">{t.quote.platform.subtitle}</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {platformOptions.map((platform) => {
-                  const isSelected = quoteState.platform === platform.id;
+        <div className="py-8 lg:py-14">
+          {step === 1 && (
+            <Step title={q.project.title} intro={q.project.subtitle}>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {projectTypes.map((id) => (
+                  <Option key={id} selected={quote.project === id} onClick={() => update({ project: id })} className="flex items-start gap-4 p-5">
+                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${icons[id].tile}`}>
+                      <Line d={icons[id].d} className="h-5 w-5" />
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col self-stretch">
+                      <span className="font-semibold text-neutral-900">{text(q.project, id)}</span>
+                      <span className="mb-3 mt-0.5 text-sm text-neutral-600">{text(q.project, `${id}Desc`)}</span>
+                      <span className="mt-auto text-sm text-neutral-600">
+                        {t.pricing.startingFrom} <span className="text-lg font-semibold text-neutral-900">{money(startingPrices[id])}</span> {t.pricing.vat}
+                      </span>
+                    </span>
+                  </Option>
+                ))}
+              </div>
+            </Step>
+          )}
+
+          {step === 2 && (
+            <Step title={q.scope.title} intro={website ? q.scope.subtitle : q.scope.subtitleApp}>
+              {website && (
+                <Group title={q.scope.pages}>
+                  <div className="mb-3 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 md:grid-cols-3">
+                    {pageOptions.map((id) => {
+                      const on = quote.pages.includes(id);
+                      return (
+                        <Option key={id} selected={on} onClick={() => update({ pages: toggle(quote.pages, id) })} className="flex items-center gap-3 p-4">
+                          <Check on={on} />
+                          <span className="min-w-0 font-medium text-neutral-900">{text(q.pages, id)}</span>
+                        </Option>
+                      );
+                    })}
+                  </div>
+                  <Counter name={q.scope.otherPages} value={quote.otherPages} min={0} max={MAX_OTHER_PAGES} onChange={(otherPages) => update({ otherPages })} fewer={q.scope.fewer} more={q.scope.more} />
+                </Group>
+              )}
+              {website && <Group title={q.scope.design}>{choices(designOptions, q.design, quote.design, (design) => update({ design }))}</Group>}
+              {quote.project === 'ecommerce' && <Group title={q.scope.shop}>{choices(shopOptions, q.shop, quote.shop, (shop) => update({ shop }))}</Group>}
+              {quote.project === 'mobile' && <Group title={q.scope.app}>{choices(mobileOptions, q.app, quote.mobile, (mobile) => update({ mobile }))}</Group>}
+              <Counter name={q.scope.languages} hint={q.scope.languagesHint} value={quote.languages} min={1} max={MAX_LANGUAGES} onChange={(languages) => update({ languages })} fewer={q.scope.fewer} more={q.scope.more} />
+              {noticeBox}
+            </Step>
+          )}
+
+          {step === 3 && (
+            <Step title={q.features.title} intro={q.features.subtitle}>
+              <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+                {compatibleFeatures(quote.project).map((id) => {
+                  const status = estimate?.features[id];
+                  const on = quote.features.includes(id);
                   return (
-                    <button
-                      key={platform.id}
-                      onClick={() => handlePlatformSelect(platform.id)}
-                      className={`flex flex-col items-start p-6 text-left border transition-all ${
-                        isSelected
-                          ? 'border-accent bg-accent text-white'
-                          : 'border-neutral-200 bg-white hover:border-neutral-400'
-                      }`}
-                    >
-                      <div className="mb-4">
-                        {getPlatformIcon(platform.icon, isSelected)}
-                      </div>
-                      <div className="font-semibold mb-1">
-                        {t.quote.platform[platform.id as keyof typeof t.quote.platform]}
-                      </div>
-                      <div className={`text-sm ${isSelected ? 'text-neutral-300' : 'text-neutral-500'}`}>
-                        {t.quote.platform[`${platform.id}Desc` as keyof typeof t.quote.platform]}
-                      </div>
-                    </button>
+                    <div key={id} className={card(on)}>
+                      <button type="button" aria-pressed={on} onClick={() => update({ features: toggle(quote.features, id) })} className="flex w-full cursor-pointer items-start gap-3 rounded-2xl p-5 text-left">
+                        <span className="mt-0.5"><Check on={on} /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-baseline justify-between gap-3">
+                            <span className="font-medium text-neutral-900">{text(q.features, id)}</span>
+                            {status && <span className={`shrink-0 text-sm font-medium ${status === 'included' ? 'text-[#0a7a4d]' : 'text-accent'}`}>{q.status[status]}</span>}
+                          </span>
+                          <span className="mt-1 block text-sm text-neutral-600">{text(q.features, `${id}Desc`)}</span>
+                        </span>
+                      </button>
+                      {on && id === 'payments' && variants(id, paymentOptions, q.payments, quote.payments, (payments) => update({ payments }))}
+                      {on && id === 'booking' && variants(id, bookingOptions, q.booking, quote.booking, (booking) => update({ booking }))}
+                    </div>
                   );
                 })}
               </div>
-            </div>
+              {noticeBox}
+            </Step>
           )}
 
-          {/* Step 2: Project Type */}
-          {currentStep === 2 && (
-            <div className="max-w-3xl mx-auto">
-              <h1 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-2">
-                {t.quote.projectTypes.title}
-              </h1>
-              <p className="text-neutral-600 mb-8">{t.quote.subtitle}</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {projectTypes.map((type) => (
-                  <button
-                    key={type.id}
-                    onClick={() => handleProjectTypeSelect(type.id)}
-                    className={`flex flex-col items-start p-6 text-left border transition-all ${
-                      quoteState.projectType === type.id
-                        ? 'border-accent bg-accent text-white'
-                        : 'border-neutral-200 bg-white hover:border-neutral-400'
-                    }`}
-                  >
-                    <div className="font-semibold mb-1">
-                      {t.quote.projectTypes[type.id as keyof typeof t.quote.projectTypes]}
-                    </div>
-                    <div className={`text-sm ${quoteState.projectType === type.id ? 'text-neutral-300' : 'text-neutral-500'}`}>
-                      {t.quote.projectTypes[`${type.id}Desc` as keyof typeof t.quote.projectTypes]}
-                    </div>
-                    <div className={`mt-3 text-sm font-medium ${quoteState.projectType === type.id ? 'text-neutral-300' : 'text-neutral-600'}`}>
-                      {formatPrice(type.basePrice)}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Step 3: Pages */}
-          {currentStep === 3 && (
-            <div className="max-w-3xl mx-auto">
-              <h1 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-2">
-                {t.quote.pages.title}
-              </h1>
-              <p className="text-neutral-600 mb-8">{t.quote.pages.subtitle}</p>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {pageOptions.map((page) => (
-                  <button
-                    key={page.id}
-                    onClick={() => handlePageToggle(page.id)}
-                    className={`p-4 text-left border transition-all ${
-                      quoteState.selectedPages.includes(page.id)
-                        ? 'border-accent bg-accent text-white'
-                        : 'border-neutral-200 bg-white hover:border-neutral-400'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <div className={`w-5 h-5 border-2 flex items-center justify-center ${
-                        quoteState.selectedPages.includes(page.id)
-                          ? 'border-white bg-white'
-                          : 'border-neutral-300'
-                      }`}>
-                        {quoteState.selectedPages.includes(page.id) && (
-                          <svg className="w-3 h-3 text-neutral-900" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        )}
-                      </div>
-                      <span className="font-medium">
-                        {t.quote.pages[page.id as keyof typeof t.quote.pages]}
+          {step === 4 && (
+            <Step title={q.services.title} intro={q.services.subtitle}>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {serviceOptions.map((id) => {
+                  const on = quote.services.includes(id);
+                  return (
+                    <Option key={id} selected={on} onClick={() => update({ services: toggle(quote.services, id) })} className="flex items-start gap-3 p-5">
+                      <span className="mt-0.5"><Check on={on} /></span>
+                      <span className="min-w-0">
+                        <span className="block font-medium text-neutral-900">{text(q.services, id)}</span>
+                        <span className="mt-1 block text-sm text-neutral-600">{text(q.services, `${id}Desc`)}</span>
                       </span>
-                    </div>
-                  </button>
-                ))}
+                    </Option>
+                  );
+                })}
               </div>
-            </div>
+            </Step>
           )}
 
-          {/* Step 4: Features */}
-          {currentStep === 4 && (
-            <div className="max-w-4xl mx-auto">
-              <h1 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-2">
-                {t.quote.features.title}
-              </h1>
-              <p className="text-neutral-600 mb-8">{t.quote.features.subtitle}</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {featureOptions.map((feature) => (
-                  <button
-                    key={feature.id}
-                    onClick={() => handleFeatureToggle(feature.id)}
-                    className={`p-4 text-left border transition-all ${
-                      quoteState.selectedFeatures.includes(feature.id)
-                        ? 'border-accent bg-accent text-white'
-                        : 'border-neutral-200 bg-white hover:border-neutral-400'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className={`w-5 h-5 mt-0.5 border-2 flex-shrink-0 flex items-center justify-center ${
-                        quoteState.selectedFeatures.includes(feature.id)
-                          ? 'border-white bg-white'
-                          : 'border-neutral-300'
-                      }`}>
-                        {quoteState.selectedFeatures.includes(feature.id) && (
-                          <svg className="w-3 h-3 text-neutral-900" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        )}
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-medium">
-                            {t.quote.features[feature.id as keyof typeof t.quote.features]}
-                          </span>
-                          <span className={`text-sm ${quoteState.selectedFeatures.includes(feature.id) ? 'text-neutral-300' : 'text-neutral-600'}`}>
-                            +{formatPrice(feature.price)}
-                          </span>
-                        </div>
-                        <div className={`text-sm mt-1 ${quoteState.selectedFeatures.includes(feature.id) ? 'text-neutral-300' : 'text-neutral-500'}`}>
-                          {t.quote.features[`${feature.id}Desc` as keyof typeof t.quote.features]}
-                        </div>
-                      </div>
+          {step === 5 && (
+            <Step title={q.summary.title} intro={q.summary.subtitle}>
+              <div className="overflow-hidden rounded-2xl bg-white shadow-[0_20px_60px_rgba(40,60,140,0.13)] ring-1 ring-[#dde4fa]">
+                <dl className="divide-y divide-[#dde4fa] px-6 sm:px-8">
+                  {summary.map(([name, value]) => (
+                    <div key={name} className="flex justify-between gap-6 py-4">
+                      <dt className="text-neutral-600">{name}</dt>
+                      <dd className="max-w-[60%] text-right font-medium text-neutral-900">{value}</dd>
                     </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Step 5: Design */}
-          {currentStep === 5 && (
-            <div className="max-w-3xl mx-auto">
-              <h1 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-2">
-                {t.quote.design.title}
-              </h1>
-              <p className="text-neutral-600 mb-8">{t.quote.design.subtitle}</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {designOptions.map((design) => (
-                  <button
-                    key={design.id}
-                    onClick={() => handleDesignSelect(design.id)}
-                    className={`flex flex-col items-start p-6 text-left border transition-all ${
-                      quoteState.designOption === design.id
-                        ? 'border-accent bg-accent text-white'
-                        : 'border-neutral-200 bg-white hover:border-neutral-400'
-                    }`}
-                  >
-                    <div className="font-semibold mb-1">
-                      {t.quote.design[design.id as keyof typeof t.quote.design]}
-                    </div>
-                    <div className={`text-sm ${quoteState.designOption === design.id ? 'text-neutral-300' : 'text-neutral-500'}`}>
-                      {t.quote.design[`${design.id}Desc` as keyof typeof t.quote.design]}
-                    </div>
-                    <div className={`mt-3 text-sm font-medium ${quoteState.designOption === design.id ? 'text-neutral-300' : 'text-neutral-600'}`}>
-                      {design.price > 0 ? `+${formatPrice(design.price)}` : t.quote.summary.included}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Step 6: Summary */}
-          {currentStep === 6 && (
-            <div className="max-w-3xl mx-auto">
-              <h1 className="text-2xl lg:text-3xl font-semibold text-neutral-900 mb-2">
-                {t.quote.summary.title}
-              </h1>
-              <p className="text-neutral-600 mb-8">{t.quote.summary.subtitle}</p>
-
-              <div className="bg-white border border-neutral-200 divide-y divide-neutral-200">
-                {/* Platform */}
-                <div className="p-4 flex justify-between">
-                  <span className="text-neutral-600">{t.quote.summary.platform}</span>
-                  <span className="font-medium">
-                    {quoteState.platform && t.quote.platform[quoteState.platform as keyof typeof t.quote.platform]}
-                  </span>
-                </div>
-
-                {/* Project Type */}
-                <div className="p-4 flex justify-between">
-                  <span className="text-neutral-600">{t.quote.summary.projectType}</span>
-                  <span className="font-medium">
-                    {quoteState.projectType && t.quote.projectTypes[quoteState.projectType as keyof typeof t.quote.projectTypes]}
-                  </span>
-                </div>
-
-                {/* Pages */}
-                <div className="p-4 flex justify-between">
-                  <span className="text-neutral-600">{t.quote.summary.selectedPages}</span>
-                  <span className="font-medium text-right max-w-[60%]">
-                    {quoteState.selectedPages.length > 0
-                      ? quoteState.selectedPages
-                          .map((id) => t.quote.pages[id as keyof typeof t.quote.pages])
-                          .join(', ')
-                      : t.quote.summary.noneSelected}
-                  </span>
-                </div>
-
-                {/* Features */}
-                <div className="p-4 flex justify-between">
-                  <span className="text-neutral-600">{t.quote.summary.selectedFeatures}</span>
-                  <span className="font-medium text-right max-w-[60%]">
-                    {quoteState.selectedFeatures.length > 0
-                      ? quoteState.selectedFeatures
-                          .map((id) => t.quote.features[id as keyof typeof t.quote.features])
-                          .join(', ')
-                      : t.quote.summary.noneSelected}
-                  </span>
-                </div>
-
-                {/* Design */}
-                <div className="p-4 flex justify-between">
-                  <span className="text-neutral-600">{t.quote.summary.designOption}</span>
-                  <span className="font-medium">
-                    {quoteState.designOption && t.quote.design[quoteState.designOption as keyof typeof t.quote.design]}
-                  </span>
-                </div>
-
-                {/* Price */}
-                <div className="p-6 bg-neutral-50">
-                  <div className="flex justify-between items-center">
-                    <span className="text-lg font-semibold">{t.quote.summary.estimatedPrice}</span>
-                    <span className="text-2xl font-bold text-neutral-900">
-                      {formatPrice(price.min)} – {formatPrice(price.max)}
-                    </span>
+                  ))}
+                </dl>
+                <div className="bg-[#e9eeff] p-6 sm:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <span className="text-lg font-semibold text-neutral-900">{q.summary.estimatedPrice} <span className="text-sm font-normal text-neutral-600">{t.pricing.vat}</span></span>
+                    <span className="text-2xl font-semibold text-neutral-900 sm:text-3xl">{price}</span>
                   </div>
-                  <p className="text-sm text-neutral-500 mt-2">{t.quote.summary.disclaimer}</p>
+                  <p className="mt-2 text-sm text-neutral-600">{isFrom ? q.summary.fromNote : q.summary.disclaimer} {q.summary.excluded}</p>
                 </div>
               </div>
+              {noticeBox}
 
-              {/* CTA */}
               {isSent ? (
-                <div className="mt-8 p-8 bg-green-50 border border-green-200 text-center">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <h2 className="text-xl font-semibold text-success mb-2">
-                    Quote Request Sent!
-                  </h2>
-                  <p className="text-success">
-                    We will review your project and get back to you within 24 hours.
-                  </p>
+                <div role="status" className="mt-8 rounded-2xl bg-[#e4f8ee] p-8 text-center">
+                  <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#0b8f5a] text-white">
+                    <Line d="M5 13l4 4L19 7" className="h-7 w-7" />
+                  </span>
+                  <h2 className="mb-1 text-xl font-semibold text-neutral-900">{q.summary.sentTitle}</h2>
+                  <p className="text-neutral-600">{ui.sentBody}</p>
                 </div>
               ) : (
-                <div className="mt-8 p-6 bg-accent text-white text-center">
-                  <h2 className="text-xl font-semibold mb-2">{t.quote.summary.ctaTitle}</h2>
-                  <p className="text-neutral-400 mb-4">{t.quote.summary.ctaSubtitle}</p>
-                  <button
-                    onClick={openContactModal}
-                    className="px-8 py-3 bg-white text-neutral-900 font-semibold hover:bg-neutral-100 transition-colors"
-                  >
-                    {t.quote.summary.sendQuote}
-                  </button>
+                <div className="bg-brand mt-8 rounded-2xl p-8 text-center text-white">
+                  <h2 className="mb-2 text-xl font-semibold">{q.summary.ctaTitle}</h2>
+                  <p className="mb-5 text-white/90">{q.summary.ctaSubtitle}</p>
+                  <Button variant="inverse" size="lg" onClick={() => setIsOpen(true)}>{cta}</Button>
                 </div>
               )}
-            </div>
+            </Step>
           )}
         </div>
       </Container>
 
-      {/* Navigation Footer */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-[#dde4fa] bg-white">
         <Container>
-          <div className="flex items-center justify-between py-4">
-            <button
-              onClick={goBack}
-              disabled={currentStep === 1}
-              className={`px-6 py-2 font-medium transition-colors ${
-                currentStep === 1
-                  ? 'text-neutral-300 cursor-not-allowed'
-                  : 'text-neutral-600 hover:text-neutral-900'
-              }`}
-            >
-              {t.quote.back}
-            </button>
-
-            {/* Price - always visible */}
-            <div className="text-center">
-              <div className="text-xs text-neutral-500">{t.quote.summary.estimatedPrice}</div>
-              <div className="text-sm sm:text-base font-semibold text-neutral-900">
-                {formatPrice(price.min)} – {formatPrice(price.max)}
-              </div>
+          <div className="flex items-center justify-between gap-3 py-4">
+            <Button variant="secondary" onClick={() => goTo(step - 1)} disabled={step === 1}>{q.back}</Button>
+            <div className="text-center" aria-live="polite">
+              <div className="text-xs text-neutral-600">{q.summary.estimatedPrice}, {t.pricing.vat}</div>
+              <div className={`text-sm font-semibold text-neutral-900 transition-opacity sm:text-lg ${isCurrent || !started ? '' : 'opacity-50'}`}>{price}</div>
             </div>
-
-            {currentStep < TOTAL_STEPS ? (
-              <button
-                onClick={goNext}
-                disabled={!canProceed()}
-                className={`px-6 py-2 font-medium transition-colors ${
-                  canProceed()
-                    ? 'bg-accent text-white hover:bg-accent-dark'
-                    : 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
-                }`}
-              >
-                {t.quote.next}
-              </button>
+            {step < TOTAL_STEPS ? (
+              <Button onClick={() => goTo(step + 1)} disabled={!canProceed}>{q.next}</Button>
             ) : (
-              <button
-                onClick={isSent ? undefined : openContactModal}
-                disabled={isSent}
-                className="px-6 py-2 bg-accent text-white font-medium hover:bg-accent-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSent ? 'Sent!' : t.quote.summary.sendQuote}
-              </button>
+              <Button onClick={() => setIsOpen(true)} disabled={isSent}>{isSent ? q.summary.sentTitle : cta}</Button>
             )}
           </div>
         </Container>
       </div>
 
-      {/* Spacer for fixed footer */}
-      <div className="h-20" />
-
-      {/* Contact Info Modal */}
-      {showContactModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-semibold text-neutral-900">
-                  Contact Information
-                </h2>
-                <button
-                  onClick={closeContactModal}
-                  className="text-neutral-400 hover:text-neutral-600"
-                >
-                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-
-              <p className="text-neutral-600 text-sm mb-6">
-                Please provide your contact details so we can send you a detailed quote.
-              </p>
-
-              <div className="space-y-4">
-                <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-neutral-700 mb-1">
-                    Name <span className="text-error">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-name"
-                    value={contactInfo.name}
-                    onChange={(e) => setContactInfo({ ...contactInfo, name: e.target.value })}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors"
-                    placeholder="Your name"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-neutral-700 mb-1">
-                    Email <span className="text-error">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    value={contactInfo.email}
-                    onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors"
-                    placeholder="your@email.com"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-phone" className="block text-sm font-medium text-neutral-700 mb-1">
-                    Phone <span className="text-neutral-400">(optional)</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="contact-phone"
-                    value={contactInfo.phone}
-                    onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors"
-                    placeholder="+49 123 456 789"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-notes" className="block text-sm font-medium text-neutral-700 mb-1">
-                    Additional Notes <span className="text-neutral-400">(optional)</span>
-                  </label>
-                  <textarea
-                    id="contact-notes"
-                    value={contactInfo.notes}
-                    onChange={(e) => setContactInfo({ ...contactInfo, notes: e.target.value })}
-                    rows={3}
-                    className="w-full px-4 py-3 border border-neutral-300 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors resize-none"
-                    placeholder="Any additional details about your project..."
-                  />
-                </div>
-              </div>
-
-              {sendError && (
-                <div className="mt-4 p-3 bg-red-50 border border-red-200 text-error text-sm">
-                  {sendError}
-                </div>
-              )}
-
-              <div className="mt-6 flex gap-3">
-                <button
-                  onClick={closeContactModal}
-                  className="flex-1 px-4 py-3 border border-neutral-300 text-neutral-700 font-medium hover:bg-neutral-50 transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSendQuote}
-                  disabled={isSending}
-                  className="flex-1 px-4 py-3 bg-accent text-white font-medium hover:bg-accent-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSending ? 'Sending...' : 'Send Quote Request'}
-                </button>
-              </div>
+      {isOpen && (
+        <Modal title={q.summary.contactTitle} onClose={close}>
+          <form onSubmit={send} className="space-y-4 p-6 sm:p-8">
+            <p className="text-neutral-600">{q.summary.contactIntro}</p>
+            <div>
+              <label htmlFor="quote-name" className={label}>{q.summary.name}</label>
+              <input id="quote-name" required autoComplete="name" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={field} />
             </div>
-          </div>
-        </div>
+            <div>
+              <label htmlFor="quote-email" className={label}>{ui.email}</label>
+              <input id="quote-email" type="email" required autoComplete="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={field} />
+            </div>
+            <div>
+              <label htmlFor="quote-phone" className={label}>{q.summary.phone}</label>
+              <input id="quote-phone" type="tel" autoComplete="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} className={field} />
+            </div>
+            <div>
+              <label htmlFor="quote-notes" className={label}>{q.summary.notes}</label>
+              <textarea id="quote-notes" rows={3} value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} className={`${field} resize-none`} />
+            </div>
+            {failed && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-error">{ui.error}</p>}
+            <Button type="submit" size="lg" className="w-full" disabled={isSending}>{isSending ? ui.sending : q.summary.sendQuote}</Button>
+          </form>
+        </Modal>
       )}
     </div>
   );

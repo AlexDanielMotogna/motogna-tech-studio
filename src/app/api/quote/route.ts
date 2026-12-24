@@ -1,6 +1,15 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
-import { html, isEmail, line, lines, paragraphs, text } from '@/lib/email';
+import { html, isEmail, line, paragraphs, text } from '@/lib/email';
+import { getTranslation } from '@/lib/i18n';
+import { formatPrice, isScopeComplete, isWebsite, pageCount } from '@/lib/quote-options';
+import { estimate, parseQuote } from '@/lib/server/quote-pricing';
+
+const row = (label: string, value: unknown) => html`
+          <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #eee; font-weight: bold; width: 150px; vertical-align: top;">${label}:</td>
+            <td style="padding: 12px; border-bottom: 1px solid #eee;">${value}</td>
+          </tr>`;
 
 export async function POST(request: Request) {
   try {
@@ -15,43 +24,36 @@ export async function POST(request: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
     const body = await request.json();
-    const platform = line(body.platform);
-    const projectType = line(body.projectType);
-    const pages = lines(body.pages);
-    const features = lines(body.features);
-    const design = line(body.design);
-    const priceMin = line(body.priceMin);
-    const priceMax = line(body.priceMax);
+    const quote = parseQuote(body.quote);
+    const result = quote && isScopeComplete(quote) ? estimate(quote) : null;
     const name = line(body.name);
     const email = line(body.email);
     const phone = line(body.phone);
     const notes = text(body.notes);
 
-    // Validate required fields
-    if (!platform || !projectType) {
-      return NextResponse.json(
-        { error: 'Platform and project type are required' },
-        { status: 400 }
-      );
+    if (!quote?.project || !result) {
+      return NextResponse.json({ error: 'Invalid configuration' }, { status: 400 });
     }
 
-    if (email && !isEmail(email)) {
-      return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
+    if (!name || !isEmail(email)) {
+      return NextResponse.json({ error: 'A name and a valid email are required' }, { status: 400 });
     }
 
-    const pagesHtml = pages.length > 0
-      ? pages.map((p) => html`<li>${p}</li>`)
-      : html`<li>None selected</li>`;
-
-    const featuresHtml = features.length > 0
-      ? features.map((f) => html`<li>${f}</li>`)
-      : html`<li>None selected</li>`;
+    const { quote: labels } = getTranslation('en');
+    const money = (value: number) => formatPrice(value, 'en');
+    const price = result.max ? `${money(result.min)} – ${money(result.max)}` : `from ${money(result.min)}`;
+    const project = labels.project[quote.project];
+    const website = isWebsite(quote.project);
+    const cost = (value: number | null) => (value === null ? 'on request' : value === 0 ? 'included' : `+${money(value)}`);
+    const lineNames = { pages: 'Extra pages', languages: 'Languages', ...labels.features };
+    const features = result.lines.filter((item) => item.id !== 'pages' && item.id !== 'languages');
+    const variant = (id: string) => (id === 'payments' ? ` (${labels.payments[quote.payments]})` : id === 'booking' ? ` (${labels.booking[quote.booking]})` : '');
 
     const { data, error } = await resend.emails.send({
       from: 'MOTOGNA Tech Studio <noreply@motogna.tech>',
       to: ['alex@motogna.tech'],
       replyTo: email || undefined,
-      subject: `Quote Request: ${projectType} - ${platform} (${priceMin} - ${priceMax})`,
+      subject: `Quote Request: ${project} (${price})`,
       html: html`
         <h2>New Quote Request</h2>
 
@@ -65,33 +67,20 @@ export async function POST(request: Request) {
         ` : ''}
 
         <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
-          <tr>
-            <td style="padding: 12px; border-bottom: 1px solid #eee; font-weight: bold; width: 150px;">Platform:</td>
-            <td style="padding: 12px; border-bottom: 1px solid #eee;">${platform}</td>
-          </tr>
-          <tr>
-            <td style="padding: 12px; border-bottom: 1px solid #eee; font-weight: bold;">Project Type:</td>
-            <td style="padding: 12px; border-bottom: 1px solid #eee;">${projectType}</td>
-          </tr>
-          <tr>
-            <td style="padding: 12px; border-bottom: 1px solid #eee; font-weight: bold; vertical-align: top;">Pages:</td>
-            <td style="padding: 12px; border-bottom: 1px solid #eee;">
-              <ul style="margin: 0; padding-left: 20px;">${pagesHtml}</ul>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 12px; border-bottom: 1px solid #eee; font-weight: bold; vertical-align: top;">Features:</td>
-            <td style="padding: 12px; border-bottom: 1px solid #eee;">
-              <ul style="margin: 0; padding-left: 20px;">${featuresHtml}</ul>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 12px; border-bottom: 1px solid #eee; font-weight: bold;">Design:</td>
-            <td style="padding: 12px; border-bottom: 1px solid #eee;">${design}</td>
-          </tr>
+          ${row('Project', project)}
+          ${row('Category', result.package ? `${result.category}, ${result.package}` : result.category)}
+          ${website ? row('Pages', `${pageCount(quote)}: ${[...quote.pages.map((id) => labels.pages[id]), quote.otherPages ? `${quote.otherPages} more` : ''].filter(Boolean).join(', ')}`) : ''}
+          ${website && quote.design ? row('Design', labels.design[quote.design]) : ''}
+          ${quote.project === 'ecommerce' ? row('Shop', labels.shop[quote.shop]) : ''}
+          ${quote.mobile && quote.project === 'mobile' ? row('App', labels.app[quote.mobile]) : ''}
+          ${row('Languages', quote.languages)}
+          ${row('Features', features.length ? features.map(({ id }) => html`${lineNames[id]}${variant(id)}<br>`) : 'None selected')}
+          ${row('Separate offer', quote.services.map((id) => labels.services[id]).join(', ') || 'None')}
+          ${row('Base price', money(result.base))}
+          ${row('Extras', result.lines.map(({ id, cost: value }) => html`${lineNames[id]}: ${cost(value)}<br>`))}
           <tr style="background: #f9f9f9;">
             <td style="padding: 15px; font-weight: bold; font-size: 16px;">Estimated Price:</td>
-            <td style="padding: 15px; font-size: 18px; font-weight: bold; color: #333;">${priceMin} – ${priceMax}</td>
+            <td style="padding: 15px; font-size: 18px; font-weight: bold; color: #333;">${price} excl. VAT</td>
           </tr>
         </table>
 

@@ -1,13 +1,15 @@
 'use client';
 
 import { CSSProperties } from 'react';
+import Link from 'next/link';
 import { useLocale } from '@/lib/locale-context';
+import { formatPrice, packagePrices, startingPrices } from '@/lib/quote-options';
 import Container from '../ui/Container';
-import Button from '../ui/Button';
+import { buttonStyles } from '../ui/Button';
 import InView from '../ui/InView';
 
 export default function Pricing() {
-  const { t } = useLocale();
+  const { t, path, locale } = useLocale();
 
   const packages = [
     {
@@ -59,12 +61,15 @@ export default function Pricing() {
                 {pkg.data.title}
               </h3>
 
-              <div className="flex items-baseline gap-2 mb-2">
+              <div className="flex flex-wrap items-baseline gap-x-2 mb-2">
                 <span className={`text-sm ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
                   {t.pricing.startingFrom}
                 </span>
                 <span className={`text-4xl font-semibold ${pkg.highlighted ? 'text-white' : 'text-neutral-900'}`}>
-                  {pkg.data.price}
+                  {formatPrice(packagePrices[pkg.key], locale)}
+                </span>
+                <span className={`whitespace-nowrap text-sm ${pkg.highlighted ? 'text-white/80' : 'text-neutral-500'}`}>
+                  {t.pricing.vat}
                 </span>
               </div>
 
@@ -95,25 +100,19 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <Button
-                variant={pkg.highlighted ? 'inverse' : 'secondary'}
-                className="w-full"
-                onClick={() => {
-                  const element = document.querySelector('#contact');
-                  if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
-              >
+              <Link href={path('/quote')} className={buttonStyles(pkg.highlighted ? 'inverse' : 'secondary')}>
                 {t.pricing.cta}
-              </Button>
+              </Link>
             </InView>
           ))}
         </div>
 
         <div className="pt-8 border-t border-neutral-200">
           <p className="text-sm text-neutral-500 text-center max-w-2xl mx-auto">
-            {t.pricing.note}
+            {t.pricing.note
+              .replace('{shop}', formatPrice(startingPrices.ecommerce, locale))
+              .replace('{webapp}', formatPrice(startingPrices.webapp, locale))}{' '}
+            <Link href={path('/quote')} className="font-medium text-accent hover:underline">{t.pricing.configure}</Link>
           </p>
         </div>
       </Container>

@@ -19,9 +19,9 @@ export default function ProgressBar({ currentStep, totalSteps }: ProgressBarProp
         </span>
         <span className="text-sm font-medium text-neutral-900">{Math.round(progress)}%</span>
       </div>
-      <div className="h-2 bg-neutral-200 overflow-hidden">
+      <div className="h-2 overflow-hidden rounded-full bg-[#dbe3ff]">
         <div
-          className="h-full bg-accent transition-all duration-250 ease-out"
+          className="h-full rounded-full bg-accent transition-all duration-250 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
